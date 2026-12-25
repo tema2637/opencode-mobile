@@ -13,7 +13,7 @@ import ai.opencode.core.store.scope
 import ai.opencode.core.ui.LocalAccessibilityFocusMoves
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
-import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.openCodeBackdrop
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.drawer.catchup.CatchUpChrome
 import ai.opencode.feature.drawer.catchup.CatchUpFeature
@@ -517,7 +517,7 @@ private fun CatchUpPreviewCard(store: StoreOf<HomeFeature.State, HomeFeature.Act
     val home = store.state
     val session = remember(sessionID, revision) { home.sessions.firstOrNull { it.id == sessionID } }
     if (session == null) {
-        Box(Modifier.fillMaxSize().background(OpenCodeTheme.colors.canvas))
+        Box(Modifier.fillMaxSize().openCodeBackdrop())
         return
     }
     val previews = remember { CatchUpPreviewStores() }
