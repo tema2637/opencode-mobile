@@ -1,0 +1,72 @@
+# Fork-only workflow: builds the debug APK for every push to a `visual/**` branch and publishes
+# it as the rolling `visual/latest` pre-release so the phone can install it directly.
+name: Android visual build
+
+on:
+  push:
+    branches: [visual/**]
+  workflow_dispatch:
+
+concurrency:
+  group: android-visual-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OC_VERSION_CODE: ${{ github.run_number }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stamp the build
+        run: echo "OC_VERSION_SUFFIX=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install the SDK platform and build tools
+        run: yes | sdkmanager "platforms;android-37.1" "build-tools;37.0.0" > /dev/null
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Prefer Google's Maven Central mirror
+        run: install -Dm644 .github/gradle/maven-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/maven-mirror.init.gradle.kts"
+
+      - name: Assemble the debug APK
+        working-directory: android
+        run: ./gradlew :app:assembleDebug
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "opencode-visual-${OC_VERSION_SUFFIX}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opencode-visual-${{ env.OC_VERSION_SUFFIX }}
+          path: opencode-visual-${{ env.OC_VERSION_SUFFIX }}.apk
+          retention-days: 30
+
+      - name: Publish visual/latest
+        run: |
+          SHORT="${OC_VERSION_SUFFIX}"
+          cp "opencode-visual-${SHORT}.apk" opencode-visual.apk
+          title="OpenCode Visual — ${SHORT}"
+          notes="Debug build of ${GITHUB_REF_NAME} at ${GITHUB_SHA} (version 0.1.0-${SHORT}, code ${GITHUB_RUN_NUMBER}). Installs beside the official OpenCode app (package ai.opencode.mobilecode.debug)."
+          if gh release view visual/latest > /dev/null 2>&1; then
+            gh release edit visual/latest --title "$title" --notes "$notes" --prerelease
+            gh release upload visual/latest opencode-visual.apk --clobber
+          else
+            gh release create visual/latest opencode-visual.apk --prerelease --latest=false --target "${GITHUB_SHA}" --title "$title" --notes "$notes"
+          fi
