@@ -28,6 +28,7 @@ class ThemePaletteTests {
                 "one-dark", "onedarkpro", "orng", "osaka-jade", "oxocarbon", "palenight", "poimandres",
                 "rosepine", "sakura", "shadesofpurple", "solarized", "synthwave84", "tokyonight", "vercel",
                 "vesper", "vscode", "witchhazel", "zenburn",
+                "obsidian", "abyss", "velvet", "ember", "moss", "glacier", "porcelain", "linen", "nebula", "tide",
             ),
             AppTheme.entries.map { it.rawValue },
         )

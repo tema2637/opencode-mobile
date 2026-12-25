@@ -18,6 +18,7 @@ import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
 import ai.opencode.core.ui.rememberOpenCodeLargeTopBarScrollBehavior
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
+import ai.opencode.core.ui.openCodeBackdrop
 import ai.opencode.core.ui.AccessibilityFocusRequest
 import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.rememberAccessibilityFocusRequest
@@ -57,6 +58,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
@@ -183,6 +185,8 @@ fun SettingsPageScaffold(
     content: LazyListScope.() -> Unit,
 ) {
     val canvas = OpenCodeTheme.colors.groupedCanvas
+    val hasBackdrop = OpenCodeTheme.style.style.hasBackdrop
+    val barColor = if (hasBackdrop) Color.Transparent else canvas
     val scrollBehavior = if (drawsOwnTitle) {
         TopAppBarDefaults.pinnedScrollBehavior()
     } else {
@@ -197,49 +201,51 @@ fun SettingsPageScaffold(
         shapes = MaterialTheme.shapes,
         typography = SettingsText.typography,
     ) {
-        Scaffold(
-            modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-            containerColor = canvas,
-            topBar = {
-                if (drawsOwnTitle) {
-                    OpenCodeTopBar(
-                        title = {
-                            val reduceMotion = rememberReduceMotion()
-                            val phase = if (titleVisible) MotionPhase.Enter else MotionPhase.Exit
-                            val alpha by animateFloatAsState(if (titleVisible) 1f else 0f, MotionRole.Swap.animation(phase, reduceMotion), label = "settings-title")
-                            Text(
-                                title,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier
-                                    .graphicsLayer { this.alpha = alpha }
-                                    .then(if (titleVisible) Modifier.semantics { heading() } else Modifier.clearAndSetSemantics {}),
-                            )
-                        },
-                        navigation = back,
-                        actions = actions,
-                        scrollBehavior = scrollBehavior,
-                        containerColor = canvas,
-                    )
-                } else {
-                    OpenCodeLargeTopBar(
-                        title = title,
-                        scrollBehavior = scrollBehavior,
-                        navigation = back,
-                        actions = actions,
-                        containerColor = canvas,
-                    )
-                }
-            },
-            bottomBar = bottomBar,
-        ) { padding ->
-            LazyColumn(
-                state = listState,
-                contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp),
-                modifier = Modifier.fillMaxSize(),
-                overscrollEffect = rememberOverscrollIfContentScrolls(listState),
-                content = content,
-            )
+        Box(modifier.fillMaxSize().openCodeBackdrop()) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
+                containerColor = if (hasBackdrop) Color.Transparent else canvas,
+                topBar = {
+                    if (drawsOwnTitle) {
+                        OpenCodeTopBar(
+                            title = {
+                                val reduceMotion = rememberReduceMotion()
+                                val phase = if (titleVisible) MotionPhase.Enter else MotionPhase.Exit
+                                val alpha by animateFloatAsState(if (titleVisible) 1f else 0f, MotionRole.Swap.animation(phase, reduceMotion), label = "settings-title")
+                                Text(
+                                    title,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier
+                                        .graphicsLayer { this.alpha = alpha }
+                                        .then(if (titleVisible) Modifier.semantics { heading() } else Modifier.clearAndSetSemantics {}),
+                                )
+                            },
+                            navigation = back,
+                            actions = actions,
+                            scrollBehavior = scrollBehavior,
+                            containerColor = canvas,
+                        )
+                    } else {
+                        OpenCodeLargeTopBar(
+                            title = title,
+                            scrollBehavior = scrollBehavior,
+                            navigation = back,
+                            actions = actions,
+                            containerColor = barColor,
+                        )
+                    }
+                },
+                bottomBar = bottomBar,
+            ) { padding ->
+                LazyColumn(
+                    state = listState,
+                    contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp),
+                    modifier = Modifier.fillMaxSize(),
+                    overscrollEffect = rememberOverscrollIfContentScrolls(listState),
+                    content = content,
+                )
+            }
         }
     }
 }

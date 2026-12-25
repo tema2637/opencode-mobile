@@ -22,8 +22,11 @@ import ai.opencode.core.sound.soundEffectsVolume
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
+import ai.opencode.core.motion.MotionProfile
+import ai.opencode.core.motion.MotionSharedKeys
 import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.AppearanceColorScheme
+import ai.opencode.core.ui.AppearanceStyle
 import ai.opencode.core.ui.ThemeSharedKeys
 import ai.opencode.feature.voice.CallVoice
 import ai.opencode.feature.voice.ServerVoiceClient
@@ -84,6 +87,8 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class VerifiedVoiceKeyFingerprintChanged(val fingerprint: String?) : Action
         data class AppThemeChanged(val theme: AppTheme) : Action
         data class AppearanceColorSchemeChanged(val scheme: AppearanceColorScheme) : Action
+        data class AppearanceStyleChanged(val style: AppearanceStyle) : Action
+        data class MotionProfileChanged(val profile: MotionProfile) : Action
         /** Settings › Language: null follows the system. */
         data class AppLanguageChanged(val locale: Locale?) : Action
         data class ReturnKeySendsChanged(val on: Boolean) : Action
@@ -219,6 +224,10 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
                 if (setShared(ThemeSharedKeys.appTheme, action.theme)) haptics.play(Haptic.selection)
             is Action.AppearanceColorSchemeChanged ->
                 if (setShared(ThemeSharedKeys.appearanceColorScheme, action.scheme)) haptics.play(Haptic.selection)
+            is Action.AppearanceStyleChanged ->
+                if (setShared(ThemeSharedKeys.appearanceStyle, action.style)) haptics.play(Haptic.selection)
+            is Action.MotionProfileChanged ->
+                if (setShared(MotionSharedKeys.motionProfile, action.profile)) haptics.play(Haptic.selection)
             is Action.AppLanguageChanged -> {
                 val client = appLanguage
                 if (client.current() == action.locale) return Reduced(state)

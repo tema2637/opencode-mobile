@@ -12,4 +12,7 @@ object ThemeSharedKeys {
 
     /** System / Light / Dark override; [AppearanceColorScheme.System] by default. */
     val appearanceColorScheme = SharedKey.appStorage("appearance-color-scheme", AppearanceColorScheme.System)
+
+    /** The surface finish layered over the theme; [AppearanceStyle.Classic] by default. */
+    val appearanceStyle = SharedKey.appStorage("appearance-style", AppearanceStyle.Classic)
 }

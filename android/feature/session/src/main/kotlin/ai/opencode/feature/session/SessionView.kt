@@ -89,6 +89,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
 import ai.opencode.core.ui.OpenCodeAlertDialog
+import ai.opencode.core.ui.openCodeBackdrop
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -381,7 +382,7 @@ fun SessionView(
                     attachmentMenu.closeAttachmentMenu()
                 },
             ) {
-            Box(Modifier.fillMaxSize().background(colors.canvas)) {
+            Box(Modifier.fillMaxSize().openCodeBackdrop()) {
                 ComposedAfterComposer {
                     // Read while measuring, after the header has laid out: the first frame rests the
                     // transcript under the header's real height, not the default's.

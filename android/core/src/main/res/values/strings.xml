@@ -41,6 +41,27 @@
     <string name="core_appearance_color_scheme_system_title">System</string>
     <string name="core_appearance_color_scheme_light_title">Light</string>
     <string name="core_appearance_color_scheme_dark_title">Dark</string>
+    <string name="core_theme_family_all_title">All</string>
+    <string name="core_theme_family_signature_title">Signature</string>
+    <string name="core_theme_family_opencode_title">OpenCode</string>
+    <string name="core_theme_family_ios_title">iOS</string>
+    <string name="core_theme_family_desktop_title">Desktop</string>
+    <string name="core_appearance_style_classic_title">Classic</string>
+    <string name="core_appearance_style_classic_summary">Flat desktop surfaces, hairline borders and small radii.</string>
+    <string name="core_appearance_style_aurora_title">Aurora</string>
+    <string name="core_appearance_style_aurora_summary">Soft colour blooms behind the canvas, rounder cards and a gentle drift.</string>
+    <string name="core_appearance_style_glass_title">Glass</string>
+    <string name="core_appearance_style_glass_summary">Translucent cards with a lit edge and airy corners.</string>
+    <string name="core_appearance_style_terminal_title">Terminal</string>
+    <string name="core_appearance_style_terminal_summary">Sharp corners and a quiet monochrome frame.</string>
+    <string name="core_appearance_style_neon_title">Neon</string>
+    <string name="core_appearance_style_neon_summary">Accent glow over deep surfaces with crisp light edges.</string>
+    <string name="core_motion_profile_calm_title">Calm</string>
+    <string name="core_motion_profile_calm_summary">Quicker, quieter transitions with almost no bounce.</string>
+    <string name="core_motion_profile_fluid_title">Fluid</string>
+    <string name="core_motion_profile_fluid_summary">Balanced springs and fades for everyday use.</string>
+    <string name="core_motion_profile_expressive_title">Expressive</string>
+    <string name="core_motion_profile_expressive_summary">Slower, livelier transitions that celebrate each change.</string>
 
     <!-- Attachment file types and sizes -->
     <string name="core_attachment_file_label">File</string>

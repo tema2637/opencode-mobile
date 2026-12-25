@@ -70,6 +70,16 @@ enum class AppTheme(val rawValue: String, private val brandTitle: String?) {
     @SerialName("vscode") VSCode("vscode", "VS Code"),
     @SerialName("witchhazel") WitchHazel("witchhazel", "Witch Hazel"),
     @SerialName("zenburn") Zenburn("zenburn", "Zenburn"),
+    @SerialName("obsidian") Obsidian("obsidian", "Obsidian"),
+    @SerialName("abyss") Abyss("abyss", "Abyss"),
+    @SerialName("velvet") Velvet("velvet", "Velvet"),
+    @SerialName("ember") Ember("ember", "Ember"),
+    @SerialName("moss") Moss("moss", "Moss"),
+    @SerialName("glacier") Glacier("glacier", "Glacier"),
+    @SerialName("porcelain") Porcelain("porcelain", "Porcelain"),
+    @SerialName("linen") Linen("linen", "Linen"),
+    @SerialName("nebula") Nebula("nebula", "Nebula"),
+    @SerialName("tide") Tide("tide", "Tide"),
     ;
 
     val id: String get() = rawValue
@@ -81,6 +91,46 @@ enum class AppTheme(val rawValue: String, private val brandTitle: String?) {
         fun fromRawValue(rawValue: String): AppTheme? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
+
+/** The Themes picker's filter tabs. */
+enum class ThemeFamily(@StringRes private val titleRes: Int) {
+    All(R.string.core_theme_family_all_title),
+    Signature(R.string.core_theme_family_signature_title),
+    OpenCode(R.string.core_theme_family_opencode_title),
+    Ios(R.string.core_theme_family_ios_title),
+    Desktop(R.string.core_theme_family_desktop_title),
+    ;
+
+    val title: String get() = localized(titleRes)
+}
+
+/** Which shelf of the picker [this] theme sits on. */
+val AppTheme.family: ThemeFamily
+    get() = when (this) {
+        AppTheme.System,
+        AppTheme.Obsidian, AppTheme.Abyss, AppTheme.Velvet, AppTheme.Ember, AppTheme.Moss,
+        AppTheme.Glacier, AppTheme.Porcelain, AppTheme.Linen, AppTheme.Nebula, AppTheme.Tide,
+        -> ThemeFamily.Signature
+        AppTheme.OpenCode -> ThemeFamily.OpenCode
+        AppTheme.TokyoNight, AppTheme.Catppuccin, AppTheme.Dracula, AppTheme.RosePine, AppTheme.GitHub -> ThemeFamily.Ios
+        else -> ThemeFamily.Desktop
+    }
+
+/** The Signature palettes in picker order: the reference and brand palettes, then the curated moods. */
+val SignatureThemes: List<AppTheme> = listOf(
+    AppTheme.System,
+    AppTheme.OpenCode,
+    AppTheme.Obsidian,
+    AppTheme.Abyss,
+    AppTheme.Velvet,
+    AppTheme.Ember,
+    AppTheme.Moss,
+    AppTheme.Glacier,
+    AppTheme.Porcelain,
+    AppTheme.Linen,
+    AppTheme.Nebula,
+    AppTheme.Tide,
+)
 
 /** System / Light / Dark appearance override in Settings → Appearance. */
 @Serializable
@@ -405,6 +455,16 @@ object ThemePalette {
     val vscode: ThemeDefinition get() = GeneratedThemePalettes.vscode
     val witchhazel: ThemeDefinition get() = GeneratedThemePalettes.witchhazel
     val zenburn: ThemeDefinition get() = GeneratedThemePalettes.zenburn
+    val obsidian: ThemeDefinition get() = PremiumThemes.obsidian
+    val abyss: ThemeDefinition get() = PremiumThemes.abyss
+    val velvet: ThemeDefinition get() = PremiumThemes.velvet
+    val ember: ThemeDefinition get() = PremiumThemes.ember
+    val moss: ThemeDefinition get() = PremiumThemes.moss
+    val glacier: ThemeDefinition get() = PremiumThemes.glacier
+    val porcelain: ThemeDefinition get() = PremiumThemes.porcelain
+    val linen: ThemeDefinition get() = PremiumThemes.linen
+    val nebula: ThemeDefinition get() = PremiumThemes.nebula
+    val tide: ThemeDefinition get() = PremiumThemes.tide
 
     fun definition(theme: AppTheme): ThemeDefinition = when (theme) {
         AppTheme.System -> system
@@ -455,6 +515,16 @@ object ThemePalette {
         AppTheme.VSCode -> vscode
         AppTheme.WitchHazel -> witchhazel
         AppTheme.Zenburn -> zenburn
+        AppTheme.Obsidian -> obsidian
+        AppTheme.Abyss -> abyss
+        AppTheme.Velvet -> velvet
+        AppTheme.Ember -> ember
+        AppTheme.Moss -> moss
+        AppTheme.Glacier -> glacier
+        AppTheme.Porcelain -> porcelain
+        AppTheme.Linen -> linen
+        AppTheme.Nebula -> nebula
+        AppTheme.Tide -> tide
     }
 
     /** Windows crossfade for this long when the theme or appearance changes. */

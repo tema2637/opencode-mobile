@@ -666,32 +666,39 @@ internal fun Modifier.voiceMessageBackground(
 ): Modifier {
     val reduceMotion = rememberReduceMotion()
     val colors = OpenCodeTheme.colors
+    val styleTokens = OpenCodeTheme.style
     // The shader compiles only for a bubble that reveals, not for every row.
     val glow = remember { lazy(LazyThreadSafetyMode.NONE) { AgentRevealGlow() } }
     // Only the shape: a run's corners tighten or round on their own.
-    val full = TranscriptMetrics.bubbleCornerRadius
+    val full = TranscriptMetrics.bubbleCornerRadius * styleTokens.bubbleRadiusScale
     val spec = PromotionMotion.animation<Dp>(reduceMotion)
     val topEnd by animateDpAsState(if (corners.top) UserMessageRun.tightRadius else full, spec, label = "topEnd")
     val bottomEnd by animateDpAsState(if (corners.bottom) UserMessageRun.tightRadius else full, spec, label = "bottomEnd")
     val fillAlpha by animateFloatAsState(if (isPending) 0.55f else 1f, PromotionMotion.animation(reduceMotion, LocalPromotionMorph.current), label = "fill")
     val shape = RoundedCornerShape(topStart = full, topEnd = topEnd, bottomEnd = bottomEnd, bottomStart = full)
     val increased = colors.highContrast
+    val bubbleFill = styleTokens.bubbleFill
+    val bubbleOutline = styleTokens.bubbleOutline
+    val outlineBrush = styleTokens.borderBrush
     return drawBehind {
         val outline = shape.createOutline(size, layoutDirection, this)
         val resting = reveal == AgentMessageReveal.Frame.rest
         val body = reveal.body.toFloat()
+        val edge = Stroke(1.dp.toPx())
         when (style) {
             VoiceMessageStyle.Standard -> if (resting) {
-                drawOutline(outline, colors.userBubble.copy(alpha = colors.userBubble.alpha * fillAlpha))
+                drawOutline(outline, bubbleFill.copy(alpha = bubbleFill.alpha * fillAlpha))
+                if (bubbleOutline) drawOutline(outline, outlineBrush, alpha = fillAlpha, style = edge)
             } else {
                 // One layer, so the body's fade-in doesn't let the fill show through the light.
                 drawIntoCanvas { canvas ->
                     canvas.saveLayer(Rect(0f, 0f, size.width, size.height), Paint().apply { alpha = body })
-                    drawOutline(outline, colors.userBubble.copy(alpha = colors.userBubble.alpha * fillAlpha))
+                    drawOutline(outline, bubbleFill.copy(alpha = bubbleFill.alpha * fillAlpha))
                     // Clipped to the bubble's shape, as iOS clips the light (`clipShape`).
                     clipPath(Path().apply { addOutline(outline) }) { with(glow.value) { draw(reveal.light, corners, colors.isDark) } }
                     canvas.restore()
                 }
+                if (bubbleOutline && body > 0f) drawOutline(outline, outlineBrush, alpha = fillAlpha * body, style = edge)
             }
             VoiceMessageStyle.Outlined -> {
                 if (!resting) {

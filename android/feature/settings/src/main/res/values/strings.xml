@@ -4,6 +4,9 @@
     <string name="settings_appearance_title">Appearance</string>
     <string name="settings_appearance_mode_header">Mode</string>
     <string name="settings_appearance_theme">Theme</string>
+    <string name="settings_appearance_style_header">Style</string>
+    <string name="settings_appearance_motion_header">Motion</string>
+    <string name="settings_appearance_motion_description">Sets how lively transitions feel. Reduce Motion in Android settings still keeps every animation calm.</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Themes</string>
