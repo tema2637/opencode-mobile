@@ -134,6 +134,7 @@ fun AppearanceSettingsView(store: SettingsStore) {
     val modeHeader = stringResource(R.string.settings_appearance_mode_header)
     val styleHeader = stringResource(R.string.settings_appearance_style_header)
     val motionHeader = stringResource(R.string.settings_appearance_motion_header)
+    val motionDescription = stringResource(R.string.settings_appearance_motion_description)
 
     SettingsPageScaffold(title = stringResource(R.string.settings_appearance_title), store = store) {
         settingsSection(key = "mode", header = modeHeader) {
@@ -192,7 +193,6 @@ fun AppearanceSettingsView(store: SettingsStore) {
                 )
             }
         }
-        val motionDescription = stringResource(R.string.settings_appearance_motion_description)
         settingsSection(
             key = "motion",
             header = motionHeader,
