@@ -3,6 +3,7 @@ package ai.opencode.core.ui
 import ai.opencode.core.R
 import ai.opencode.core.strings.localized
 import androidx.annotation.StringRes
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.runtime.Immutable
@@ -200,7 +201,7 @@ class OpenCodeStyleTokens(
         }
 
         private fun materialShapes(scale: Float, sheet: Dp): Shapes {
-            fun radius(dp: Dp): Shape = RoundedCornerShape(dp * scale)
+            fun radius(dp: Dp): CornerBasedShape = RoundedCornerShape(dp * scale)
             return Shapes(
                 extraSmall = radius(OpenCodeRadius.sm),
                 small = radius(OpenCodeRadius.sm),
