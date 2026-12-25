@@ -9,6 +9,8 @@ import ai.opencode.core.ui.OpenCodeStyleTokens
 import ai.opencode.core.ui.openCodeStyleBackdrop
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.core.ui.ThemeFamily
+import ai.opencode.core.ui.family
+import ai.opencode.core.ui.SignatureThemes
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
@@ -190,10 +192,11 @@ fun AppearanceSettingsView(store: SettingsStore) {
                 )
             }
         }
+        val motionDescription = stringResource(R.string.settings_appearance_motion_description)
         settingsSection(
             key = "motion",
             header = motionHeader,
-            footer = footerText(stringResource(R.string.settings_appearance_motion_description)),
+            footer = footerText(motionDescription),
         ) {
             SettingsSegmentedControl(
                 options = MotionProfile.entries,
