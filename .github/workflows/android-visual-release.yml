@@ -45,23 +45,32 @@ jobs:
       - name: Prefer Google's Maven Central mirror
         run: install -Dm644 .github/gradle/maven-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/maven-mirror.init.gradle.kts"
 
-      # A fixed debug keystore keeps every visual build signed with the same key, so a new APK
-      # installs over the previous one instead of asking for an uninstall.
-      - name: Use the fixed debug keystore
-        env:
-          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
-        run: |
-          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
-            mkdir -p "$HOME/.android"
-            echo "$DEBUG_KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
-          fi
-
       - name: Assemble the debug APK
         working-directory: android
         run: ./gradlew :app:assembleDebug
 
+      # A fixed key keeps every visual build signed the same way, so a new APK installs over the
+      # previous one instead of asking for an uninstall.
+      - name: Sign the APK with the visual key
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            KS="$RUNNER_TEMP/visual.keystore"
+            echo "$DEBUG_KEYSTORE_B64" | base64 -d > "$KS"
+            APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+            "$APKSIGNER" sign --ks "$KS" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android \
+              --v4-signing-enabled false \
+              --out android/app/build/outputs/apk/debug/app-debug-signed.apk android/app/build/outputs/apk/debug/app-debug.apk
+          fi
+
       - name: Name the APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk "opencode-visual-${OC_VERSION_SUFFIX}.apk"
+        run: |
+          SRC="android/app/build/outputs/apk/debug/app-debug.apk"
+          if [ -f android/app/build/outputs/apk/debug/app-debug-signed.apk ]; then
+            SRC="android/app/build/outputs/apk/debug/app-debug-signed.apk"
+          fi
+          cp "$SRC" "opencode-visual-${OC_VERSION_SUFFIX}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -74,7 +83,7 @@ jobs:
           SHORT="${OC_VERSION_SUFFIX}"
           cp "opencode-visual-${SHORT}.apk" opencode-visual.apk
           title="OpenCode Visual — ${SHORT}"
-          notes="Debug build of ${GITHUB_REF_NAME} at ${GITHUB_SHA} (version 0.1.0-${SHORT}, code ${GITHUB_RUN_NUMBER}). Installs beside the official OpenCode app (package ai.opencode.mobilecode.debug). Builds from this one on share a signing key, so newer ones install straight over older ones; builds before 2026-12-26 need one uninstall first."
+          notes="Debug build of ${GITHUB_REF_NAME} at ${GITHUB_SHA} (version 0.1.0-${SHORT}, code ${GITHUB_RUN_NUMBER}). Installs beside the official OpenCode app (package ai.opencode.mobilecode.debug). Builds from the fixed-key one on (2026-12-26 10:30 UTC) share a signing key, so newer ones install straight over older ones; earlier ones need one uninstall first."
           if gh release view visual/latest > /dev/null 2>&1; then
             gh release edit visual/latest --title "$title" --notes "$notes" --prerelease
             gh release upload visual/latest opencode-visual.apk --clobber
