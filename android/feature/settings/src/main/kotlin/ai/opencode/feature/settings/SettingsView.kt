@@ -1,6 +1,7 @@
 package ai.opencode.feature.settings
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
 import ai.opencode.core.motion.MotionPhase
@@ -25,6 +26,9 @@ import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
+import ai.opencode.feature.settings.update.AppUpdateClient
+import ai.opencode.feature.settings.update.AppUpdateState
+import ai.opencode.feature.settings.update.UpdateSettingsView
 import ai.opencode.feature.settings.whatsnew.WhatsNewDetailPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewSmallerListPage
@@ -74,6 +78,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
 
 /** Every Settings store page composables take (pages, not list rows, may hold a store). */
 typealias SettingsStore = StoreOf<SettingsFeature.State, SettingsFeature.Action>
@@ -148,6 +153,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.CallHistory -> CallHistoryView(store)
         is SettingsPage.CallReplay -> CallReplayView(store, page.log)
         SettingsPage.Notifications -> NotificationSettingsView(store)
+        SettingsPage.Updates -> UpdateSettingsView(store)
         SettingsPage.WhatsNew -> WhatsNewListPage(store)
         is SettingsPage.WhatsNewDetail -> WhatsNewDetailPage(store, page.entryID)
         SettingsPage.WhatsNewSmallerChanges -> WhatsNewSmallerListPage(store)
@@ -257,6 +263,8 @@ private fun SettingsRootPage(store: SettingsStore) {
     val developerMode by remember { shared(SharedKeys.developerMode).flow }.collectAsState()
     val hideModels by remember { shared(ExperimentalFeature.hideModels.key).flow }.collectAsState()
     val notificationPermission by store.observe { it.notifications.permission }
+    val updates = dependency(AppUpdateClient)
+    val updateState = updates.state
     val returnFocus = rememberSettingsReturnFocus(store, page = null)
     val push = { page: SettingsPage ->
         returnFocus.opened(page)
@@ -303,6 +311,28 @@ private fun SettingsRootPage(store: SettingsStore) {
             }
             settingsSection(key = "whats-new") {
                 SettingsRow(stringResource(R.string.settings_whats_new_title), "sparkles", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.WhatsNew)) { push(SettingsPage.WhatsNew) }
+                if (updates.isEnabled) {
+                    SettingsDivider(inset = true)
+                    val updateValue = when (updateState) {
+                        is AppUpdateState.Available -> stringResource(R.string.settings_updates_value_available, updateState.release.versionName)
+                        is AppUpdateState.Downloading -> stringResource(R.string.settings_updates_downloading, (updateState.progress * 100f).roundToInt())
+                        is AppUpdateState.Ready -> stringResource(R.string.settings_updates_value_ready)
+                        else -> null
+                    }
+                    val updateBadge = if (updateState is AppUpdateState.Available || updateState is AppUpdateState.Downloading || updateState is AppUpdateState.Ready) {
+                        stringResource(R.string.settings_updates_badge_new)
+                    } else {
+                        null
+                    }
+                    SettingsRow(
+                        title = stringResource(R.string.settings_updates_title),
+                        symbol = "arrow.down.circle",
+                        tint = SettingsTint.Blue,
+                        value = updateValue,
+                        modifier = returnFocus.on(SettingsPage.Updates),
+                        badge = updateBadge,
+                    ) { push(SettingsPage.Updates) }
+                }
             }
             settingsSection(
                 key = "experimental",

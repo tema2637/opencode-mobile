@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UpdateFileProvider: only the downloaded OTA APK that Android's installer reads. -->
+<paths>
+    <cache-path name="updates" path="updates/" />
+</paths>

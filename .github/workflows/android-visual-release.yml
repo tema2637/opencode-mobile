@@ -78,6 +78,30 @@ jobs:
           path: opencode-visual-${{ env.OC_VERSION_SUFFIX }}.apk
           retention-days: 30
 
+      # The in-app updater reads visual.json beside the APK: its versionCode decides whether a newer
+      # build exists, and its sha256/size verify the download before Android's installer opens.
+      - name: Write the update manifest
+        run: |
+          export APK_SHA="$(sha256sum opencode-visual.apk | cut -d' ' -f1)"
+          export APK_SIZE="$(stat -c %s opencode-visual.apk)"
+          export BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          python3 - <<'PY'
+          import json, os
+          manifest = {
+              "versionCode": int(os.environ["OC_VERSION_CODE"]),
+              "versionName": "0.1.0-" + os.environ["OC_VERSION_SUFFIX"],
+              "commit": os.environ["GITHUB_SHA"],
+              "apk": "opencode-visual.apk",
+              "sha256": os.environ["APK_SHA"],
+              "size": int(os.environ["APK_SIZE"]),
+              "builtAt": os.environ["BUILT_AT"],
+          }
+          with open("visual.json", "w", encoding="utf-8") as handle:
+              json.dump(manifest, handle, indent=2)
+              handle.write("\n")
+          PY
+          cat visual.json
+
       - name: Publish visual/latest
         run: |
           SHORT="${OC_VERSION_SUFFIX}"
@@ -86,7 +110,7 @@ jobs:
           notes="Debug build of ${GITHUB_REF_NAME} at ${GITHUB_SHA} (version 0.1.0-${SHORT}, code ${GITHUB_RUN_NUMBER}). Installs beside the official OpenCode app (package ai.opencode.mobilecode.debug). Builds from the fixed-key one on (2026-12-26 10:30 UTC) share a signing key, so newer ones install straight over older ones; earlier ones need one uninstall first."
           if gh release view visual/latest > /dev/null 2>&1; then
             gh release edit visual/latest --title "$title" --notes "$notes" --prerelease
-            gh release upload visual/latest opencode-visual.apk --clobber
+            gh release upload visual/latest opencode-visual.apk visual.json --clobber
           else
-            gh release create visual/latest opencode-visual.apk --prerelease --latest=false --target "${GITHUB_SHA}" --title "$title" --notes "$notes"
+            gh release create visual/latest opencode-visual.apk visual.json --prerelease --latest=false --target "${GITHUB_SHA}" --title "$title" --notes "$notes"
           fi
