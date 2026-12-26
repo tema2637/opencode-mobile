@@ -82,8 +82,9 @@ jobs:
       # build exists, and its sha256/size verify the download before Android's installer opens.
       - name: Write the update manifest
         run: |
-          export APK_SHA="$(sha256sum opencode-visual.apk | cut -d' ' -f1)"
-          export APK_SIZE="$(stat -c %s opencode-visual.apk)"
+          APK="opencode-visual-${OC_VERSION_SUFFIX}.apk"
+          export APK_SHA="$(sha256sum "$APK" | cut -d' ' -f1)"
+          export APK_SIZE="$(stat -c %s "$APK")"
           export BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           python3 - <<'PY'
           import json, os
