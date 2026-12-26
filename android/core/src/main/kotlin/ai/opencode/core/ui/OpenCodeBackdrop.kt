@@ -1,36 +1,61 @@
 package ai.opencode.core.ui
 
+import ai.opencode.core.motion.AmbientClock
 import ai.opencode.core.motion.MotionProfile
 import ai.opencode.core.motion.rememberMotionProfile
 import ai.opencode.core.motion.rememberReduceMotion
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.sin
 
 /** One full drift of the ambient blooms, slow enough to read as light rather than animation. */
-private const val BACKDROP_DRIFT_MILLIS = 22_000
+private const val BACKDROP_DRIFT_SECONDS = 22.0
+
+/** The phase a still backdrop rests at: the blooms' home before drift. */
+private const val BACKDROP_REST_PHASE = 0.125f
+
+/**
+ * The drift redraws at most this often (~30 fps): the blooms move a fraction of a pixel a frame, so
+ * a 60/120 Hz redraw would only burn battery.
+ */
+private const val BACKDROP_FRAME_NANOS = 33_000_000L
+
+/**
+ * True while a screen that covers the window is up (Settings). [openCodeBackdrop] then holds its
+ * frame still, so a backdrop nobody can see stops redrawing.
+ */
+val LocalOpenCodeBackdropPaused = compositionLocalOf { false }
 
 /**
  * Paints the window canvas: the theme's flat canvas, plus the selected [AppearanceStyle]'s ambient
- * light. Aurora and Neon drift slowly unless Reduce Motion is on or the motion profile is Calm.
+ * light. Aurora and Neon drift slowly unless Reduce Motion is on, the motion profile is Calm, the
+ * window is not in front, or [LocalOpenCodeBackdropPaused] is set.
+ *
+ * The phase is read only in the draw phase, so the drift invalidates the draw phase instead of
+ * recomposing the screen around it, and it steps at ~30 fps on the frame clock.
  */
 @Composable
 fun Modifier.openCodeBackdrop(): Modifier {
@@ -38,20 +63,32 @@ fun Modifier.openCodeBackdrop(): Modifier {
     val style = OpenCodeTheme.style.style
     val reduceMotion = rememberReduceMotion()
     val profile = rememberMotionProfile()
-    if (!style.hasBackdrop) return drawBehind { drawRect(colors.canvas) }
-    val drift = style.ambientDrift && !reduceMotion && profile != MotionProfile.Calm
-    val phase = if (drift) {
-        val transition = rememberInfiniteTransition(label = "backdropDrift")
-        transition.animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(tween(BACKDROP_DRIFT_MILLIS, easing = LinearEasing), RepeatMode.Restart),
-            label = "backdropPhase",
-        ).value
-    } else {
-        0.125f
+    val paused = LocalOpenCodeBackdropPaused.current
+    if (!style.hasBackdrop) return Modifier.drawBehind { drawRect(colors.canvas) }
+    val drift = style.ambientDrift && !reduceMotion && profile != MotionProfile.Calm && !paused
+    val phase = remember { mutableFloatStateOf(BACKDROP_REST_PHASE) }
+    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val resumed = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
+    LaunchedEffect(drift, resumed) {
+        if (!drift || !resumed) {
+            if (phase.floatValue != BACKDROP_REST_PHASE) phase.floatValue = BACKDROP_REST_PHASE
+            return@LaunchedEffect
+        }
+        var last = 0L
+        while (true) {
+            withFrameNanos { now ->
+                if (last == 0L || now - last >= BACKDROP_FRAME_NANOS) {
+                    last = now
+                    val seconds = now / 1e9
+                    phase.floatValue = AmbientClock.phase(AmbientClock.mediaTime(seconds), BACKDROP_DRIFT_SECONDS).toFloat()
+                }
+            }
+        }
     }
-    return drawBehind { drawOpenCodeStyleBackdrop(style, colors, phase) }
+    val cache = remember { BackdropCache() }
+    return Modifier.drawBehind {
+        drawBackdropLayers(cache.layers(style, colors, size.width, size.height, phase.floatValue))
+    }
 }
 
 /** The same backdrop for a fixed [style] and palette, for style previews. */
@@ -64,10 +101,68 @@ fun DrawScope.drawOpenCodeStyleBackdrop(
     colors: OpenCodeColors,
     phase: Float = 0.125f,
 ) {
-    drawRect(colors.canvas)
-    if (!style.hasBackdrop) return
-    val width = size.width
-    val height = size.height
+    drawBackdropLayers(buildBackdropLayers(style, colors, size.width, size.height, phase))
+}
+
+/** One painted part of the backdrop, already positioned in the draw area's pixels. */
+private sealed interface BackdropLayer {
+    class Solid(val color: Color) : BackdropLayer
+    class Fill(val brush: Brush, val left: Float, val top: Float, val width: Float, val height: Float) : BackdropLayer
+    class Fade(val brush: Brush, val height: Float) : BackdropLayer
+    class Rules(val color: Color, val step: Dp) : BackdropLayer
+}
+
+private data class BackdropKey(
+    val style: AppearanceStyle,
+    val colors: OpenCodeColors,
+    val width: Float,
+    val height: Float,
+    val phase: Float,
+)
+
+/** Reuses the last frame's brushes while the size, palette, style and phase are unchanged. */
+private class BackdropCache {
+    private var key: BackdropKey? = null
+    private var layers: List<BackdropLayer> = emptyList()
+
+    fun layers(style: AppearanceStyle, colors: OpenCodeColors, width: Float, height: Float, phase: Float): List<BackdropLayer> {
+        val next = BackdropKey(style, colors, width, height, phase)
+        if (next == key) return layers
+        val built = buildBackdropLayers(style, colors, width, height, phase)
+        key = next
+        layers = built
+        return built
+    }
+}
+
+private fun DrawScope.drawBackdropLayers(layers: List<BackdropLayer>) {
+    for (layer in layers) {
+        when (layer) {
+            is BackdropLayer.Solid -> drawRect(layer.color)
+            is BackdropLayer.Fill -> drawRect(layer.brush, topLeft = Offset(layer.left, layer.top), size = Size(layer.width, layer.height))
+            is BackdropLayer.Fade -> drawRect(layer.brush, topLeft = Offset.Zero, size = Size(size.width, layer.height))
+            is BackdropLayer.Rules -> {
+                val step = layer.step.toPx()
+                var x = step
+                while (x < size.width) {
+                    drawLine(layer.color, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1f)
+                    x += step
+                }
+            }
+        }
+    }
+}
+
+private fun buildBackdropLayers(
+    style: AppearanceStyle,
+    colors: OpenCodeColors,
+    width: Float,
+    height: Float,
+    phase: Float,
+): List<BackdropLayer> {
+    val layers = ArrayList<BackdropLayer>(6)
+    layers += BackdropLayer.Solid(colors.canvas)
+    if (!style.hasBackdrop || width <= 0f || height <= 0f) return layers
     val reach = max(width, height)
     val dark = colors.isDark
     val link = colors.link
@@ -86,16 +181,28 @@ fun DrawScope.drawOpenCodeStyleBackdrop(
 
     fun bloom(color: Color, alpha: Float, cx: Float, cy: Float, radius: Float) {
         if (alpha <= 0f) return
-        drawRect(
+        val centerX = width * cx
+        val centerY = height * cy
+        val reachPx = reach * radius
+        if (reachPx <= 0f) return
+        // A bloom is transparent past its radius, so paint only the (clipped) square around that
+        // circle instead of blending a full-screen quad for every bloom. The brush is anchored to
+        // the square's corner to land on the same pixels.
+        val left = max(0f, centerX - reachPx)
+        val top = max(0f, centerY - reachPx)
+        val right = min(width, centerX + reachPx)
+        val bottom = min(height, centerY + reachPx)
+        if (right <= left || bottom <= top) return
+        layers += BackdropLayer.Fill(
             brush = Brush.radialGradient(
-                colors = listOf(
-                    color.copy(alpha = alpha),
-                    color.copy(alpha = alpha * 0.42f),
-                    Color.Transparent,
-                ),
-                center = Offset(width * cx, height * cy),
-                radius = reach * radius,
+                colors = listOf(color.copy(alpha = alpha), color.copy(alpha = alpha * 0.42f), Color.Transparent),
+                center = Offset(centerX - left, centerY - top),
+                radius = reachPx,
             ),
+            left = left,
+            top = top,
+            width = right - left,
+            height = bottom - top,
         )
     }
 
@@ -109,40 +216,41 @@ fun DrawScope.drawOpenCodeStyleBackdrop(
                 bloom(keyword, 0.10f * strength, 0.22f + dx * 0.6f, 0.18f + dy * 0.6f, 0.52f)
             }
             bloom(primary, 0.10f * strength, 0.5f - dx * 0.5f, 0.42f + dy * 0.5f, 0.60f)
-            drawRect(
-                Brush.verticalGradient(
+            val fadeHeight = height * 0.42f
+            layers += BackdropLayer.Fade(
+                brush = Brush.verticalGradient(
                     colors = listOf(Color.White.copy(alpha = if (dark) 0.03f else 0.22f), Color.Transparent),
-                    endY = height * 0.42f,
+                    endY = fadeHeight,
                 ),
+                height = fadeHeight,
             )
         }
         AppearanceStyle.Glass -> {
-            drawRect(
-                Brush.verticalGradient(
+            layers += BackdropLayer.Fill(
+                brush = Brush.verticalGradient(
                     0f to Color.White.copy(alpha = if (dark) 0.07f else 0.55f),
                     0.28f to primary.copy(alpha = if (dark) 0.06f else 0.035f),
                     1f to Color.Transparent,
                 ),
+                left = 0f,
+                top = 0f,
+                width = width,
+                height = height,
             )
             bloom(primary, if (dark) 0.10f else 0.06f, 0.94f, -0.02f, 0.62f)
             bloom(secondary, if (dark) 0.07f else 0.04f, 0.04f, 1.02f, 0.55f)
         }
         AppearanceStyle.Terminal -> {
-            drawRect(
-                Brush.verticalGradient(
+            val fadeHeight = height * 0.34f
+            layers += BackdropLayer.Fade(
+                brush = Brush.verticalGradient(
                     colors = listOf(colors.accent.copy(alpha = if (dark) 0.075f else 0.045f), Color.Transparent),
-                    endY = height * 0.34f,
+                    endY = fadeHeight,
                 ),
+                height = fadeHeight,
             )
             val line = colors.border.copy(alpha = colors.border.alpha * 0.35f)
-            if (line.alpha > 0f) {
-                val step = 28.dp.toPx()
-                var x = step
-                while (x < width) {
-                    drawLine(line, Offset(x, 0f), Offset(x, height), strokeWidth = 1f)
-                    x += step
-                }
-            }
+            if (line.alpha > 0f) layers += BackdropLayer.Rules(line, 28.dp)
         }
         AppearanceStyle.Neon -> {
             val strength = if (dark) 1f else 0.5f
@@ -154,6 +262,7 @@ fun DrawScope.drawOpenCodeStyleBackdrop(
             bloom(primary, 0.09f * strength, 0.55f - dx * 0.5f, 0.52f + dy * 0.5f, 0.46f)
         }
     }
+    return layers
 }
 
 private fun Color.chroma(): Float = maxOf(red, green, blue) - minOf(red, green, blue)

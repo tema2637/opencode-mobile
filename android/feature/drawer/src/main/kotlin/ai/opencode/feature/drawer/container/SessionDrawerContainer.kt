@@ -6,7 +6,6 @@ import ai.opencode.core.motion.rememberFrameDurationSeconds
 import ai.opencode.core.ui.LocalDrawerKeyboardSignals
 import ai.opencode.core.ui.LocalDrawerPanExclusion
 import ai.opencode.core.ui.OpenCodeTheme
-import ai.opencode.core.ui.openCodeBackdrop
 import ai.opencode.feature.drawer.R
 import ai.opencode.feature.drawer.catchup.CatchUpMetrics
 import ai.opencode.feature.drawer.catchup.CatchUpStack
@@ -278,7 +277,7 @@ fun SessionDrawerContainer(
     Box(
         modifier
             .fillMaxSize()
-            .openCodeBackdrop()
+            .background(colors.canvas)
             .onFocusChanged { holdsFocus = it.hasFocus }
             .drawerDirectionalPan(
                 regions = panRegions,
@@ -458,8 +457,7 @@ fun SessionDrawerContainer(
                             }
                         }
                     }
-                    .drawerPanCard(panRegions)
-                    .openCodeBackdrop(),
+                    .drawerPanCard(panRegions),
             ) {
                 Box(
                     Modifier
