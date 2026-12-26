@@ -10,7 +10,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -70,11 +69,11 @@ class OpenCodeStyleTokens(
     val style: AppearanceStyle,
     /** Material's shape scale for this style (dialogs, menus, fields, sheets). */
     val shapes: Shapes,
-    val cardShape: Shape,
-    val bubbleShape: Shape,
-    val controlShape: Shape,
-    val panelShape: Shape,
-    val sheetShape: Shape,
+    val cardShape: RoundedCornerShape,
+    val bubbleShape: RoundedCornerShape,
+    val controlShape: RoundedCornerShape,
+    val panelShape: RoundedCornerShape,
+    val sheetShape: RoundedCornerShape,
     /** Cards and grouped rows: opaque on Classic and Terminal, tinted or translucent on the rest. */
     val cardFill: Color,
     /** The cards' hairline: a solid border or a lit gradient. */

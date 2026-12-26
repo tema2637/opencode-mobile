@@ -224,7 +224,7 @@ fun SettingsPageScaffold(
                             navigation = back,
                             actions = actions,
                             scrollBehavior = scrollBehavior,
-                            containerColor = canvas,
+                            containerColor = barColor,
                         )
                     } else {
                         OpenCodeLargeTopBar(
