@@ -46,13 +46,13 @@ fun UpdateSettingsView(store: SettingsStore) {
     val current = AppVersion.current
     LaunchedEffect(Unit) { client.checkIfIdle() }
     val latest = when (state) {
-        is AppUpdateState.Available -> state.release.versionName
-        is AppUpdateState.Downloading -> state.release.versionName
-        is AppUpdateState.Ready -> state.release.versionName
-        is AppUpdateState.Failed -> state.release?.versionName ?: stringResource(R.string.settings_updates_unknown)
+        is AppUpdateState.Available -> releaseLabel(state.release)
+        is AppUpdateState.Downloading -> releaseLabel(state.release)
+        is AppUpdateState.Ready -> releaseLabel(state.release)
+        is AppUpdateState.Failed -> state.release?.let { releaseLabel(it) } ?: stringResource(R.string.settings_updates_unknown)
         is AppUpdateState.Checking -> stringResource(R.string.settings_updates_checking)
         AppUpdateState.Idle -> stringResource(R.string.settings_updates_unknown)
-        AppUpdateState.UpToDate -> current.version
+        AppUpdateState.UpToDate -> stringResource(R.string.settings_updates_version_format, current.version, current.build)
     }
 
     SettingsPageScaffold(title = stringResource(R.string.settings_updates_title), store = store) {
@@ -105,7 +105,7 @@ private fun UpdateAction(state: AppUpdateState, client: AppUpdateClient) {
             }
             is AppUpdateState.Available -> {
                 val release = state.release
-                StatusTitle(stringResource(R.string.settings_updates_available_title, release.versionName))
+                StatusTitle(stringResource(R.string.settings_updates_available_title, release.versionName, release.versionCode.toString()))
                 StatusBody(stringResource(R.string.settings_updates_available_body, formatSize(release.sizeBytes)))
                 OpenCodePrimaryButton(
                     text = stringResource(R.string.settings_updates_download),
@@ -141,7 +141,7 @@ private fun UpdateAction(state: AppUpdateState, client: AppUpdateClient) {
                 )
             }
             is AppUpdateState.Ready -> {
-                StatusTitle(stringResource(R.string.settings_updates_ready_title, state.release.versionName))
+                StatusTitle(stringResource(R.string.settings_updates_ready_title, state.release.versionName, state.release.versionCode.toString()))
                 StatusBody(stringResource(R.string.settings_updates_ready_body))
                 OpenCodePrimaryButton(
                     text = stringResource(R.string.settings_updates_install),
@@ -166,6 +166,10 @@ private fun UpdateAction(state: AppUpdateState, client: AppUpdateClient) {
         }
     }
 }
+
+@Composable
+private fun releaseLabel(release: AppUpdateRelease): String =
+    stringResource(R.string.settings_updates_version_format, release.versionName, release.versionCode.toString())
 
 @Composable
 private fun StatusTitle(text: String) {

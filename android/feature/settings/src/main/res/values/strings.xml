@@ -344,12 +344,12 @@
     <string name="settings_updates_size_mb">%1$s MB</string>
     <string name="settings_updates_up_to_date_title">Up to Date</string>
     <string name="settings_updates_up_to_date_body">You’re on the latest visual build (%1$s).</string>
-    <string name="settings_updates_available_title">Version %1$s Is Available</string>
+    <string name="settings_updates_available_title">Version %1$s (build %2$s) Is Available</string>
     <string name="settings_updates_available_body">Download %1$s, then install it over this build. Your servers, settings and sessions stay.</string>
     <string name="settings_updates_download">Download Update</string>
     <string name="settings_updates_downloading">Downloading… %1$d%%</string>
     <string name="settings_updates_downloading_sizes">%1$s of %2$s</string>
-    <string name="settings_updates_ready_title">Version %1$s Is Ready</string>
+    <string name="settings_updates_ready_title">Version %1$s (build %2$s) Is Ready</string>
     <string name="settings_updates_ready_body">Verified. Android will ask you to confirm the install; your data stays.</string>
     <string name="settings_updates_install">Install Update</string>
     <string name="settings_updates_failed_network">Couldn’t Check for Updates</string>
@@ -358,7 +358,7 @@
     <string name="settings_updates_failed_download_body">The download didn’t finish. Try again.</string>
     <string name="settings_updates_failed_verification">Couldn’t Verify the Update</string>
     <string name="settings_updates_failed_verification_body">The downloaded file doesn’t match the published build. Try again.</string>
-    <string name="settings_updates_value_available">Version %1$s available</string>
+    <string name="settings_updates_value_available">Version %1$s (build %2$s) available</string>
     <string name="settings_updates_value_ready">Ready to install</string>
     <string name="settings_updates_badge_new">New</string>
 </resources>

@@ -314,7 +314,7 @@ private fun SettingsRootPage(store: SettingsStore) {
                 if (updates.isEnabled) {
                     SettingsDivider(inset = true)
                     val updateValue = when (updateState) {
-                        is AppUpdateState.Available -> stringResource(R.string.settings_updates_value_available, updateState.release.versionName)
+                        is AppUpdateState.Available -> stringResource(R.string.settings_updates_value_available, updateState.release.versionName, updateState.release.versionCode.toString())
                         is AppUpdateState.Downloading -> stringResource(R.string.settings_updates_downloading, (updateState.progress * 100f).roundToInt())
                         is AppUpdateState.Ready -> stringResource(R.string.settings_updates_value_ready)
                         else -> null
