@@ -22,6 +22,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -30,6 +31,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
+import java.io.FileOutputStream
 import java.security.MessageDigest
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -196,49 +198,87 @@ class AppUpdateClient(
         val context = dependency(AppContext)
         val dir = updatesDir(context)
         dir.mkdirs()
-        dir.listFiles()?.filter { it.name.endsWith(PART_SUFFIX) }?.forEach { it.delete() }
+        val suffix = "${release.versionCode}$PART_SUFFIX"
+        dir.listFiles()?.filter { it.name.endsWith(PART_SUFFIX) && !it.name.endsWith(suffix) }?.forEach { it.delete() }
         val target = File(dir, UPDATE_APK_NAME)
-        val part = File(dir, "$UPDATE_APK_NAME.${System.nanoTime()}$PART_SUFFIX")
-        val call = httpClient(readTimeoutSeconds = 60L).newCall(Request.Builder().url(UPDATE_APK_URL).build())
+        val part = File(dir, "$UPDATE_APK_NAME.$suffix")
+        if (release.sizeBytes > 0L && part.length() > release.sizeBytes) part.delete()
+        var attempt = 0
+        while (true) {
+            attempt++
+            if (release.sizeBytes > 0L && part.length() == release.sizeBytes) break
+            try {
+                if (fetchIntoPart(release, part, onProgress)) break
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: UpdateFailure) {
+                throw failure
+            } catch (error: Exception) {
+                currentCoroutineContext().ensureActive()
+                AppLog.network.notice { "Update download interrupted at ${part.length()} bytes: ${error.javaClass.simpleName}" }
+            }
+            currentCoroutineContext().ensureActive()
+            if (attempt >= MAX_DOWNLOAD_ATTEMPTS) throw UpdateFailure(AppUpdateError.download)
+            if (release.sizeBytes > 0L && part.length() >= release.sizeBytes) break
+            delay(RETRY_DELAY_MS * attempt.coerceAtMost(3))
+        }
+        val sizeOk = release.sizeBytes <= 0L || part.length() == release.sizeBytes
+        val sha256 = fileSha256(part)
+        val hashOk = release.sha256.isEmpty() || (sha256 != null && sha256.equals(release.sha256, ignoreCase = true))
+        if (!sizeOk || !hashOk) {
+            part.delete()
+            throw UpdateFailure(AppUpdateError.verification)
+        }
+        if (target.exists()) target.delete()
+        if (!part.renameTo(target)) {
+            part.copyTo(target, overwrite = true)
+            part.delete()
+        }
+    }
+
+    /** One HTTP attempt into [part], resuming from its current length; true once it holds the whole body. */
+    private suspend fun fetchIntoPart(release: AppUpdateRelease, part: File, onProgress: (Long, Long) -> Unit): Boolean {
+        val existing = if (part.isFile) part.length() else 0L
+        val request = Request.Builder().url(UPDATE_APK_URL).apply {
+            if (existing > 0L) header("Range", "bytes=$existing-")
+        }.build()
+        val call = httpClient(readTimeoutSeconds = 60L).newCall(request)
         activeCall = call
         try {
-            val sha256 = call.execute().use { response ->
+            call.execute().use { response ->
+                if (response.code == HTTP_RANGE_NOT_SATISFIABLE) {
+                    part.delete()
+                    throw UpdateFailure(AppUpdateError.download)
+                }
                 if (!response.isSuccessful) throw UpdateFailure(AppUpdateError.download)
                 val body = response.body
-                val total = body.contentLength().takeIf { it > 0L } ?: release.sizeBytes
-                val digest = MessageDigest.getInstance("SHA-256")
-                var downloaded = 0L
-                onProgress(0L, total)
+                val resuming = response.code == HTTP_PARTIAL_CONTENT && existing > 0L
+                val start = if (resuming) existing else 0L
+                val length = body.contentLength()
+                val total = release.sizeBytes.takeIf { it > 0L } ?: (start + length).takeIf { length > 0L } ?: 0L
+                var downloaded = start
+                onProgress(downloaded, total)
                 body.byteStream().use { input ->
-                    part.outputStream().use { output ->
+                    FileOutputStream(part, resuming).use { output ->
                         val buffer = ByteArray(DOWNLOAD_BUFFER_BYTES)
                         while (true) {
                             currentCoroutineContext().ensureActive()
                             val read = input.read(buffer)
                             if (read < 0) break
                             output.write(buffer, 0, read)
-                            digest.update(buffer, 0, read)
                             downloaded += read
                             onProgress(downloaded, total)
                         }
                     }
                 }
-                digest.digest().toHex()
-            }
-            if (release.sizeBytes > 0L && part.length() != release.sizeBytes) throw UpdateFailure(AppUpdateError.verification)
-            if (release.sha256.isNotEmpty() && !sha256.equals(release.sha256, ignoreCase = true)) throw UpdateFailure(AppUpdateError.verification)
-            if (target.exists()) target.delete()
-            if (!part.renameTo(target)) {
-                part.copyTo(target, overwrite = true)
-                part.delete()
+                onProgress(downloaded, total)
+                if (length >= 0L && downloaded - start != length) return false
+                if (total > 0L && downloaded != total) return false
+                return true
             }
         } catch (cancelled: CancellationException) {
             call.cancel()
-            part.delete()
             throw cancelled
-        } catch (error: Exception) {
-            part.delete()
-            throw error
         } finally {
             if (activeCall === call) activeCall = null
         }
@@ -266,18 +306,7 @@ class AppUpdateClient(
             file.delete()
             return false
         }
-        val sha256 = runCatching {
-            file.inputStream().use { input ->
-                val digest = MessageDigest.getInstance("SHA-256")
-                val buffer = ByteArray(DOWNLOAD_BUFFER_BYTES)
-                while (true) {
-                    val read = input.read(buffer)
-                    if (read < 0) break
-                    digest.update(buffer, 0, read)
-                }
-                digest.digest().toHex()
-            }
-        }.getOrNull()
+        val sha256 = fileSha256(file)
         val matches = sha256 != null && sha256.equals(release.sha256, ignoreCase = true)
         if (!matches) file.delete()
         return matches
@@ -296,6 +325,10 @@ class AppUpdateClient(
         private const val APK_MIME_TYPE = "application/vnd.android.package-archive"
         private const val DOWNLOAD_BUFFER_BYTES = 64 * 1024
         private const val PROGRESS_INTERVAL_MS = 120L
+        private const val MAX_DOWNLOAD_ATTEMPTS = 8
+        private const val RETRY_DELAY_MS = 1_000L
+        private const val HTTP_PARTIAL_CONTENT = 206
+        private const val HTTP_RANGE_NOT_SATISFIABLE = 416
 
         override val liveValue: AppUpdateClient by lazy { AppUpdateClient() }
         override val testValue: AppUpdateClient get() = AppUpdateClient(enabled = { false })
@@ -304,6 +337,19 @@ class AppUpdateClient(
 
 /** The visual channel is the fork's debug build; the release package has no feed to read. */
 private fun isVisualChannel(): Boolean = runCatching { dependency(AppContext).packageName.endsWith(".debug") }.getOrDefault(false)
+
+private fun fileSha256(file: File): String? = runCatching {
+    file.inputStream().use { input ->
+        val digest = MessageDigest.getInstance("SHA-256")
+        val buffer = ByteArray(64 * 1024)
+        while (true) {
+            val read = input.read(buffer)
+            if (read < 0) break
+            digest.update(buffer, 0, read)
+        }
+        digest.digest().toHex()
+    }
+}.getOrNull()
 
 internal fun parseAppUpdateRelease(json: String): AppUpdateRelease? = runCatching {
     val root = JSONObject(json)
