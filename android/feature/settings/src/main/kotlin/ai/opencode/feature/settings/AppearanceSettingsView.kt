@@ -503,8 +503,8 @@ private const val PreviewMaxHeightFraction = 0.6f
 @Composable
 private fun ThemeCardRow(isFirst: Boolean, isLast: Boolean, content: @Composable ColumnScope.() -> Unit) {
     val style = OpenCodeTheme.style
-    val top = if (isFirst) style.cardShape.topStart else 0.dp
-    val bottom = if (isLast) style.cardShape.bottomStart else 0.dp
+    val top = if (isFirst) style.cardCorner else 0.dp
+    val bottom = if (isLast) style.cardCorner else 0.dp
     val shape = RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
     Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(shape).background(style.borderBrush)) {
         Column(
