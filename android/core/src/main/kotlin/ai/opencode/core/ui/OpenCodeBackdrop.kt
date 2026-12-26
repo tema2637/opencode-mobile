@@ -70,9 +70,16 @@ fun DrawScope.drawOpenCodeStyleBackdrop(
     val height = size.height
     val reach = max(width, height)
     val dark = colors.isDark
-    val accent = colors.accent
     val link = colors.link
     val keyword = colors.variant.syntaxKeyword.color
+    // Palettes whose accent is a near-neutral (OpenCode's #DBDBDB) would bloom grey fog; the
+    // link and keyword tokens carry the hue instead.
+    val primary = if (colors.accent.chroma() >= 0.16f) colors.accent else if (link.chroma() >= keyword.chroma()) link else keyword
+    val secondary = when {
+        link != primary && link.chroma() >= 0.08f -> link
+        keyword != primary -> keyword
+        else -> colors.accent
+    }
     val angle = phase * 2f * PI.toFloat()
     val dx = sin(angle) * 0.06f
     val dy = cos(angle) * 0.045f
@@ -96,10 +103,12 @@ fun DrawScope.drawOpenCodeStyleBackdrop(
         AppearanceStyle.Classic -> Unit
         AppearanceStyle.Aurora -> {
             val strength = if (dark) 1f else 0.72f
-            bloom(accent, 0.24f * strength, 0.88f + dx, 0.06f + dy, 0.78f)
-            bloom(link, 0.15f * strength, 0.06f - dx, 0.80f - dy, 0.70f)
-            bloom(keyword, 0.10f * strength, 0.22f + dx * 0.6f, 0.18f + dy * 0.6f, 0.52f)
-            bloom(accent, 0.10f * strength, 0.5f - dx * 0.5f, 0.42f + dy * 0.5f, 0.60f)
+            bloom(primary, 0.24f * strength, 0.88f + dx, 0.06f + dy, 0.78f)
+            bloom(secondary, 0.15f * strength, 0.06f - dx, 0.80f - dy, 0.70f)
+            if (keyword != primary && keyword != secondary) {
+                bloom(keyword, 0.10f * strength, 0.22f + dx * 0.6f, 0.18f + dy * 0.6f, 0.52f)
+            }
+            bloom(primary, 0.10f * strength, 0.5f - dx * 0.5f, 0.42f + dy * 0.5f, 0.60f)
             drawRect(
                 Brush.verticalGradient(
                     colors = listOf(Color.White.copy(alpha = if (dark) 0.03f else 0.22f), Color.Transparent),
@@ -111,17 +120,17 @@ fun DrawScope.drawOpenCodeStyleBackdrop(
             drawRect(
                 Brush.verticalGradient(
                     0f to Color.White.copy(alpha = if (dark) 0.07f else 0.55f),
-                    0.28f to accent.copy(alpha = if (dark) 0.06f else 0.035f),
+                    0.28f to primary.copy(alpha = if (dark) 0.06f else 0.035f),
                     1f to Color.Transparent,
                 ),
             )
-            bloom(accent, if (dark) 0.10f else 0.06f, 0.94f, -0.02f, 0.62f)
-            bloom(link, if (dark) 0.07f else 0.04f, 0.04f, 1.02f, 0.55f)
+            bloom(primary, if (dark) 0.10f else 0.06f, 0.94f, -0.02f, 0.62f)
+            bloom(secondary, if (dark) 0.07f else 0.04f, 0.04f, 1.02f, 0.55f)
         }
         AppearanceStyle.Terminal -> {
             drawRect(
                 Brush.verticalGradient(
-                    colors = listOf(accent.copy(alpha = if (dark) 0.075f else 0.045f), Color.Transparent),
+                    colors = listOf(colors.accent.copy(alpha = if (dark) 0.075f else 0.045f), Color.Transparent),
                     endY = height * 0.34f,
                 ),
             )
@@ -137,10 +146,14 @@ fun DrawScope.drawOpenCodeStyleBackdrop(
         }
         AppearanceStyle.Neon -> {
             val strength = if (dark) 1f else 0.5f
-            bloom(accent, 0.30f * strength, 0.90f + dx, 0.02f + dy, 0.84f)
-            bloom(link, 0.23f * strength, 0.08f - dx, 0.94f - dy, 0.78f)
-            bloom(keyword, 0.12f * strength, 0.14f + dx, 0.18f, 0.50f)
-            bloom(accent, 0.12f * strength, 0.55f - dx * 0.5f, 0.52f + dy * 0.5f, 0.62f)
+            bloom(primary, 0.32f * strength, 0.90f + dx, 0.02f + dy, 0.64f)
+            bloom(secondary, 0.24f * strength, 0.08f - dx, 0.95f - dy, 0.60f)
+            if (keyword != primary && keyword != secondary) {
+                bloom(keyword, 0.11f * strength, 0.14f + dx, 0.18f, 0.38f)
+            }
+            bloom(primary, 0.09f * strength, 0.55f - dx * 0.5f, 0.52f + dy * 0.5f, 0.46f)
         }
     }
 }
+
+private fun Color.chroma(): Float = maxOf(red, green, blue) - minOf(red, green, blue)
