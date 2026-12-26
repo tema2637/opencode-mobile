@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings.update
 
+import ai.opencode.feature.settings.R
 import android.content.Context
 import androidx.core.content.FileProvider
 

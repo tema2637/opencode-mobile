@@ -65,7 +65,7 @@ private class UpdateFailure(val error: AppUpdateError) : Exception(error.name)
  * the installed one, checks the SHA-256, and hands it to Android's package installer.
  */
 class AppUpdateClient(
-    private val isEnabled: () -> Boolean = { isVisualChannel() },
+    private val enabled: () -> Boolean = { isVisualChannel() },
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) {
     private val scope: CoroutineScope by lazy { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
@@ -77,11 +77,11 @@ class AppUpdateClient(
     private var activeCall: Call? = null
     private var lastProgressAt = 0L
 
-    val isEnabled: Boolean get() = isEnabled()
+    val isEnabled: Boolean get() = enabled()
 
     /** Checks the release feed; keeps a downloaded, verified APK when it is still the newest build. */
     fun check() {
-        if (!isEnabled) return
+        if (!enabled()) return
         val previous = state
         if (previous is AppUpdateState.Checking || previous is AppUpdateState.Downloading) return
         state = AppUpdateState.Checking
@@ -112,7 +112,7 @@ class AppUpdateClient(
 
     /** Downloads the APK of the available release (or retries a failed one) and verifies it. */
     fun download() {
-        if (!isEnabled) return
+        if (!enabled()) return
         val release = when (val current = state) {
             is AppUpdateState.Available -> current.release
             is AppUpdateState.Failed -> current.release
@@ -298,7 +298,7 @@ class AppUpdateClient(
         private const val PROGRESS_INTERVAL_MS = 120L
 
         override val liveValue: AppUpdateClient by lazy { AppUpdateClient() }
-        override val testValue: AppUpdateClient get() = AppUpdateClient(isEnabled = { false })
+        override val testValue: AppUpdateClient get() = AppUpdateClient(enabled = { false })
     }
 }
 
