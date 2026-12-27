@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">ہر تھاں %1$s توں سائن آؤٹ کریے؟</string>
     <string name="settings_connections_remove_description">%2$s تے %1$s ایہہ اکاؤنٹ ورتنا بند کر دیوے گا۔</string>
     <string name="settings_connections_needs_sign_in">سائن ان چاہیدا اے</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">اپنا پرووائیڈر شامل کرو</string>
+    <string name="settings_connections_custom_description">OpenAI نال کم کرن والا پرووائیڈر شامل کرو۔ ایہہ سرور تے opencode.json وچ محفوظ ہو جاندا اے۔</string>
+    <string name="settings_connections_custom_loading_config">کنفیگریشن لوڈ ہو رہی اے…</string>
+    <string name="settings_connections_custom_provider_id_label">پرووائیڈر ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">ڈسپلے ناں</string>
+    <string name="settings_connections_custom_display_name_placeholder">میرا پرووائیڈر</string>
+    <string name="settings_connections_custom_protocol_header">API پروٹوکول</string>
+    <string name="settings_connections_custom_protocol_chat">چیٹ کمپلیشنز</string>
+    <string name="settings_connections_custom_protocol_responses">رسپانسز</string>
+    <string name="settings_connections_custom_base_url_label">بنیادی URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">ماڈل</string>
+    <string name="settings_connections_custom_model_id_label">ماڈل ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">ماڈل دا ناں</string>
+    <string name="settings_connections_custom_model_name_placeholder">اختیاری ناں</string>
+    <string name="settings_connections_custom_remove_model">ماڈل ہٹاؤ</string>
+    <string name="settings_connections_custom_add_model">ماڈل شامل کرو</string>
+    <string name="settings_connections_custom_fetch_models">دستیاب ماڈل لیاؤ</string>
+    <string name="settings_connections_custom_add_selected">چُنیا ہویا شامل کرو (%1$d)</string>
+    <string name="settings_connections_custom_create">پرووائیڈر بناؤ</string>
+    <string name="settings_connections_custom_footer">پرووائیڈر %1$s تے opencode.json وچ محفوظ ہو جاندا اے تے آپے فیر لوڈ ہو جاندا اے۔</string>
+    <string name="settings_connections_custom_badge">اپنا</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d ماڈل</item>
+        <item quantity="other">%1$d ماڈل</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">کوئی ماڈل نئیں لبھا۔</string>
+    <string name="settings_connections_custom_models_required">گھٹو گھٹ اک ماڈل شامل کرو۔</string>
+    <string name="settings_connections_custom_model_id_required">ماڈل ID درج کرو۔</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s دو وار درج اے۔</string>
+    <string name="settings_connections_custom_id_required">پرووائیڈر ID درج کرو۔</string>
+    <string name="settings_connections_custom_id_invalid">چھوٹے انگریزی حرف، نمبر، ڈاٹ، ڈیش تے انڈر سکور ورتو، تے شروعات حرف یا نمبر نال کرو۔</string>
+    <string name="settings_connections_custom_id_exists">ایس ID والا پرووائیڈر پہلے ای موجود اے۔</string>
+    <string name="settings_connections_custom_url_required">بنیادی URL درج کرو۔</string>
+    <string name="settings_connections_custom_url_invalid">صحیح HTTP یا HTTPS بنیادی URL درج کرو۔</string>
+    <string name="settings_connections_custom_url_insecure">سادہ HTTP صرف لوکل یا پرائیویٹ نیٹ ورک پتیاں لئی ای چلدی اے۔</string>
+    <string name="settings_connections_custom_key_required">API کلید درج کرو۔</string>
+    <string name="settings_connections_custom_key_invalid">API کلید وچ اجازت نہ دتے گئے حرف نیں۔</string>
     <!-- Shared values -->
     <string name="settings_value_on">چالو</string>
     <string name="settings_value_off">بند</string>

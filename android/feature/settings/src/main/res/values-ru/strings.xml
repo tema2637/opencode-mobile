@@ -177,6 +177,50 @@
     <string name="settings_connections_sign_out_title">Выйти из %1$s везде?</string>
     <string name="settings_connections_remove_description">%1$s перестанет использовать этот аккаунт на %2$s.</string>
     <string name="settings_connections_needs_sign_in">Нужен вход</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Добавить свой провайдер</string>
+    <string name="settings_connections_custom_description">Добавьте провайдер, совместимый с OpenAI. Он сохраняется в opencode.json на сервере.</string>
+    <string name="settings_connections_custom_loading_config">Загрузка конфигурации…</string>
+    <string name="settings_connections_custom_provider_id_label">ID провайдера</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Отображаемое имя</string>
+    <string name="settings_connections_custom_display_name_placeholder">Мой провайдер</string>
+    <string name="settings_connections_custom_protocol_header">Протокол API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Базовый URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Модели</string>
+    <string name="settings_connections_custom_model_id_label">ID модели</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Название модели</string>
+    <string name="settings_connections_custom_model_name_placeholder">Необязательное название</string>
+    <string name="settings_connections_custom_remove_model">Удалить модель</string>
+    <string name="settings_connections_custom_add_model">Добавить модель</string>
+    <string name="settings_connections_custom_fetch_models">Загрузить доступные модели</string>
+    <string name="settings_connections_custom_add_selected">Добавить выбранные (%1$d)</string>
+    <string name="settings_connections_custom_create">Создать провайдера</string>
+    <string name="settings_connections_custom_footer">Провайдер сохраняется в opencode.json на сервере (%1$s) и перезагружается автоматически.</string>
+    <string name="settings_connections_custom_badge">Свой</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d модель</item>
+        <item quantity="few">%1$d модели</item>
+        <item quantity="many">%1$d моделей</item>
+        <item quantity="other">%1$d модели</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Модели не найдены.</string>
+    <string name="settings_connections_custom_models_required">Добавьте хотя бы одну модель.</string>
+    <string name="settings_connections_custom_model_id_required">Введите ID модели.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s указан дважды.</string>
+    <string name="settings_connections_custom_id_required">Введите ID провайдера.</string>
+    <string name="settings_connections_custom_id_invalid">Используйте строчные буквы, цифры, точки, дефисы и подчёркивания; начинайте с буквы или цифры.</string>
+    <string name="settings_connections_custom_id_exists">Провайдер с таким ID уже существует.</string>
+    <string name="settings_connections_custom_url_required">Введите базовый URL.</string>
+    <string name="settings_connections_custom_url_invalid">Введите корректный базовый URL HTTP или HTTPS.</string>
+    <string name="settings_connections_custom_url_insecure">HTTP без шифрования разрешён только для локальных или частных адресов сети.</string>
+    <string name="settings_connections_custom_key_required">Введите ключ API.</string>
+    <string name="settings_connections_custom_key_invalid">Ключ API содержит недопустимые символы.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Включено</string>
     <string name="settings_value_off">Выключено</string>

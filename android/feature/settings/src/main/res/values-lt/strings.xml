@@ -177,6 +177,50 @@
     <string name="settings_connections_sign_out_title">Atsijungti nuo %1$s visur?</string>
     <string name="settings_connections_remove_description">%1$s nustos naudoti šią paskyrą (%2$s).</string>
     <string name="settings_connections_needs_sign_in">Reikia prisijungti</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Pridėti pasirinktinį teikėją</string>
+    <string name="settings_connections_custom_description">Pridėkite su OpenAI suderinamą teikėją. Jis išsaugomas serveryje esančiame opencode.json.</string>
+    <string name="settings_connections_custom_loading_config">Įkeliama konfigūracija…</string>
+    <string name="settings_connections_custom_provider_id_label">Teikėjo ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Rodomasis pavadinimas</string>
+    <string name="settings_connections_custom_display_name_placeholder">Mano teikėjas</string>
+    <string name="settings_connections_custom_protocol_header">API protokolas</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Bazinis URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modeliai</string>
+    <string name="settings_connections_custom_model_id_label">Modelio ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Modelio pavadinimas</string>
+    <string name="settings_connections_custom_model_name_placeholder">Neprivalomas pavadinimas</string>
+    <string name="settings_connections_custom_remove_model">Pašalinti modelį</string>
+    <string name="settings_connections_custom_add_model">Pridėti modelį</string>
+    <string name="settings_connections_custom_fetch_models">Gauti galimus modelius</string>
+    <string name="settings_connections_custom_add_selected">Pridėti pasirinktus (%1$d)</string>
+    <string name="settings_connections_custom_create">Sukurti teikėją</string>
+    <string name="settings_connections_custom_footer">Teikėjas išsaugomas %1$s esančiame opencode.json ir įkeliamas iš naujo automatiškai.</string>
+    <string name="settings_connections_custom_badge">Pasirinktinis</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d modelis</item>
+        <item quantity="few">%1$d modeliai</item>
+        <item quantity="many">%1$d modelio</item>
+        <item quantity="other">%1$d modelių</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Modelių nerasta.</string>
+    <string name="settings_connections_custom_models_required">Pridėkite bent vieną modelį.</string>
+    <string name="settings_connections_custom_model_id_required">Įveskite modelio ID.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s įrašytas du kartus.</string>
+    <string name="settings_connections_custom_id_required">Įveskite teikėjo ID.</string>
+    <string name="settings_connections_custom_id_invalid">Naudokite mažąsias raides, skaičius, taškus, brūkšnelius ir pabraukimus, pradedant raide arba skaičiumi.</string>
+    <string name="settings_connections_custom_id_exists">Teikėjas su šiuo ID jau yra.</string>
+    <string name="settings_connections_custom_url_required">Įveskite bazinį URL.</string>
+    <string name="settings_connections_custom_url_invalid">Įveskite tinkamą HTTP arba HTTPS bazinį URL.</string>
+    <string name="settings_connections_custom_url_insecure">Paprastas HTTP leidžiamas tik vietiniams arba privataus tinklo adresams.</string>
+    <string name="settings_connections_custom_key_required">Įveskite API raktą.</string>
+    <string name="settings_connections_custom_key_invalid">API rakte yra neleidžiamų simbolių.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Įjungta</string>
     <string name="settings_value_off">Išjungta</string>

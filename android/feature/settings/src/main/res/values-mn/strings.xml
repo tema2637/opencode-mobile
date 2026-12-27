@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">Бүх газарт %1$s бүртгэлээс гарах уу?</string>
     <string name="settings_connections_remove_description">%1$s нь %2$s дээр энэ бүртгэлийг ашиглахаа болино.</string>
     <string name="settings_connections_needs_sign_in">Нэвтрэх шаардлагатай</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Өөрийн үйлчилгээ үзүүлэгч нэмэх</string>
+    <string name="settings_connections_custom_description">OpenAI-той нийцэх үйлчилгээ үзүүлэгч нэмэх. Энэ нь сервер дээрх opencode.json файлд хадгалагдана.</string>
+    <string name="settings_connections_custom_loading_config">Тохиргоог ачаалж байна…</string>
+    <string name="settings_connections_custom_provider_id_label">Үйлчилгээ үзүүлэгчийн ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Харагдах нэр</string>
+    <string name="settings_connections_custom_display_name_placeholder">Миний үйлчилгээ үзүүлэгч</string>
+    <string name="settings_connections_custom_protocol_header">API протокол</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Үндсэн URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Загварууд</string>
+    <string name="settings_connections_custom_model_id_label">Загварын ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Загварын нэр</string>
+    <string name="settings_connections_custom_model_name_placeholder">Нэр (заавал биш)</string>
+    <string name="settings_connections_custom_remove_model">Загвар арилгах</string>
+    <string name="settings_connections_custom_add_model">Загвар нэмэх</string>
+    <string name="settings_connections_custom_fetch_models">Боломжтой загваруудыг татах</string>
+    <string name="settings_connections_custom_add_selected">Сонгосныг нэмэх (%1$d)</string>
+    <string name="settings_connections_custom_create">Үйлчилгээ үзүүлэгч үүсгэх</string>
+    <string name="settings_connections_custom_footer">Үйлчилгээ үзүүлэгч нь %1$s дээрх opencode.json файлд хадгалагдаж, автоматаар дахин ачаалагдана.</string>
+    <string name="settings_connections_custom_badge">Өөрийн</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d загвар</item>
+        <item quantity="other">%1$d загвар</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Загвар олдсонгүй.</string>
+    <string name="settings_connections_custom_models_required">Дор хаяж нэг загвар нэмнэ үү.</string>
+    <string name="settings_connections_custom_model_id_required">Загварын ID оруулна уу.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s хоёр удаа бичигдсэн байна.</string>
+    <string name="settings_connections_custom_id_required">Үйлчилгээ үзүүлэгчийн ID оруулна уу.</string>
+    <string name="settings_connections_custom_id_invalid">Жижиг үсэг, тоо, цэг, зураас, доогуур зураас ашиглах ба эхлэл нь үсэг эсвэл тоо байх ёстой.</string>
+    <string name="settings_connections_custom_id_exists">Энэ ID-тай үйлчилгээ үзүүлэгч аль хэдийн байна.</string>
+    <string name="settings_connections_custom_url_required">Үндсэн URL оруулна уу.</string>
+    <string name="settings_connections_custom_url_invalid">Зөв HTTP эсвэл HTTPS үндсэн URL оруулна уу.</string>
+    <string name="settings_connections_custom_url_insecure">Энгийн HTTP-г зөвхөн локал эсвэл дотоод сүлжээний хаягт ашиглахыг зөвшөөрнө.</string>
+    <string name="settings_connections_custom_key_required">API түлхүүр оруулна уу.</string>
+    <string name="settings_connections_custom_key_invalid">API түлхүүрт зөвшөөрөхгүй тэмдэгт байна.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Асаалттай</string>
     <string name="settings_value_off">Унтраалттай</string>

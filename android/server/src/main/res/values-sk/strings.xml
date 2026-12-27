@@ -128,6 +128,14 @@
     <string name="server_error_pairing_expired">Tento párovací kód vypršal alebo už bol použitý. Párovacie odkazy fungujú len raz a rýchlo vypršia – náhľady odkazov v Správach alebo Slacku ich môžu spotrebovať. Získajte nový kód cez Nastavenia › Párovanie v OpenCode Desktop alebo spustite `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Nepodarilo sa spárovať, pretože tento server nepodporuje párovacie odkazy. Aktualizujte OpenCode Desktop alebo CLI na počítači, prípadne zadajte server ručne.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Tento server nepodporuje vlastných poskytovateľov.</string>
+    <string name="server_error_provider_config_invalid">Nepodarilo sa prečítať opencode.json na serveri.</string>
+    <string name="server_error_provider_exists">Poskytovateľ s týmto ID už existuje.</string>
+    <string name="server_error_provider_models_invalid">Poskytovateľ vrátil modely v neočakávanom formáte.</string>
+    <string name="server_error_provider_models_unauthorized">Poskytovateľ odmietol API kľúč.</string>
+    <string name="server_error_insecure_url">Nezabezpečené HTTP nie je pre túto adresu povolené.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Zadajte platnú HTTP alebo HTTPS URL servera.</string>
     <string name="server_error_credentials_rejected">Server odmietol tieto prihlasovacie údaje.</string>

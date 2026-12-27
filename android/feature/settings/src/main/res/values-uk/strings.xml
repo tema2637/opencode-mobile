@@ -177,6 +177,50 @@
     <string name="settings_connections_sign_out_title">Вийти з %1$s усюди?</string>
     <string name="settings_connections_remove_description">%1$s припинить використовувати цей обліковий запис на %2$s.</string>
     <string name="settings_connections_needs_sign_in">Потрібен вхід</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Додати власного провайдера</string>
+    <string name="settings_connections_custom_description">Додайте провайдера, сумісного з OpenAI. Його буде збережено в opencode.json на сервері.</string>
+    <string name="settings_connections_custom_loading_config">Завантаження конфігурації…</string>
+    <string name="settings_connections_custom_provider_id_label">ID провайдера</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Відображувана назва</string>
+    <string name="settings_connections_custom_display_name_placeholder">Мій провайдер</string>
+    <string name="settings_connections_custom_protocol_header">Протокол API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Базова URL-адреса</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Моделі</string>
+    <string name="settings_connections_custom_model_id_label">ID моделі</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Назва моделі</string>
+    <string name="settings_connections_custom_model_name_placeholder">Необов’язкова назва</string>
+    <string name="settings_connections_custom_remove_model">Видалити модель</string>
+    <string name="settings_connections_custom_add_model">Додати модель</string>
+    <string name="settings_connections_custom_fetch_models">Завантажити доступні моделі</string>
+    <string name="settings_connections_custom_add_selected">Додати вибрані (%1$d)</string>
+    <string name="settings_connections_custom_create">Створити провайдера</string>
+    <string name="settings_connections_custom_footer">Провайдера буде збережено в opencode.json на %1$s і перезавантажено автоматично.</string>
+    <string name="settings_connections_custom_badge">Власний</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d модель</item>
+        <item quantity="few">%1$d моделі</item>
+        <item quantity="many">%1$d моделей</item>
+        <item quantity="other">%1$d моделі</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Моделей не знайдено.</string>
+    <string name="settings_connections_custom_models_required">Додайте принаймні одну модель.</string>
+    <string name="settings_connections_custom_model_id_required">Введіть ID моделі.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s вказано двічі.</string>
+    <string name="settings_connections_custom_id_required">Введіть ID провайдера.</string>
+    <string name="settings_connections_custom_id_invalid">Використовуйте малі літери, цифри, крапки, дефіси та підкреслення; починайте з літери або цифри.</string>
+    <string name="settings_connections_custom_id_exists">Провайдер із таким ID уже існує.</string>
+    <string name="settings_connections_custom_url_required">Введіть базову URL-адресу.</string>
+    <string name="settings_connections_custom_url_invalid">Введіть дійсну базову URL-адресу HTTP або HTTPS.</string>
+    <string name="settings_connections_custom_url_insecure">Звичайний HTTP дозволено лише для локальних або приватних мережевих адрес.</string>
+    <string name="settings_connections_custom_key_required">Введіть ключ API.</string>
+    <string name="settings_connections_custom_key_invalid">Ключ API містить заборонені символи.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Увімкнено</string>
     <string name="settings_value_off">Вимкнено</string>

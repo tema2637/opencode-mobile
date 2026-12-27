@@ -128,6 +128,14 @@
     <string name="server_error_pairing_expired">Ta koda za seznanjanje je potekla ali je bila že uporabljena. Povezave za seznanjanje delujejo le enkrat in hitro potečejo – predogledi povezav v Sporočilih ali Slacku jih lahko porabijo. Pridobite novo kodo v razdelku Nastavitve › Seznanjanje v OpenCode Desktop ali zaženite `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Seznanjanje ni uspelo, ker ta strežnik ne podpira povezav za seznanjanje. Posodobite OpenCode Desktop ali CLI na računalniku ali pa strežnik vnesite ročno.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Ta strežnik ne podpira ponudnikov po meri.</string>
+    <string name="server_error_provider_config_invalid">Strežnikove datoteke opencode.json ni bilo mogoče prebrati.</string>
+    <string name="server_error_provider_exists">Ponudnik s tem ID-jem že obstaja.</string>
+    <string name="server_error_provider_models_invalid">Ponudnik je vrnil modele v nepričakovani obliki.</string>
+    <string name="server_error_provider_models_unauthorized">Ponudnik je zavrnil ključ API.</string>
+    <string name="server_error_insecure_url">Navaden HTTP za ta naslov ni dovoljen.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Vnesite veljaven URL strežnika HTTP ali HTTPS.</string>
     <string name="server_error_credentials_rejected">Strežnik je zavrnil te prijavne podatke.</string>

@@ -128,6 +128,14 @@
     <string name="server_error_pairing_expired">Термін дії цього коду сполучення минув, або його вже використано. Посилання для сполучення одноразові й швидко втрачають чинність — попередній перегляд у «Повідомленнях» чи Slack може їх використати. Отримайте новий код у розділі «Налаштування › Сполучення» в OpenCode Desktop або виконайте `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Не вдалося сполучити: цей сервер не підтримує посилання для сполучення. Оновіть OpenCode Desktop чи CLI на комп’ютері або додайте сервер вручну.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Цей сервер не підтримує власних провайдерів.</string>
+    <string name="server_error_provider_config_invalid">Не вдалося прочитати opencode.json на сервері.</string>
+    <string name="server_error_provider_exists">Провайдер із таким ID уже існує.</string>
+    <string name="server_error_provider_models_invalid">Провайдер повернув моделі в неочікуваному форматі.</string>
+    <string name="server_error_provider_models_unauthorized">Провайдер відхилив ключ API.</string>
+    <string name="server_error_insecure_url">Звичайний HTTP не дозволено для цієї адреси.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Введіть коректний URL сервера з HTTP або HTTPS.</string>
     <string name="server_error_credentials_rejected">Сервер відхилив ці облікові дані.</string>

@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">सभी जगह %1$s से साइन आउट करें?</string>
     <string name="settings_connections_remove_description">%1$s अब %2$s पर इस खाते का उपयोग नहीं करेगा।</string>
     <string name="settings_connections_needs_sign_in">साइन इन आवश्यक</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">कस्टम प्रोवाइडर जोड़ें</string>
+    <string name="settings_connections_custom_description">OpenAI-संगत प्रोवाइडर जोड़ें। यह सर्वर पर opencode.json में सहेजा जाता है।</string>
+    <string name="settings_connections_custom_loading_config">कॉन्फ़िगरेशन लोड हो रहा है…</string>
+    <string name="settings_connections_custom_provider_id_label">प्रोवाइडर ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">प्रदर्शित नाम</string>
+    <string name="settings_connections_custom_display_name_placeholder">My Provider</string>
+    <string name="settings_connections_custom_protocol_header">API प्रोटोकॉल</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">बेस URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">मॉडल</string>
+    <string name="settings_connections_custom_model_id_label">मॉडल ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">मॉडल का नाम</string>
+    <string name="settings_connections_custom_model_name_placeholder">वैकल्पिक नाम</string>
+    <string name="settings_connections_custom_remove_model">मॉडल हटाएँ</string>
+    <string name="settings_connections_custom_add_model">मॉडल जोड़ें</string>
+    <string name="settings_connections_custom_fetch_models">उपलब्ध मॉडल लाएँ</string>
+    <string name="settings_connections_custom_add_selected">चुने हुए जोड़ें (%1$d)</string>
+    <string name="settings_connections_custom_create">प्रोवाइडर बनाएँ</string>
+    <string name="settings_connections_custom_footer">प्रोवाइडर %1$s पर opencode.json में सहेजा जाता है और अपने आप फिर से लोड हो जाता है।</string>
+    <string name="settings_connections_custom_badge">कस्टम</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d मॉडल</item>
+        <item quantity="other">%1$d मॉडल</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">कोई मॉडल नहीं मिला।</string>
+    <string name="settings_connections_custom_models_required">कम से कम एक मॉडल जोड़ें।</string>
+    <string name="settings_connections_custom_model_id_required">मॉडल ID दर्ज करें।</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s दो बार लिखा है।</string>
+    <string name="settings_connections_custom_id_required">प्रोवाइडर ID दर्ज करें।</string>
+    <string name="settings_connections_custom_id_invalid">छोटे अक्षर, अंक, डॉट, डैश और अंडरस्कोर उपयोग करें, शुरुआत अक्षर या अंक से करें।</string>
+    <string name="settings_connections_custom_id_exists">इस ID वाला प्रोवाइडर पहले से मौजूद है।</string>
+    <string name="settings_connections_custom_url_required">बेस URL दर्ज करें।</string>
+    <string name="settings_connections_custom_url_invalid">मान्य HTTP या HTTPS बेस URL दर्ज करें।</string>
+    <string name="settings_connections_custom_url_insecure">सादा HTTP केवल लोकल या निजी नेटवर्क पतों के लिए अनुमत है।</string>
+    <string name="settings_connections_custom_key_required">API कुंजी दर्ज करें।</string>
+    <string name="settings_connections_custom_key_invalid">API कुंजी में ऐसे अक्षर हैं जो अनुमत नहीं हैं।</string>
     <!-- Shared values -->
     <string name="settings_value_on">चालू</string>
     <string name="settings_value_off">बंद</string>

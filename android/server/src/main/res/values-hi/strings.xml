@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">यह पेयरिंग कोड समाप्त हो गया है या पहले ही उपयोग किया जा चुका है। पेयरिंग लिंक एक बार काम करते हैं और जल्दी समाप्त हो जाते हैं—Messages या Slack में लिंक पूर्वावलोकन भी इनका उपयोग कर सकते हैं। OpenCode डेस्कटॉप में सेटिंग्स › पेयरिंग से नया कोड लें या `opencode pair --remote` चलाएँ।</string>
     <string name="server_error_pairing_unsupported">पेयर नहीं हो सका क्योंकि यह सर्वर पेयरिंग लिंक का समर्थन नहीं करता है। अपने कंप्यूटर पर OpenCode डेस्कटॉप या CLI अपडेट करें, या सर्वर मैन्युअल रूप से दर्ज करें।</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">यह सर्वर कस्टम प्रोवाइडर का समर्थन नहीं करता।</string>
+    <string name="server_error_provider_config_invalid">सर्वर का opencode.json पढ़ा नहीं जा सका।</string>
+    <string name="server_error_provider_exists">इस ID वाला प्रोवाइडर पहले से मौजूद है।</string>
+    <string name="server_error_provider_models_invalid">प्रोवाइडर ने मॉडल अनपेक्षित फ़ॉर्मेट में लौटाए।</string>
+    <string name="server_error_provider_models_unauthorized">प्रोवाइडर ने API कुंजी अस्वीकार कर दी।</string>
+    <string name="server_error_insecure_url">इस पते के लिए सादा HTTP अनुमत नहीं है।</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">मान्य HTTP या HTTPS सर्वर URL दर्ज करें।</string>
     <string name="server_error_credentials_rejected">सर्वर ने ये लॉगिन विवरण अस्वीकार कर दिए।</string>

@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Henda paringarkotan er gingin út ella er longu brúkt. Paringarleinkjur virka einaferð og ganga skjótt út – leinkjuforskoðanir í Messages ella Slack kunnu brúka tær upp. Fá eina nýggja kotu undir Innstillingar › Paring í OpenCode Desktop ella koyr `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Kundi ikki para, tí hesin ambætarin stuðlar ikki paringarleinkjum. Dagfør OpenCode Desktop ella CLI á telduni hjá tær, ella skriva ambætaran inn við hond.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Hesin ambætarin stuðlar ikki egnum veitarum.</string>
+    <string name="server_error_provider_config_invalid">opencode.json á ambætaranum kundi ikki lesast.</string>
+    <string name="server_error_provider_exists">Ein veitari við hesum ID finst longu.</string>
+    <string name="server_error_provider_models_invalid">Veitarin sendi fyrimyndir í óvæntaðum formi.</string>
+    <string name="server_error_provider_models_unauthorized">Veitarin góðtók ikki API lykilin.</string>
+    <string name="server_error_insecure_url">HTTP uttan kryptering er ikki loyvt fyri hesa adressuna.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriva eina gilda HTTP- ella HTTPS-URL til ambætaran.</string>
     <string name="server_error_credentials_rejected">Ambætarin noktaði hesum innritingarupplýsingum.</string>

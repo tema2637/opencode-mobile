@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">በሁሉም ቦታ ከ%1$s ይውጡ?</string>
     <string name="settings_connections_remove_description">%1$s በ%2$s ላይ ይህን መለያ መጠቀም ያቆማል።</string>
     <string name="settings_connections_needs_sign_in">መግባት ያስፈልገዋል</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">ብጁ አቅራቢ አክል</string>
+    <string name="settings_connections_custom_description">ከOpenAI ጋር የሚስማማ አቅራቢ አክል። በአገልጋዩ ላይ ባለው opencode.json ውስጥ ይቀመጣል።</string>
+    <string name="settings_connections_custom_loading_config">ውቅሩን በመጫን ላይ…</string>
+    <string name="settings_connections_custom_provider_id_label">የአቅራቢ ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">የሚታይ ስም</string>
+    <string name="settings_connections_custom_display_name_placeholder">የእኔ አቅራቢ</string>
+    <string name="settings_connections_custom_protocol_header">የAPI ፕሮቶኮል</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">መሠረታዊ URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">ሞዴሎች</string>
+    <string name="settings_connections_custom_model_id_label">የሞዴል ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">የሞዴል ስም</string>
+    <string name="settings_connections_custom_model_name_placeholder">አማራጭ ስም</string>
+    <string name="settings_connections_custom_remove_model">ሞዴል አስወግድ</string>
+    <string name="settings_connections_custom_add_model">ሞዴል አክል</string>
+    <string name="settings_connections_custom_fetch_models">ያሉትን ሞዴሎች አምጣ</string>
+    <string name="settings_connections_custom_add_selected">የተመረጡትን አክል (%1$d)</string>
+    <string name="settings_connections_custom_create">አቅራቢ ፍጠር</string>
+    <string name="settings_connections_custom_footer">አቅራቢው በ%1$s ላይ ባለው opencode.json ውስጥ ይቀመጣል፣ ከዚያ በራስ-ሰር እንደገና ይጫናል።</string>
+    <string name="settings_connections_custom_badge">ብጁ</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d ሞዴል</item>
+        <item quantity="other">%1$d ሞዴሎች</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">ምንም ሞዴል አልተገኘም።</string>
+    <string name="settings_connections_custom_models_required">ቢያንስ አንድ ሞዴል አክል።</string>
+    <string name="settings_connections_custom_model_id_required">የሞዴል ID አስገባ።</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s ሁለት ጊዜ ተዘርዝሯል።</string>
+    <string name="settings_connections_custom_id_required">የአቅራቢ ID አስገባ።</string>
+    <string name="settings_connections_custom_id_invalid">ትንንሽ ፊደላት፣ ቁጥሮች፣ ነጥቦች፣ ሰረዞች እና የታችኛው መስመሮች ተጠቀም፤ በፊደል ወይም በቁጥር ይጀመር።</string>
+    <string name="settings_connections_custom_id_exists">በዚህ ID ያለ አቅራቢ አስቀድሞ አለ።</string>
+    <string name="settings_connections_custom_url_required">መሠረታዊ URL አስገባ።</string>
+    <string name="settings_connections_custom_url_invalid">ትክክለኛ የHTTP ወይም የHTTPS መሠረታዊ URL አስገባ።</string>
+    <string name="settings_connections_custom_url_insecure">ተራ HTTP የሚፈቀደው ለአካባቢ ወይም ለግል ኔትወርክ አድራሻዎች ብቻ ነው።</string>
+    <string name="settings_connections_custom_key_required">API ቁልፍ አስገባ።</string>
+    <string name="settings_connections_custom_key_invalid">API ቁልፉ የማይፈቀዱ ቁምፊዎች ይዟል።</string>
     <!-- Shared values -->
     <string name="settings_value_on">በርቷል</string>
     <string name="settings_value_off">ጠፍቷል</string>

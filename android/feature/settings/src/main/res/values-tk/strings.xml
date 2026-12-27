@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">%1$s hasabyndan ähli ýerde çykylsynmy?</string>
     <string name="settings_connections_remove_description">%1$s bu hasaby %2$s-de ulanmagy bes eder.</string>
     <string name="settings_connections_needs_sign_in">Giriş gerek</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Öz üpjün edijini goşuň</string>
+    <string name="settings_connections_custom_description">OpenAI bilen gabat gelýän üpjün edijini goşuň. Ol serwerdäki opencode.json faýlyna ýazylýar.</string>
+    <string name="settings_connections_custom_loading_config">Konfigurasiýa ýüklenýär…</string>
+    <string name="settings_connections_custom_provider_id_label">Üpjün edijiniň ID-si</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Görkezilýän ady</string>
+    <string name="settings_connections_custom_display_name_placeholder">Meniň üpjün edijim</string>
+    <string name="settings_connections_custom_protocol_header">API protokoly</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Esasy URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modeller</string>
+    <string name="settings_connections_custom_model_id_label">Modeliň ID-si</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Modeliň ady</string>
+    <string name="settings_connections_custom_model_name_placeholder">Islege görä at</string>
+    <string name="settings_connections_custom_remove_model">Modeli aýyr</string>
+    <string name="settings_connections_custom_add_model">Model goş</string>
+    <string name="settings_connections_custom_fetch_models">Elýeterli modelleri getir</string>
+    <string name="settings_connections_custom_add_selected">Saýlananlary goş (%1$d)</string>
+    <string name="settings_connections_custom_create">Üpjün ediji döret</string>
+    <string name="settings_connections_custom_footer">Üpjün ediji %1$s-däki opencode.json faýlyna ýazylýar we öz-özünden täzeden ýüklenýär.</string>
+    <string name="settings_connections_custom_badge">Öz</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="other">%1$d model</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Hiç model tapylmady.</string>
+    <string name="settings_connections_custom_models_required">Azyndan bir model goşuň.</string>
+    <string name="settings_connections_custom_model_id_required">Modeliň ID-sini giriziň.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s iki gezek görkezildi.</string>
+    <string name="settings_connections_custom_id_required">Üpjün edijiniň ID-sini giriziň.</string>
+    <string name="settings_connections_custom_id_invalid">Kiçi harplary, sanlary, nokatlary, çyzyklary we aşaky çyzyklary ulanyň; harpdan ýa-da sandan başlaň.</string>
+    <string name="settings_connections_custom_id_exists">Bu ID-li üpjün ediji eýýäm bar.</string>
+    <string name="settings_connections_custom_url_required">Esasy URL giriziň.</string>
+    <string name="settings_connections_custom_url_invalid">Dogry HTTP ýa-da HTTPS esasy URL giriziň.</string>
+    <string name="settings_connections_custom_url_insecure">Adaty HTTP diňe ýerli ýa-da hususy tor salgylary üçin rugsat berilýär.</string>
+    <string name="settings_connections_custom_key_required">API açaryny giriziň.</string>
+    <string name="settings_connections_custom_key_invalid">API açarynda rugsat berilmedik nyşanlar bar.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Işledilen</string>
     <string name="settings_value_off">Öçürilen</string>

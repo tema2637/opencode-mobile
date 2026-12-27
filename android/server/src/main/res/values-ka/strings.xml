@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">დაწყვილების ეს კოდი ვადაგასულია ან უკვე გამოყენებულია. დაწყვილების ბმულები ერთჯერადია და ვადა მალე გასდის — Messages-ში ან Slack-ში ბმულების გადახედვამ შეიძლება ისინი გამოიყენოს. მიიღეთ ახალი კოდი OpenCode დესკტოპში (პარამეტრები › დაწყვილება) ან გაუშვით `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">დაწყვილება ვერ მოხერხდა, რადგან ამ სერვერს დაწყვილების ბმულების მხარდაჭერა არ აქვს. განაახლეთ OpenCode Desktop ან CLI თქვენს კომპიუტერზე, ან სერვერი ხელით შეიყვანეთ.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">ეს სერვერი არ უჭერს მხარს მორგებულ პროვაიდერებს.</string>
+    <string name="server_error_provider_config_invalid">სერვერის opencode.json ვერ წაიკითხა.</string>
+    <string name="server_error_provider_exists">ამ ID-ით პროვაიდერი უკვე არსებობს.</string>
+    <string name="server_error_provider_models_invalid">პროვაიდერმა მოდელები მოულოდნელი ფორმატით დააბრუნა.</string>
+    <string name="server_error_provider_models_unauthorized">პროვაიდერმა API გასაღები უარყო.</string>
+    <string name="server_error_insecure_url">ჩვეულებრივი HTTP ამ მისამართისთვის დაშვებული არ არის.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">შეიყვანეთ სერვერის სწორი HTTP ან HTTPS URL.</string>
     <string name="server_error_credentials_rejected">სერვერმა არ მიიღო ეს ავტორიზაციის მონაცემები.</string>

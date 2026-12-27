@@ -174,6 +174,49 @@
     <string name="settings_connections_sign_out_title">Te deconectezi de la %1$s peste tot?</string>
     <string name="settings_connections_remove_description">%1$s nu va mai folosi acest cont pe %2$s.</string>
     <string name="settings_connections_needs_sign_in">Necesită autentificare</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Adaugă furnizor personalizat</string>
+    <string name="settings_connections_custom_description">Adaugă un furnizor compatibil OpenAI. Este salvat în opencode.json pe server.</string>
+    <string name="settings_connections_custom_loading_config">Se încarcă configurația…</string>
+    <string name="settings_connections_custom_provider_id_label">ID furnizor</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Nume afișat</string>
+    <string name="settings_connections_custom_display_name_placeholder">Furnizorul meu</string>
+    <string name="settings_connections_custom_protocol_header">Protocol API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">URL de bază</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modele</string>
+    <string name="settings_connections_custom_model_id_label">ID model</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Nume model</string>
+    <string name="settings_connections_custom_model_name_placeholder">Nume opțional</string>
+    <string name="settings_connections_custom_remove_model">Elimină model</string>
+    <string name="settings_connections_custom_add_model">Adaugă model</string>
+    <string name="settings_connections_custom_fetch_models">Preia modelele disponibile</string>
+    <string name="settings_connections_custom_add_selected">Adaugă selectate (%1$d)</string>
+    <string name="settings_connections_custom_create">Creează furnizor</string>
+    <string name="settings_connections_custom_footer">Furnizorul este salvat în opencode.json pe %1$s și reîncărcat automat.</string>
+    <string name="settings_connections_custom_badge">Personalizat</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="few">%1$d modele</item>
+        <item quantity="other">%1$d de modele</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Nu a fost găsit niciun model.</string>
+    <string name="settings_connections_custom_models_required">Adaugă cel puțin un model.</string>
+    <string name="settings_connections_custom_model_id_required">Introdu un ID de model.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s este listat de două ori.</string>
+    <string name="settings_connections_custom_id_required">Introdu un ID de furnizor.</string>
+    <string name="settings_connections_custom_id_invalid">Folosește litere mici, cifre, puncte, liniuțe și caractere de subliniere, începând cu o literă sau o cifră.</string>
+    <string name="settings_connections_custom_id_exists">Există deja un furnizor cu acest ID.</string>
+    <string name="settings_connections_custom_url_required">Introdu un URL de bază.</string>
+    <string name="settings_connections_custom_url_invalid">Introdu un URL de bază HTTP sau HTTPS valid.</string>
+    <string name="settings_connections_custom_url_insecure">HTTP simplu este permis doar pentru adrese locale sau din rețeaua privată.</string>
+    <string name="settings_connections_custom_key_required">Introdu o cheie API.</string>
+    <string name="settings_connections_custom_key_invalid">Cheia API conține caractere care nu sunt permise.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>
     <string name="settings_value_off">Dezactivat</string>

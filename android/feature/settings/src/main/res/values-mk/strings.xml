@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">Да се одјавиш од %1$s насекаде?</string>
     <string name="settings_connections_remove_description">%1$s ќе престане да ја користи оваа сметка на %2$s.</string>
     <string name="settings_connections_needs_sign_in">Потребна е најава</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Додај прилагоден провајдер</string>
+    <string name="settings_connections_custom_description">Додајте провајдер компатибилен со OpenAI. Се зачувува во opencode.json на серверот.</string>
+    <string name="settings_connections_custom_loading_config">Се вчитува конфигурацијата…</string>
+    <string name="settings_connections_custom_provider_id_label">ID на провајдер</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Име за приказ</string>
+    <string name="settings_connections_custom_display_name_placeholder">Мој провајдер</string>
+    <string name="settings_connections_custom_protocol_header">API протокол</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Основен URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Модели</string>
+    <string name="settings_connections_custom_model_id_label">ID на модел</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Име на модел</string>
+    <string name="settings_connections_custom_model_name_placeholder">Изборно име</string>
+    <string name="settings_connections_custom_remove_model">Отстрани модел</string>
+    <string name="settings_connections_custom_add_model">Додај модел</string>
+    <string name="settings_connections_custom_fetch_models">Преземи достапни модели</string>
+    <string name="settings_connections_custom_add_selected">Додај избрани (%1$d)</string>
+    <string name="settings_connections_custom_create">Создај провајдер</string>
+    <string name="settings_connections_custom_footer">Провајдерот се зачувува во opencode.json на %1$s и автоматски се вчитува повторно.</string>
+    <string name="settings_connections_custom_badge">Прилагоден</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d модел</item>
+        <item quantity="other">%1$d модели</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Не се пронајдени модели.</string>
+    <string name="settings_connections_custom_models_required">Додајте барем еден модел.</string>
+    <string name="settings_connections_custom_model_id_required">Внесете ID на модел.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s е наведен двапати.</string>
+    <string name="settings_connections_custom_id_required">Внесете ID на провајдер.</string>
+    <string name="settings_connections_custom_id_invalid">Користете мали букви, бројки, точки, цртички и долни црти, почнувајќи со буква или бројка.</string>
+    <string name="settings_connections_custom_id_exists">Веќе постои провајдер со овој ID.</string>
+    <string name="settings_connections_custom_url_required">Внесете основен URL.</string>
+    <string name="settings_connections_custom_url_invalid">Внесете валиден основен URL со HTTP или HTTPS.</string>
+    <string name="settings_connections_custom_url_insecure">Обичен HTTP е дозволен само за локални или приватни мрежни адреси.</string>
+    <string name="settings_connections_custom_key_required">Внесете клуч API.</string>
+    <string name="settings_connections_custom_key_invalid">Клучот API содржи знаци што не се дозволени.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Вклучено</string>
     <string name="settings_value_off">Исклучено</string>

@@ -110,6 +110,14 @@
     <string name="server_error_pairing_expired">Kode pemasangan ini sudah kedaluwarsa atau sudah digunakan. Tautan pemasangan hanya berlaku sekali dan cepat kedaluwarsa—pratinjau tautan di Messages atau Slack bisa langsung menggunakannya. Dapatkan kode baru dari Pengaturan › Pemasangan di OpenCode Desktop atau jalankan `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Gagal memasangkan karena server ini tidak mendukung tautan pemasangan. Perbarui OpenCode Desktop atau CLI di komputer Anda, atau masukkan server secara manual.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Server ini tidak mendukung penyedia kustom.</string>
+    <string name="server_error_provider_config_invalid">opencode.json di server tidak dapat dibaca.</string>
+    <string name="server_error_provider_exists">Penyedia dengan ID ini sudah ada.</string>
+    <string name="server_error_provider_models_invalid">Penyedia mengembalikan model dalam format yang tidak terduga.</string>
+    <string name="server_error_provider_models_unauthorized">Penyedia menolak kunci API.</string>
+    <string name="server_error_insecure_url">HTTP biasa tidak diizinkan untuk alamat ini.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Masukkan URL server HTTP atau HTTPS yang valid.</string>
     <string name="server_error_credentials_rejected">Server menolak kredensial ini.</string>

@@ -300,9 +300,11 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             val child = action.action
             val connected = child is ConnectionsFeature.Action.ConnectFinished && child.status == OpenCodeOAuthStatus.Complete
             val accountChanged = child is ConnectionsFeature.Action.AccountChanged && child.error == null
+            val customProviderCreated = child is ConnectionsFeature.Action.CustomProviderCreated
             when {
                 child is ConnectionsFeature.Action.ModelPicked -> Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ModelChosen(child.model))))
-                connected || accountChanged -> Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ConnectionsChanged)))
+                connected || accountChanged || customProviderCreated ->
+                    Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ConnectionsChanged)))
                 else -> Reduced(state)
             }
         }

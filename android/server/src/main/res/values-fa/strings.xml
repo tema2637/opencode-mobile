@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">این کد جفت‌سازی منقضی شده یا قبلاً استفاده شده است. پیوندهای جفت‌سازی یک‌بارمصرف‌اند و سریع منقضی می‌شوند؛ پیش‌نمایش پیوند در Messages یا Slack می‌تواند آن‌ها را مصرف کند. کد جدیدی از «تنظیمات › جفت‌سازی» در OpenCode Desktop بگیرید یا دستور `opencode pair --remote` را اجرا کنید.</string>
     <string name="server_error_pairing_unsupported">جفت‌سازی ممکن نشد چون این سرور از پیوندهای جفت‌سازی پشتیبانی نمی‌کند. OpenCode Desktop یا CLI را روی رایانه خود به‌روزرسانی کنید یا سرور را دستی وارد کنید.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">این سرور از ارائه‌دهندگان سفارشی پشتیبانی نمی‌کند.</string>
+    <string name="server_error_provider_config_invalid">opencode.json سرور خوانده نشد.</string>
+    <string name="server_error_provider_exists">ارائه‌دهنده‌ای با این شناسه از قبل وجود دارد.</string>
+    <string name="server_error_provider_models_invalid">ارائه‌دهنده مدل‌ها را در قالبی غیرمنتظره برگرداند.</string>
+    <string name="server_error_provider_models_unauthorized">ارائه‌دهنده کلید API را رد کرد.</string>
+    <string name="server_error_insecure_url">HTTP ساده برای این آدرس مجاز نیست.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">یک URL معتبر HTTP یا HTTPS برای سرور وارد کنید.</string>
     <string name="server_error_credentials_rejected">سرور این اطلاعات ورود را رد کرد.</string>

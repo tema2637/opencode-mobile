@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">Hamma joyda %1$s dan chiqilsinmi?</string>
     <string name="settings_connections_remove_description">%1$s %2$s da bu hisobdan foydalanishni to‘xtatadi.</string>
     <string name="settings_connections_needs_sign_in">Kirish kerak</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Maxsus provayder qo\'shish</string>
+    <string name="settings_connections_custom_description">OpenAI bilan mos provayder qo\'shing. U serverdagi opencode.json fayliga saqlanadi.</string>
+    <string name="settings_connections_custom_loading_config">Konfiguratsiya yuklanmoqda…</string>
+    <string name="settings_connections_custom_provider_id_label">Provayder ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Ko\'rsatiladigan nom</string>
+    <string name="settings_connections_custom_display_name_placeholder">Mening provayderim</string>
+    <string name="settings_connections_custom_protocol_header">API protokoli</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Asosiy URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modellar</string>
+    <string name="settings_connections_custom_model_id_label">Model ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Model nomi</string>
+    <string name="settings_connections_custom_model_name_placeholder">Ixtiyoriy nom</string>
+    <string name="settings_connections_custom_remove_model">Modelni olib tashlash</string>
+    <string name="settings_connections_custom_add_model">Model qo\'shish</string>
+    <string name="settings_connections_custom_fetch_models">Mavjud modellarni olish</string>
+    <string name="settings_connections_custom_add_selected">Tanlanganlarni qo\'shish (%1$d)</string>
+    <string name="settings_connections_custom_create">Provayder yaratish</string>
+    <string name="settings_connections_custom_footer">Provayder %1$s dagi opencode.json fayliga saqlanadi va avtomatik qayta yuklanadi.</string>
+    <string name="settings_connections_custom_badge">Maxsus</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="other">%1$d model</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Hech qanday model topilmadi.</string>
+    <string name="settings_connections_custom_models_required">Kamida bitta model qo\'shing.</string>
+    <string name="settings_connections_custom_model_id_required">Model ID kiriting.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s ikki marta kiritilgan.</string>
+    <string name="settings_connections_custom_id_required">Provayder ID kiriting.</string>
+    <string name="settings_connections_custom_id_invalid">Kichik harflar, raqamlar, nuqta, tire va pastki chiziqdan foydalaning, boshida harf yoki raqam bo\'lsin.</string>
+    <string name="settings_connections_custom_id_exists">Bu ID bilan provayder allaqachon mavjud.</string>
+    <string name="settings_connections_custom_url_required">Asosiy URL kiriting.</string>
+    <string name="settings_connections_custom_url_invalid">To\'g\'ri HTTP yoki HTTPS asosiy URL kiriting.</string>
+    <string name="settings_connections_custom_url_insecure">Oddiy HTTP faqat lokal yoki xususiy tarmoq manzillari uchun ruxsat etilgan.</string>
+    <string name="settings_connections_custom_key_required">API kalitini kiriting.</string>
+    <string name="settings_connections_custom_key_invalid">API kalitida ruxsat etilmagan belgilar bor.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Yoqilgan</string>
     <string name="settings_value_off">O‘chirilgan</string>

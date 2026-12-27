@@ -110,6 +110,14 @@
     <string name="server_error_pairing_expired">このペアリングコードは有効期限が切れているか、すでに使用されています。ペアリングリンクは1回限りで有効期限も短いため、メッセージやSlackのリンクプレビューで使われてしまうことがあります。OpenCodeデスクトップの「設定 › ペアリング」から新しいコードを取得するか、`opencode pair --remote` を実行してください。</string>
     <string name="server_error_pairing_unsupported">このサーバーはペアリングリンクに対応していないため、ペアリングできませんでした。パソコンのOpenCodeデスクトップまたはCLIを更新するか、サーバーを手動で入力してください。</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">このサーバーはカスタムプロバイダーに対応していません。</string>
+    <string name="server_error_provider_config_invalid">サーバーのopencode.jsonを読み込めませんでした。</string>
+    <string name="server_error_provider_exists">このIDのプロバイダーはすでに存在します。</string>
+    <string name="server_error_provider_models_invalid">プロバイダーが予期しない形式でモデルを返しました。</string>
+    <string name="server_error_provider_models_unauthorized">プロバイダーがAPIキーを拒否しました。</string>
+    <string name="server_error_insecure_url">このアドレスでは暗号化されていないHTTPは使用できません。</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">有効なHTTPまたはHTTPSのサーバーURLを入力してください。</string>
     <string name="server_error_credentials_rejected">サーバーがこの認証情報を拒否しました。</string>

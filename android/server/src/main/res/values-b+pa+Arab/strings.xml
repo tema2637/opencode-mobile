@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">ایس پیئرنگ کوڈ دی مدت ختم ہو گئی اے یا ایہہ پہلاں ای ورتیا جا چکیا اے۔ پیئرنگ لنک صرف اک واری کم کردے نیں تے جلدی ختم ہو جاندے نیں—Messages یا Slack وچ لنک دے پیش نظارے ایہناں نوں ورت لیندے نیں۔ OpenCode Desktop وچ ترتیبات › پیئرنگ توں نواں کوڈ لوو یا `opencode pair --remote` چلاؤ۔</string>
     <string name="server_error_pairing_unsupported">پیئر نئیں ہو سکیا کیونکہ ایہہ سرور پیئرنگ لنکس نوں سپورٹ نئیں کردا۔ اپنے کمپیوٹر تے OpenCode Desktop یا CLI اپ ڈیٹ کرو، یا سرور دستی درج کرو۔</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">ایہہ سرور اپنے پرووائیڈر سپورٹ نئیں کردا۔</string>
+    <string name="server_error_provider_config_invalid">سرور دی opencode.json پڑھی نئیں جا سکی۔</string>
+    <string name="server_error_provider_exists">ایس ID والا پرووائیڈر پہلے ای موجود اے۔</string>
+    <string name="server_error_provider_models_invalid">پرووائیڈر نے ماڈل انجانی شکل وچ واپس بھیجے۔</string>
+    <string name="server_error_provider_models_unauthorized">پرووائیڈر نے API کلید رد کر دتی۔</string>
+    <string name="server_error_insecure_url">ایس پتے لئی سادہ HTTP دی اجازت نئیں۔</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">درست HTTP یا HTTPS سرور URL درج کرو۔</string>
     <string name="server_error_credentials_rejected">سرور نے ایہہ لاگ ان تفصیلاں رد کر دتیاں۔</string>

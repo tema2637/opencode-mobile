@@ -122,6 +122,14 @@
     <string name="server_error_pairing_expired">Ce code de couplage a expiré ou a déjà été utilisé. Les liens de couplage ne fonctionnent qu’une fois et expirent vite : les aperçus de liens dans Messages ou Slack peuvent les consommer. Obtenez un nouveau code depuis Paramètres › Couplage dans OpenCode Desktop ou exécutez `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Impossible d’effectuer le couplage, car ce serveur ne prend pas en charge les liens d’appairage. Mettez à jour OpenCode Desktop ou CLI sur votre ordinateur, ou ajoutez le serveur manuellement.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Ce serveur ne prend pas en charge les fournisseurs personnalisés.</string>
+    <string name="server_error_provider_config_invalid">Impossible de lire le fichier opencode.json du serveur.</string>
+    <string name="server_error_provider_exists">Un fournisseur avec cet ID existe déjà.</string>
+    <string name="server_error_provider_models_invalid">Le fournisseur a renvoyé les modèles dans un format inattendu.</string>
+    <string name="server_error_provider_models_unauthorized">Le fournisseur a refusé la clé API.</string>
+    <string name="server_error_insecure_url">HTTP simple n’est pas autorisé pour cette adresse.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Entrez une URL de serveur HTTP ou HTTPS valide.</string>
     <string name="server_error_credentials_rejected">Le serveur a refusé ces identifiants.</string>

@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Denne sammenkoblingskoden er utløpt eller allerede brukt. Paringslenker fungerer én gang og utløper raskt – lenkeforhåndsvisninger i Meldinger eller Slack kan bruke dem opp. Hent en ny kode fra Innstillinger › Sammenkobling i OpenCode-skrivebordsappen eller kjør `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Kunne ikke koble sammen fordi denne serveren ikke støtter paringslenker. Oppdater OpenCode Desktop eller CLI på datamaskinen din, eller legg inn serveren manuelt.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Denne serveren støtter ikke egendefinerte leverandører.</string>
+    <string name="server_error_provider_config_invalid">Kunne ikke lese opencode.json på serveren.</string>
+    <string name="server_error_provider_exists">Det finnes allerede en leverandør med denne ID-en.</string>
+    <string name="server_error_provider_models_invalid">Leverandøren returnerte modeller i et uventet format.</string>
+    <string name="server_error_provider_models_unauthorized">Leverandøren avviste API-nøkkelen.</string>
+    <string name="server_error_insecure_url">Vanlig HTTP er ikke tillatt for denne adressen.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriv inn en gyldig HTTP- eller HTTPS-URL til serveren.</string>
     <string name="server_error_credentials_rejected">Serveren avviste disse påloggingsopplysningene.</string>

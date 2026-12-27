@@ -110,6 +110,14 @@
     <string name="server_error_pairing_expired">이 페어링 코드는 만료됐거나 이미 사용됐어요. 페어링 링크는 한 번만 사용할 수 있고 금방 만료돼요. 메시지나 Slack의 링크 미리보기만으로도 사용될 수 있어요. OpenCode 데스크톱의 설정 › 페어링에서 새 코드를 받거나 `opencode pair --remote`를 실행하세요.</string>
     <string name="server_error_pairing_unsupported">이 서버는 페어링 링크를 지원하지 않아 페어링할 수 없어요. 컴퓨터에서 OpenCode 데스크톱이나 CLI를 업데이트하거나 서버를 직접 입력해 주세요.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">이 서버는 사용자 지정 프로바이더를 지원하지 않습니다.</string>
+    <string name="server_error_provider_config_invalid">서버의 opencode.json을 읽을 수 없습니다.</string>
+    <string name="server_error_provider_exists">이 ID의 프로바이더가 이미 있습니다.</string>
+    <string name="server_error_provider_models_invalid">프로바이더가 예상치 않은 형식으로 모델을 반환했습니다.</string>
+    <string name="server_error_provider_models_unauthorized">프로바이더가 API 키를 거부했습니다.</string>
+    <string name="server_error_insecure_url">이 주소에는 일반 HTTP를 사용할 수 없습니다.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">올바른 HTTP 또는 HTTPS 서버 URL을 입력해 주세요.</string>
     <string name="server_error_credentials_rejected">서버가 이 인증 정보를 거부했어요.</string>

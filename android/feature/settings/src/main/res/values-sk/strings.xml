@@ -177,6 +177,50 @@
     <string name="settings_connections_sign_out_title">Odhlásiť sa z %1$s všade?</string>
     <string name="settings_connections_remove_description">%1$s prestane používať tento účet na %2$s.</string>
     <string name="settings_connections_needs_sign_in">Vyžaduje prihlásenie</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Pridať vlastného poskytovateľa</string>
+    <string name="settings_connections_custom_description">Pridajte poskytovateľa kompatibilného s OpenAI. Uloží sa do opencode.json na serveri.</string>
+    <string name="settings_connections_custom_loading_config">Načítava sa konfigurácia…</string>
+    <string name="settings_connections_custom_provider_id_label">ID poskytovateľa</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Zobrazovaný názov</string>
+    <string name="settings_connections_custom_display_name_placeholder">Môj poskytovateľ</string>
+    <string name="settings_connections_custom_protocol_header">Protókol API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Základná URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modely</string>
+    <string name="settings_connections_custom_model_id_label">ID modelu</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Názov modelu</string>
+    <string name="settings_connections_custom_model_name_placeholder">Voliteľný názov</string>
+    <string name="settings_connections_custom_remove_model">Odstrániť model</string>
+    <string name="settings_connections_custom_add_model">Pridať model</string>
+    <string name="settings_connections_custom_fetch_models">Načítať dostupné modely</string>
+    <string name="settings_connections_custom_add_selected">Pridať vybrané (%1$d)</string>
+    <string name="settings_connections_custom_create">Vytvoriť poskytovateľa</string>
+    <string name="settings_connections_custom_footer">Poskytovateľ sa uloží do opencode.json na %1$s a automaticky sa načíta znova.</string>
+    <string name="settings_connections_custom_badge">Vlastný</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="few">%1$d modely</item>
+        <item quantity="many">%1$d modelov</item>
+        <item quantity="other">%1$d modelov</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Nenašli sa žiadne modely.</string>
+    <string name="settings_connections_custom_models_required">Pridajte aspoň jeden model.</string>
+    <string name="settings_connections_custom_model_id_required">Zadajte ID modelu.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s je uvedený dvakrát.</string>
+    <string name="settings_connections_custom_id_required">Zadajte ID poskytovateľa.</string>
+    <string name="settings_connections_custom_id_invalid">Použite malé písmená, čísla, bodky, pomlčky a podčiarkovníky, začnite písmenom alebo číslom.</string>
+    <string name="settings_connections_custom_id_exists">Poskytovateľ s týmto ID už existuje.</string>
+    <string name="settings_connections_custom_url_required">Zadajte základnú URL.</string>
+    <string name="settings_connections_custom_url_invalid">Zadajte platnú základnú URL s HTTP alebo HTTPS.</string>
+    <string name="settings_connections_custom_url_insecure">Nezabezpečené HTTP je povolené iba pre miestne alebo súkromné sieťové adresy.</string>
+    <string name="settings_connections_custom_key_required">Zadajte API kľúč.</string>
+    <string name="settings_connections_custom_key_invalid">API kľúč obsahuje nepovolené znaky.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Zapnuté</string>
     <string name="settings_value_off">Vypnuté</string>

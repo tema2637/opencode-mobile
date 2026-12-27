@@ -20,11 +20,14 @@ import ai.opencode.server.live.requestCompactSession
 import ai.opencode.server.live.requestCompleteIntegrationOAuth
 import ai.opencode.server.live.requestConnectIntegrationKey
 import ai.opencode.server.live.requestContextUsage
+import ai.opencode.server.live.requestCreateCustomProvider
 import ai.opencode.server.live.requestCreateSession
+import ai.opencode.server.live.requestCustomProviderConfig
 import ai.opencode.server.live.requestDefaultDirectory
 import ai.opencode.server.live.requestDeleteSession
 import ai.opencode.server.live.requestExportSession
 import ai.opencode.server.live.requestFamilyPendingRequests
+import ai.opencode.server.live.requestFetchProviderModels
 import ai.opencode.server.live.requestFindFiles
 import ai.opencode.server.live.requestForkSession
 import ai.opencode.server.live.requestGetSession
@@ -92,6 +95,7 @@ import ai.opencode.server.model.OpenCodeAutocompleteCommand
 import ai.opencode.server.model.OpenCodeAutocompleteFile
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
+import ai.opencode.server.model.OpenCodeAvailableProviderModel
 import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeDirectoryListing
@@ -102,12 +106,14 @@ import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeIntegration
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
+import ai.opencode.server.model.OpenCodeNewProvider
 import ai.opencode.server.model.OpenCodeOAuthAttempt
 import ai.opencode.server.model.OpenCodeOAuthStatus
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodePermissionReply
+import ai.opencode.server.model.OpenCodeProviderConfig
 import ai.opencode.server.model.OpenCodeRunMessagesPage
 import ai.opencode.server.model.OpenCodeServerCapabilities
 import ai.opencode.server.model.OpenCodeSession
@@ -331,6 +337,12 @@ data class OpenCodeClient(
      * (`PUT` or `DELETE /api/experimental/push/device/:deviceID/session/:sessionID`).
      */
     val setPushSessionMuted: suspend (server: OpenCodeServer, deviceID: String, sessionID: String, muted: Boolean) -> Unit,
+    /** Custom providers configured in the server's `opencode.json`, without credentials. */
+    val customProviderConfig: suspend (server: OpenCodeServer) -> OpenCodeProviderConfig,
+    /** Adds a provider to the server's `opencode.json` and waits for the server to load it. */
+    val createCustomProvider: suspend (server: OpenCodeServer, provider: OpenCodeNewProvider) -> Unit,
+    /** Lists the models an OpenAI-compatible provider offers. */
+    val fetchProviderModels: suspend (baseURL: String, apiKey: String) -> List<OpenCodeAvailableProviderModel>,
 ) {
     companion object Key : DependencyKey<OpenCodeClient> {
         /** The cache key [cachedMarkdownImage] takes for a Markdown image on `server`. */
@@ -436,6 +448,9 @@ data class OpenCodeClient(
             offersPush = ::requestOffersPush,
             mutedPushSessions = ::requestMutedPushSessions,
             setPushSessionMuted = ::requestSetPushSessionMuted,
+            customProviderConfig = ::requestCustomProviderConfig,
+            createCustomProvider = ::requestCreateCustomProvider,
+            fetchProviderModels = ::requestFetchProviderModels,
         )
 
         /**
@@ -536,6 +551,9 @@ data class OpenCodeClient(
                     offersPush = { unimplemented("offersPush") },
                     mutedPushSessions = { _, _ -> unimplemented("mutedPushSessions") },
                     setPushSessionMuted = { _, _, _, _ -> unimplemented("setPushSessionMuted") },
+                    customProviderConfig = { OpenCodeProviderConfig(emptyList(), emptySet()) },
+                    createCustomProvider = { _, _ -> },
+                    fetchProviderModels = { _, _ -> emptyList() },
                 )
             }
 

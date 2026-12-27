@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Αυτός ο κωδικός ζευγοποίησης έληξε ή έχει ήδη χρησιμοποιηθεί. Οι σύνδεσμοι ζευγοποίησης λειτουργούν μία φορά και λήγουν γρήγορα — οι προεπισκοπήσεις συνδέσμων στα Μηνύματα ή στο Slack μπορεί να τους χρησιμοποιήσουν. Λάβετε νέο κωδικό από τις Ρυθμίσεις › Ζευγοποίηση στο OpenCode Desktop ή εκτελέστε `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Δεν ήταν δυνατή η ζευγοποίηση επειδή αυτός ο διακομιστής δεν υποστηρίζει συνδέσμους ζευγοποίησης. Ενημερώστε το OpenCode Desktop ή το CLI στον υπολογιστή σας, ή εισαγάγετε τον διακομιστή χειροκίνητα.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει προσαρμοσμένους παρόχους.</string>
+    <string name="server_error_provider_config_invalid">Δεν ήταν δυνατή η ανάγνωση του opencode.json του διακομιστή.</string>
+    <string name="server_error_provider_exists">Υπάρχει ήδη πάροχος με αυτό το ID.</string>
+    <string name="server_error_provider_models_invalid">Ο πάροχος επέστρεψε μοντέλα σε μη αναμενόμενη μορφή.</string>
+    <string name="server_error_provider_models_unauthorized">Ο πάροχος απέρριψε το API κλειδί.</string>
+    <string name="server_error_insecure_url">Το απλό HTTP δεν επιτρέπεται για αυτή τη διεύθυνση.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Εισαγάγετε έγκυρο URL διακομιστή HTTP ή HTTPS.</string>
     <string name="server_error_credentials_rejected">Ο διακομιστής απέρριψε αυτά τα διαπιστευτήρια.</string>

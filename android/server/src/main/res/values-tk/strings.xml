@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Bu jübütleşdiriş kodunyň möhleti gutardy ýa-da ol eýýäm ulanyldy. Jübütleme baglanyşyklary bir gezek işleýär we möhleti çalt gutarýar — Messages ýa-da Slack-daky baglanyşyklaryň deslapky syny olary ulanyp gutaryp biler. OpenCode Desktop-da Sazlamalar › Jübütleşdiriş bölüminden täze kod alyň ýa-da `opencode pair --remote` buýrugyny işlediň.</string>
     <string name="server_error_pairing_unsupported">Bu serwer jübütleme baglanyşyklaryny goldamaýandygy sebäpli jübütleşip bolmady. Kompýuteriňizde OpenCode Desktop ýa-da CLI-ni täzeläň, ýa-da serweri el bilen giriziň.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Bu serwer öz üpjün edijilerini goldamaýar.</string>
+    <string name="server_error_provider_config_invalid">Serweriň opencode.json faýlyny okap bolmady.</string>
+    <string name="server_error_provider_exists">Bu ID-li üpjün ediji eýýäm bar.</string>
+    <string name="server_error_provider_models_invalid">Üpjün ediji modelleri garaşylmadyk görnüşde gaýtardy.</string>
+    <string name="server_error_provider_models_unauthorized">Üpjün ediji API açaryny ret etdi.</string>
+    <string name="server_error_insecure_url">Bu salgy üçin adaty HTTP rugsat berilmeýär.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Dogry HTTP ýa-da HTTPS serwer URL salgysyny giriziň.</string>
     <string name="server_error_credentials_rejected">Serwer bu giriş maglumatlaryny kabul etmedi.</string>

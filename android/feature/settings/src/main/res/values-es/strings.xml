@@ -174,6 +174,49 @@
     <string name="settings_connections_sign_out_title">¿Cerrar sesión de %1$s en todas partes?</string>
     <string name="settings_connections_remove_description">%1$s dejará de usar esta cuenta en %2$s.</string>
     <string name="settings_connections_needs_sign_in">Requiere iniciar sesión</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Añadir proveedor personalizado</string>
+    <string name="settings_connections_custom_description">Añade un proveedor compatible con OpenAI. Se guarda en opencode.json en el servidor.</string>
+    <string name="settings_connections_custom_loading_config">Cargando configuración…</string>
+    <string name="settings_connections_custom_provider_id_label">ID del proveedor</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Nombre visible</string>
+    <string name="settings_connections_custom_display_name_placeholder">Mi proveedor</string>
+    <string name="settings_connections_custom_protocol_header">Protocolo de API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">URL base</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modelos</string>
+    <string name="settings_connections_custom_model_id_label">ID del modelo</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Nombre del modelo</string>
+    <string name="settings_connections_custom_model_name_placeholder">Nombre opcional</string>
+    <string name="settings_connections_custom_remove_model">Quitar modelo</string>
+    <string name="settings_connections_custom_add_model">Añadir modelo</string>
+    <string name="settings_connections_custom_fetch_models">Obtener modelos disponibles</string>
+    <string name="settings_connections_custom_add_selected">Añadir seleccionados (%1$d)</string>
+    <string name="settings_connections_custom_create">Crear proveedor</string>
+    <string name="settings_connections_custom_footer">El proveedor se guarda en opencode.json en %1$s y se recarga automáticamente.</string>
+    <string name="settings_connections_custom_badge">Personalizado</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d modelo</item>
+        <item quantity="many">%1$d modelos</item>
+        <item quantity="other">%1$d modelos</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">No se encontró ningún modelo.</string>
+    <string name="settings_connections_custom_models_required">Añade al menos un modelo.</string>
+    <string name="settings_connections_custom_model_id_required">Introduce un ID de modelo.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s aparece dos veces.</string>
+    <string name="settings_connections_custom_id_required">Introduce un ID de proveedor.</string>
+    <string name="settings_connections_custom_id_invalid">Usa minúsculas, números, puntos, guiones y guiones bajos, y empieza por una letra o un número.</string>
+    <string name="settings_connections_custom_id_exists">Ya existe un proveedor con este ID.</string>
+    <string name="settings_connections_custom_url_required">Introduce una URL base.</string>
+    <string name="settings_connections_custom_url_invalid">Introduce una URL base HTTP o HTTPS válida.</string>
+    <string name="settings_connections_custom_url_insecure">HTTP sin cifrar solo se permite en direcciones locales o de red privada.</string>
+    <string name="settings_connections_custom_key_required">Introduce una clave API.</string>
+    <string name="settings_connections_custom_key_invalid">La clave API contiene caracteres no permitidos.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Activado</string>
     <string name="settings_value_off">Desactivado</string>

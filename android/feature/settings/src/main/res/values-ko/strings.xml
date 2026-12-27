@@ -168,6 +168,47 @@
     <string name="settings_connections_sign_out_title">모든 곳에서 %1$s 로그아웃할까요?</string>
     <string name="settings_connections_remove_description">%2$s의 %1$s에서 이 계정을 더 이상 사용하지 않습니다.</string>
     <string name="settings_connections_needs_sign_in">로그인 필요</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">사용자 지정 프로바이더 추가</string>
+    <string name="settings_connections_custom_description">OpenAI 호환 프로바이더를 추가합니다. 서버의 opencode.json에 저장됩니다.</string>
+    <string name="settings_connections_custom_loading_config">구성 로딩 중…</string>
+    <string name="settings_connections_custom_provider_id_label">프로바이더 ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">표시 이름</string>
+    <string name="settings_connections_custom_display_name_placeholder">내 프로바이더</string>
+    <string name="settings_connections_custom_protocol_header">API 프로토콜</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">기본 URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">모델</string>
+    <string name="settings_connections_custom_model_id_label">모델 ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">모델 이름</string>
+    <string name="settings_connections_custom_model_name_placeholder">이름(선택 사항)</string>
+    <string name="settings_connections_custom_remove_model">모델 제거</string>
+    <string name="settings_connections_custom_add_model">모델 추가</string>
+    <string name="settings_connections_custom_fetch_models">사용 가능한 모델 가져오기</string>
+    <string name="settings_connections_custom_add_selected">선택 항목 추가(%1$d)</string>
+    <string name="settings_connections_custom_create">프로바이더 만들기</string>
+    <string name="settings_connections_custom_footer">프로바이더는 %1$s의 opencode.json에 저장되고 자동으로 다시 로드됩니다.</string>
+    <string name="settings_connections_custom_badge">사용자 지정</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="other">%1$d개 모델</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">모델을 찾지 못했어요.</string>
+    <string name="settings_connections_custom_models_required">모델을 하나 이상 추가하세요.</string>
+    <string name="settings_connections_custom_model_id_required">모델 ID를 입력하세요.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s이(가) 중복되었습니다.</string>
+    <string name="settings_connections_custom_id_required">프로바이더 ID를 입력하세요.</string>
+    <string name="settings_connections_custom_id_invalid">소문자, 숫자, 점, 대시, 밑줄만 사용할 수 있고 문자나 숫자로 시작해야 합니다.</string>
+    <string name="settings_connections_custom_id_exists">이 ID의 프로바이더가 이미 있습니다.</string>
+    <string name="settings_connections_custom_url_required">기본 URL을 입력하세요.</string>
+    <string name="settings_connections_custom_url_invalid">올바른 HTTP 또는 HTTPS 기본 URL을 입력하세요.</string>
+    <string name="settings_connections_custom_url_insecure">일반 HTTP는 로컬 또는 사설 네트워크 주소에만 사용할 수 있습니다.</string>
+    <string name="settings_connections_custom_key_required">API 키를 입력하세요.</string>
+    <string name="settings_connections_custom_key_invalid">API 키에 허용되지 않는 문자가 있습니다.</string>
     <!-- Shared values -->
     <string name="settings_value_on">켜기</string>
     <string name="settings_value_off">끄기</string>

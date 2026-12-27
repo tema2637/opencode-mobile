@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Bu juftlash kodining muddati tugagan yoki u allaqachon ishlatilgan. Juftlash havolalari bir marta ishlaydi va muddati tez tugaydi — Messages yoki Slack’da havolani oldindan ko‘rish ularni ishlatib qo‘yishi mumkin. OpenCode Desktop’dagi Sozlamalar › Juftlash bo‘limidan yangi kod oling yoki `opencode pair --remote` buyrug‘ini ishga tushiring.</string>
     <string name="server_error_pairing_unsupported">Bu server ulash havolalarini qo‘llab-quvvatlamagani uchun juftlab bo‘lmadi. Kompyuteringizda OpenCode Desktop yoki CLI’ni yangilang yoki serverni qo‘lda kiriting.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Bu server maxsus provayderlarni qo\'llab-quvvatlamaydi.</string>
+    <string name="server_error_provider_config_invalid">Serverning opencode.json faylini o\'qib bo\'lmadi.</string>
+    <string name="server_error_provider_exists">Bu ID bilan provayder allaqachon mavjud.</string>
+    <string name="server_error_provider_models_invalid">Provayder modellarni kutilmagan formatda qaytardi.</string>
+    <string name="server_error_provider_models_unauthorized">Provayder API kalitini rad etdi.</string>
+    <string name="server_error_insecure_url">Bu manzil uchun oddiy HTTP ruxsat etilmagan.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Serverning yaroqli HTTP yoki HTTPS URL manzilini kiriting.</string>
     <string name="server_error_credentials_rejected">Server bu kirish ma’lumotlarini rad etdi.</string>

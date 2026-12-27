@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">সব জায়গা থেকে %1$s সাইন আউট করবেন?</string>
     <string name="settings_connections_remove_description">%1$s আর %2$s-এ এই অ্যাকাউন্টটি ব্যবহার করবে না।</string>
     <string name="settings_connections_needs_sign_in">সাইন ইন প্রয়োজন</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">কাস্টম প্রদানকারী যোগ করুন</string>
+    <string name="settings_connections_custom_description">OpenAI-সামঞ্জস্যপূর্ণ প্রদানকারী যোগ করুন। এটি সার্ভারের opencode.json-এ সেভ হয়।</string>
+    <string name="settings_connections_custom_loading_config">কনফিগারেশন লোড হচ্ছে…</string>
+    <string name="settings_connections_custom_provider_id_label">প্রদানকারী আইডি</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">প্রদর্শিত নাম</string>
+    <string name="settings_connections_custom_display_name_placeholder">আমার প্রদানকারী</string>
+    <string name="settings_connections_custom_protocol_header">API প্রোটোকল</string>
+    <string name="settings_connections_custom_protocol_chat">চ্যাট কমপ্লিশনস</string>
+    <string name="settings_connections_custom_protocol_responses">রেসপন্সেস</string>
+    <string name="settings_connections_custom_base_url_label">বেস URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">মডেল</string>
+    <string name="settings_connections_custom_model_id_label">মডেল আইডি</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">মডেলের নাম</string>
+    <string name="settings_connections_custom_model_name_placeholder">ঐচ্ছিক নাম</string>
+    <string name="settings_connections_custom_remove_model">মডেল সরান</string>
+    <string name="settings_connections_custom_add_model">মডেল যোগ করুন</string>
+    <string name="settings_connections_custom_fetch_models">উপলব্ধ মডেল আনুন</string>
+    <string name="settings_connections_custom_add_selected">নির্বাচিত যোগ করুন (%1$d)</string>
+    <string name="settings_connections_custom_create">প্রদানকারী তৈরি করুন</string>
+    <string name="settings_connections_custom_footer">প্রদানকারীটি %1$s-এর opencode.json-এ সেভ হয় এবং স্বয়ংক্রিয়ভাবে রিলোড হয়।</string>
+    <string name="settings_connections_custom_badge">কাস্টম</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d মডেল</item>
+        <item quantity="other">%1$d মডেল</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">কোনো মডেল পাওয়া যায়নি।</string>
+    <string name="settings_connections_custom_models_required">অন্তত একটি মডেল যোগ করুন।</string>
+    <string name="settings_connections_custom_model_id_required">একটি মডেল আইডি লিখুন।</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s দুইবার তালিকাভুক্ত হয়েছে।</string>
+    <string name="settings_connections_custom_id_required">একটি প্রদানকারী আইডি লিখুন।</string>
+    <string name="settings_connections_custom_id_invalid">ছোট হাতের অক্ষর, সংখ্যা, ডট, ড্যাশ ও আন্ডারস্কোর ব্যবহার করুন, শুরুতে অক্ষর বা সংখ্যা দিয়ে।</string>
+    <string name="settings_connections_custom_id_exists">এই আইডির একটি প্রদানকারী ইতিমধ্যে আছে।</string>
+    <string name="settings_connections_custom_url_required">একটি বেস URL লিখুন।</string>
+    <string name="settings_connections_custom_url_invalid">একটি বৈধ HTTP বা HTTPS বেস URL লিখুন।</string>
+    <string name="settings_connections_custom_url_insecure">সাধারণ HTTP শুধু লোকাল বা প্রাইভেট নেটওয়ার্ক ঠিকানার জন্য অনুমোদিত।</string>
+    <string name="settings_connections_custom_key_required">একটি API কী লিখুন।</string>
+    <string name="settings_connections_custom_key_invalid">API কী-তে এমন অক্ষর আছে যা অনুমোদিত নয়।</string>
     <!-- Shared values -->
     <string name="settings_value_on">চালু</string>
     <string name="settings_value_off">বন্ধ</string>

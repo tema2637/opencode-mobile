@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">%1$s बाट सबैतिर साइन आउट गर्ने?</string>
     <string name="settings_connections_remove_description">%1$s ले %2$s मा यो खाता प्रयोग गर्न छोड्छ।</string>
     <string name="settings_connections_needs_sign_in">साइन इन चाहिन्छ</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">अनुकूलित प्रदायक थप्नुहोस्</string>
+    <string name="settings_connections_custom_description">OpenAI-समर्थित प्रदायक थप्नुहोस्। यो सर्भरको opencode.json मा सुरक्षित हुन्छ।</string>
+    <string name="settings_connections_custom_loading_config">कन्फिगरेसन लोड गर्दै…</string>
+    <string name="settings_connections_custom_provider_id_label">प्रदायक ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">देखाइने नाम</string>
+    <string name="settings_connections_custom_display_name_placeholder">मेरो प्रदायक</string>
+    <string name="settings_connections_custom_protocol_header">API प्रोटोकल</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">आधार URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">मोडेलहरू</string>
+    <string name="settings_connections_custom_model_id_label">मोडेल ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">मोडेलको नाम</string>
+    <string name="settings_connections_custom_model_name_placeholder">वैकल्पिक नाम</string>
+    <string name="settings_connections_custom_remove_model">मोडेल हटाउनुहोस्</string>
+    <string name="settings_connections_custom_add_model">मोडेल थप्नुहोस्</string>
+    <string name="settings_connections_custom_fetch_models">उपलब्ध मोडेलहरू ल्याउनुहोस्</string>
+    <string name="settings_connections_custom_add_selected">चयन गरिएको थप्नुहोस् (%1$d)</string>
+    <string name="settings_connections_custom_create">प्रदायक सिर्जना गर्नुहोस्</string>
+    <string name="settings_connections_custom_footer">प्रदायक %1$s को opencode.json मा सुरक्षित हुन्छ र स्वतः पुनः लोड हुन्छ।</string>
+    <string name="settings_connections_custom_badge">अनुकूलित</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d मोडेल</item>
+        <item quantity="other">%1$d मोडेलहरू</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">कुनै मोडेल फेला परेन।</string>
+    <string name="settings_connections_custom_models_required">कम्तीमा एउटा मोडेल थप्नुहोस्।</string>
+    <string name="settings_connections_custom_model_id_required">मोडेल ID प्रविष्ट गर्नुहोस्।</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s दुई पटक सूचीबद्ध छ।</string>
+    <string name="settings_connections_custom_id_required">प्रदायक ID प्रविष्ट गर्नुहोस्।</string>
+    <string name="settings_connections_custom_id_invalid">साना अक्षर, अङ्क, बिन्दु, ड्यास र अन्डरस्कोर प्रयोग गर्नुहोस्, अक्षर वा अङ्कबाट सुरु गर्दै।</string>
+    <string name="settings_connections_custom_id_exists">यो ID भएको प्रदायक पहिले नै छ।</string>
+    <string name="settings_connections_custom_url_required">आधार URL प्रविष्ट गर्नुहोस्।</string>
+    <string name="settings_connections_custom_url_invalid">मान्य HTTP वा HTTPS आधार URL प्रविष्ट गर्नुहोस्।</string>
+    <string name="settings_connections_custom_url_insecure">सादा HTTP स्थानीय वा निजी नेटवर्क ठेगानाका लागि मात्र अनुमति छ।</string>
+    <string name="settings_connections_custom_key_required">API कुञ्जी प्रविष्ट गर्नुहोस्।</string>
+    <string name="settings_connections_custom_key_invalid">API कुञ्जीमा अनुमति नभएका अक्षरहरू छन्।</string>
     <!-- Shared values -->
     <string name="settings_value_on">चालु</string>
     <string name="settings_value_off">बन्द</string>

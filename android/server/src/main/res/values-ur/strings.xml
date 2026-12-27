@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">جوڑنے کے اس کوڈ کی میعاد ختم ہو چکی ہے یا یہ پہلے ہی استعمال ہو چکا ہے۔ جوڑنے کے لنکس صرف ایک بار کام کرتے ہیں اور جلد ختم ہو جاتے ہیں—Messages یا Slack میں لنک کا پیش منظر انہیں استعمال کر سکتا ہے۔ OpenCode Desktop میں ترتیبات › پیئرنگ سے نیا کوڈ حاصل کریں یا `opencode pair --remote` چلائیں۔</string>
     <string name="server_error_pairing_unsupported">پیئر نہیں ہو سکا کیونکہ یہ سرور جوڑنے کے لنکس کو سپورٹ نہیں کرتا۔ اپنے کمپیوٹر پر OpenCode Desktop یا CLI کو اپ ڈیٹ کریں، یا سرور دستی طور پر درج کریں۔</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">یہ سرور حسبِ ضرورت فراہم کنندگان کو سپورٹ نہیں کرتا۔</string>
+    <string name="server_error_provider_config_invalid">سرور کا opencode.json پڑھا نہیں جا سکا۔</string>
+    <string name="server_error_provider_exists">اس ID کے ساتھ ایک فراہم کنندہ پہلے ہی موجود ہے۔</string>
+    <string name="server_error_provider_models_invalid">فراہم کنندہ نے ماڈلز غیر متوقع شکل میں واپس کیے۔</string>
+    <string name="server_error_provider_models_unauthorized">فراہم کنندہ نے API کلید مسترد کر دی۔</string>
+    <string name="server_error_insecure_url">اس پتے کے لیے سادہ HTTP کی اجازت نہیں۔</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">درست HTTP یا HTTPS سرور URL درج کریں۔</string>
     <string name="server_error_credentials_rejected">سرور نے یہ اسناد مسترد کر دیں۔</string>

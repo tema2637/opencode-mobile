@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Զուգակցման այս կոդը ժամկետանց է կամ արդեն օգտագործվել է։ Զուգակցման հղումները գործում են մեկ անգամ և արագ են ժամկետանց դառնում — Messages-ում կամ Slack-ում հղումների նախադիտումը կարող է սպառել դրանք։ Ստացեք նոր կոդ OpenCode Դեսքթոփի «Կարգավորումներ › Զուգակցում» բաժնից կամ գործարկեք `opencode pair --remote`։</string>
     <string name="server_error_pairing_unsupported">Չհաջողվեց զուգակցել, քանի որ այս սերվերը չի աջակցում զուգակցման հղումներին։ Ձեր համակարգչում թարմացրեք OpenCode Դեսքթոփը կամ CLI-ն, կամ մուտքագրեք սերվերը ձեռքով։</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Այս սերվերը չի աջակցում անհատական մատակարարների։</string>
+    <string name="server_error_provider_config_invalid">Չհաջողվեց կարդալ սերվերի opencode.json ֆայլը։</string>
+    <string name="server_error_provider_exists">Այս ID-ով մատակարարն արդեն գոյություն ունի։</string>
+    <string name="server_error_provider_models_invalid">Մատակարարը մոդելները վերադարձրել է անսպասելի ձևաչափով։</string>
+    <string name="server_error_provider_models_unauthorized">Մատակարարը մերժել է API բանալին։</string>
+    <string name="server_error_insecure_url">Պարզ HTTP-ն արգելված է այս հասցեի համար։</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Մուտքագրեք սերվերի վավեր HTTP կամ HTTPS URL։</string>
     <string name="server_error_credentials_rejected">Սերվերը մերժեց մուտքի այս տվյալները։</string>

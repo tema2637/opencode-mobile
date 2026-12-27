@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">ይህ የማጣመሪያ ኮድ ጊዜው አልፎበታል ወይም አስቀድሞ ጥቅም ላይ ውሏል። የማጣመሪያ አገናኞች አንድ ጊዜ ብቻ ይሰራሉ፣ ጊዜያቸውም በፍጥነት ያልፋል—በMessages ወይም በSlack ውስጥ ያሉ የአገናኝ ቅድመ እይታዎች አስቀድመው ሊጠቀሙባቸው ይችላሉ። በOpenCode ዴስክቶፕ ውስጥ ከቅንብሮች › ማጣመር አዲስ ኮድ ያግኙ ወይም `opencode pair --remote` ያሂዱ።</string>
     <string name="server_error_pairing_unsupported">ይህ አገልጋይ የማጣመሪያ አገናኞችን ስለማይደግፍ ማጣመር አልተቻለም። በኮምፒውተርዎ ላይ OpenCode ዴስክቶፕን ወይም CLIን አዘምን፣ ወይም አገልጋዩን በእጅ አስገባ።</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">ይህ አገልጋይ ብጁ አቅራቢዎችን አይደግፍም።</string>
+    <string name="server_error_provider_config_invalid">የአገልጋዩ opencode.json ማንበብ አልተቻለም።</string>
+    <string name="server_error_provider_exists">በዚህ ID ያለ አቅራቢ አስቀድሞ አለ።</string>
+    <string name="server_error_provider_models_invalid">አቅራቢው ሞዴሎችን ባልተጠበቀ ቅርጸት መለሰ።</string>
+    <string name="server_error_provider_models_unauthorized">አቅራቢው API ቁልፉን አልተቀበለም።</string>
+    <string name="server_error_insecure_url">ለዚህ አድራሻ ተራ HTTP አይፈቀድም።</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ትክክለኛ የHTTP ወይም HTTPS አገልጋይ URL አስገባ።</string>
     <string name="server_error_credentials_rejected">አገልጋዩ እነዚህን የመግቢያ መረጃዎች አልተቀበለም።</string>

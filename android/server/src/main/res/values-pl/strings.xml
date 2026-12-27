@@ -128,6 +128,14 @@
     <string name="server_error_pairing_expired">Ten kod parowania wygasł lub został już użyty. Linki parowania są jednorazowe i szybko wygasają — podglądy linków w Wiadomościach lub na Slacku mogą je wykorzystać. Uzyskaj nowy kod w sekcji Ustawienia › Parowanie w OpenCode Desktop albo uruchom `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Nie udało się sparować, bo ten serwer nie obsługuje linków parowania. Zaktualizuj OpenCode Desktop lub CLI na komputerze albo wpisz adres serwera ręcznie.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Ten serwer nie obsługuje własnych dostawców.</string>
+    <string name="server_error_provider_config_invalid">Nie udało się odczytać pliku opencode.json na serwerze.</string>
+    <string name="server_error_provider_exists">Dostawca o tym ID już istnieje.</string>
+    <string name="server_error_provider_models_invalid">Dostawca zwrócił modele w nieoczekiwanym formacie.</string>
+    <string name="server_error_provider_models_unauthorized">Dostawca odrzucił klucz API.</string>
+    <string name="server_error_insecure_url">Zwykły HTTP nie jest dozwolony dla tego adresu.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Wpisz prawidłowy adres URL serwera HTTP lub HTTPS.</string>
     <string name="server_error_credentials_rejected">Serwer odrzucił te dane logowania.</string>

@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">Kirjaudutaanko ulos palvelusta %1$s kaikkialla?</string>
     <string name="settings_connections_remove_description">%1$s lakkaa käyttämästä tätä tiliä kohteessa %2$s.</string>
     <string name="settings_connections_needs_sign_in">Vaatii kirjautumisen</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Lisää mukautettu palveluntarjoaja</string>
+    <string name="settings_connections_custom_description">Lisää OpenAI-yhteensopiva palveluntarjoaja. Se tallennetaan palvelimen opencode.json-tiedostoon.</string>
+    <string name="settings_connections_custom_loading_config">Ladataan määrityksiä…</string>
+    <string name="settings_connections_custom_provider_id_label">Palveluntarjoajan tunnus</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Näyttönimi</string>
+    <string name="settings_connections_custom_display_name_placeholder">Oma palveluntarjoaja</string>
+    <string name="settings_connections_custom_protocol_header">API-protokolla</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Perus-URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Mallit</string>
+    <string name="settings_connections_custom_model_id_label">Mallin tunnus</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Mallin nimi</string>
+    <string name="settings_connections_custom_model_name_placeholder">Valinnainen nimi</string>
+    <string name="settings_connections_custom_remove_model">Poista malli</string>
+    <string name="settings_connections_custom_add_model">Lisää malli</string>
+    <string name="settings_connections_custom_fetch_models">Hae saatavilla olevat mallit</string>
+    <string name="settings_connections_custom_add_selected">Lisää valitut (%1$d)</string>
+    <string name="settings_connections_custom_create">Luo palveluntarjoaja</string>
+    <string name="settings_connections_custom_footer">Palveluntarjoaja tallennetaan kohteen %1$s opencode.json-tiedostoon ja ladataan automaattisesti uudelleen.</string>
+    <string name="settings_connections_custom_badge">Mukautettu</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d malli</item>
+        <item quantity="other">%1$d mallia</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Malleja ei löytynyt.</string>
+    <string name="settings_connections_custom_models_required">Lisää vähintään yksi malli.</string>
+    <string name="settings_connections_custom_model_id_required">Anna mallin tunnus.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s on listattu kahdesti.</string>
+    <string name="settings_connections_custom_id_required">Anna palveluntarjoajan tunnus.</string>
+    <string name="settings_connections_custom_id_invalid">Käytä pieniä kirjaimia, numeroita, pisteitä, viivoja ja alaviivoja ja aloita kirjaimella tai numerolla.</string>
+    <string name="settings_connections_custom_id_exists">Palveluntarjoaja, jolla on tämä tunnus, on jo olemassa.</string>
+    <string name="settings_connections_custom_url_required">Anna perus-URL.</string>
+    <string name="settings_connections_custom_url_invalid">Anna kelvollinen HTTP- tai HTTPS-perus-URL.</string>
+    <string name="settings_connections_custom_url_insecure">Salaamatonta HTTP:tä saa käyttää vain paikallisissa tai yksityisverkon osoitteissa.</string>
+    <string name="settings_connections_custom_key_required">Anna API-avain.</string>
+    <string name="settings_connections_custom_key_invalid">API-avain sisältää kiellettyjä merkkejä.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Käytössä</string>
     <string name="settings_value_off">Pois käytöstä</string>

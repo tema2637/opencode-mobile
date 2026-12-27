@@ -122,6 +122,14 @@
     <string name="server_error_pairing_expired">Овај код за упаривање је истекао или је већ искоришћен. Везе за упаривање важе само једном и брзо истичу — прегледи веза у апликацијама Messages или Slack могу да их искористе. Узмите нови код из Подешавања › Упаривање у OpenCode десктоп апликацији или покрените `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Није могуће упарити јер овај сервер не подржава везе за упаривање. Ажурирајте OpenCode Десктоп или CLI на рачунару, или унесите сервер ручно.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Овај сервер не подржава прилагођене добављаче.</string>
+    <string name="server_error_provider_config_invalid">opencode.json на серверу није могао да се прочита.</string>
+    <string name="server_error_provider_exists">Добављач са овим ID-јем већ постоји.</string>
+    <string name="server_error_provider_models_invalid">Добављач је вратио моделе у неочекиваном формату.</string>
+    <string name="server_error_provider_models_unauthorized">Добављач је одбио API кључ.</string>
+    <string name="server_error_insecure_url">Обичан HTTP није дозвољен за ову адресу.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Унесите важећи HTTP или HTTPS URL сервера.</string>
     <string name="server_error_credentials_rejected">Сервер је одбио ове податке за пријаву.</string>

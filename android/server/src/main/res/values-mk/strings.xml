@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Овој код за спарување истече или веќе е искористен. Врските за спарување важат еднаш и брзо истекуваат — прегледите на врски во Messages или Slack може да ги искористат. Земи нов код од Поставки › Спарување во OpenCode Desktop или изврши `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Не успеа спарувањето бидејќи овој сервер не поддржува врски за спарување. Ажурирај го OpenCode Desktop или CLI на твојот компјутер, или внеси го серверот рачно.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Овој сервер не поддржува прилагодени провајдери.</string>
+    <string name="server_error_provider_config_invalid">Не можеше да се прочита opencode.json на серверот.</string>
+    <string name="server_error_provider_exists">Веќе постои провајдер со овој ID.</string>
+    <string name="server_error_provider_models_invalid">Провајдерот врати модели во неочекуван формат.</string>
+    <string name="server_error_provider_models_unauthorized">Провајдерот го отфрли клучот API.</string>
+    <string name="server_error_insecure_url">Обичен HTTP не е дозволен за оваа адреса.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Внеси важечки HTTP или HTTPS URL на серверот.</string>
     <string name="server_error_credentials_rejected">Серверот ги одби овие податоци за најава.</string>

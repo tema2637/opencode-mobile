@@ -122,6 +122,14 @@
     <string name="server_error_pairing_expired">Ovaj kod za uparivanje istekao je ili je već iskorišten. Poveznice za uparivanje vrijede samo jednom i brzo istječu – pregledi poveznica u Porukama ili Slacku mogu ih potrošiti. Dohvatite novi kod pod Postavke › Uparivanje u aplikaciji OpenCode Desktop ili pokrenite `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Nije moguće upariti jer ovaj poslužitelj ne podržava poveznice za uparivanje. Ažurirajte OpenCode Desktop ili CLI na svom računalu ili ručno unesite poslužitelj.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Ovaj poslužitelj ne podržava prilagođene pružatelje usluga.</string>
+    <string name="server_error_provider_config_invalid">Nije bilo moguće pročitati opencode.json na poslužitelju.</string>
+    <string name="server_error_provider_exists">Pružatelj usluga s tim ID-om već postoji.</string>
+    <string name="server_error_provider_models_invalid">Pružatelj usluga vratio je modele u neočekivanom formatu.</string>
+    <string name="server_error_provider_models_unauthorized">Pružatelj usluga odbio je ključ API.</string>
+    <string name="server_error_insecure_url">Obični HTTP nije dopušten za ovu adresu.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Unesite valjani HTTP ili HTTPS URL poslužitelja.</string>
     <string name="server_error_credentials_rejected">Poslužitelj je odbio ove vjerodajnice.</string>

@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">გამოხვიდეთ %1$s-დან ყველგან?</string>
     <string name="settings_connections_remove_description">%1$s აღარ გამოიყენებს ამ ანგარიშს %2$s-ზე.</string>
     <string name="settings_connections_needs_sign_in">საჭიროებს შესვლას</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">მორგებული პროვაიდერის დამატება</string>
+    <string name="settings_connections_custom_description">დაამატეთ OpenAI-სთან თავსებადი პროვაიდერი. ის სერვერზე opencode.json-ში შეინახება.</string>
+    <string name="settings_connections_custom_loading_config">კონფიგურაცია იტვირთება…</string>
+    <string name="settings_connections_custom_provider_id_label">პროვაიდერის ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">საჩვენებელი სახელი</string>
+    <string name="settings_connections_custom_display_name_placeholder">ჩემი პროვაიდერი</string>
+    <string name="settings_connections_custom_protocol_header">API პროტოკოლი</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">საბაზისო URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">მოდელები</string>
+    <string name="settings_connections_custom_model_id_label">მოდელის ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">მოდელის სახელი</string>
+    <string name="settings_connections_custom_model_name_placeholder">არასავალდებულო სახელი</string>
+    <string name="settings_connections_custom_remove_model">მოდელის წაშლა</string>
+    <string name="settings_connections_custom_add_model">მოდელის დამატება</string>
+    <string name="settings_connections_custom_fetch_models">ხელმისაწვდომი მოდელების მიღება</string>
+    <string name="settings_connections_custom_add_selected">არჩეულების დამატება (%1$d)</string>
+    <string name="settings_connections_custom_create">პროვაიდერის შექმნა</string>
+    <string name="settings_connections_custom_footer">პროვაიდერი შეინახება opencode.json-ში %1$s-ზე და ავტომატურად გადაიტვირთება.</string>
+    <string name="settings_connections_custom_badge">მორგებული</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d მოდელი</item>
+        <item quantity="other">%1$d მოდელი</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">მოდელები ვერ მოიძებნა.</string>
+    <string name="settings_connections_custom_models_required">დაამატეთ მინიმუმ ერთი მოდელი.</string>
+    <string name="settings_connections_custom_model_id_required">შეიყვანეთ მოდელის ID.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s ორჯერ არის მითითებული.</string>
+    <string name="settings_connections_custom_id_required">შეიყვანეთ პროვაიდერის ID.</string>
+    <string name="settings_connections_custom_id_invalid">გამოიყენეთ პატარა ლათინური ასოები, ციფრები, წერტილები, ტირეები და ქვედა ტირეები; დაიწყეთ ასოთი ან ციფრით.</string>
+    <string name="settings_connections_custom_id_exists">ამ ID-ით პროვაიდერი უკვე არსებობს.</string>
+    <string name="settings_connections_custom_url_required">შეიყვანეთ საბაზისო URL.</string>
+    <string name="settings_connections_custom_url_invalid">შეიყვანეთ სწორი HTTP ან HTTPS საბაზისო URL.</string>
+    <string name="settings_connections_custom_url_insecure">ჩვეულებრივი HTTP დაშვებულია მხოლოდ ლოკალური ან კერძო ქსელის მისამართებისთვის.</string>
+    <string name="settings_connections_custom_key_required">შეიყვანეთ API გასაღები.</string>
+    <string name="settings_connections_custom_key_invalid">API გასაღები შეიცავს დაუშვებელ სიმბოლოებს.</string>
     <!-- Shared values -->
     <string name="settings_value_on">ჩართული</string>
     <string name="settings_value_off">გამორთული</string>

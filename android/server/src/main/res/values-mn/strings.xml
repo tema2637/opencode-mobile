@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Энэ хослуулах кодын хугацаа дууссан эсвэл аль хэдийн ашиглагдсан байна. Хослуулах холбоос ганц удаа ажиллаж, хугацаа нь хурдан дуусдаг — Messages эсвэл Slack дээр холбоосыг урьдчилан харахад ашиглагдчихсан байж магадгүй. OpenCode Десктопын Тохиргоо › Хослуулах хэсгээс шинэ код авна уу, эсвэл `opencode pair --remote` тушаалыг ажиллуулна уу.</string>
     <string name="server_error_pairing_unsupported">Энэ сервер хослуулах холбоос дэмждэггүй тул хослуулж чадсангүй. Компьютер дээрээ OpenCode Десктоп эсвэл CLI-г шинэчлэх эсвэл серверийг гараар оруулна уу.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Энэ сервер өөрийн үйлчилгээ үзүүлэгчийг дэмжихгүй.</string>
+    <string name="server_error_provider_config_invalid">Серверийн opencode.json файлыг уншиж чадсангүй.</string>
+    <string name="server_error_provider_exists">Энэ ID-тай үйлчилгээ үзүүлэгч аль хэдийн байна.</string>
+    <string name="server_error_provider_models_invalid">Үйлчилгээ үзүүлэгч загваруудыг хүлээгдээгүй хэлбэрээр буцаалаа.</string>
+    <string name="server_error_provider_models_unauthorized">Үйлчилгээ үзүүлэгч API түлхүүрийг хүлээж аваагүй.</string>
+    <string name="server_error_insecure_url">Энэ хаягт энгийн HTTP ашиглахыг зөвшөөрөхгүй.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Серверийн зөв HTTP эсвэл HTTPS URL оруулна уу.</string>
     <string name="server_error_credentials_rejected">Сервер энэ нэвтрэх мэдээллийг хүлээн авсангүй.</string>

@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Tämä pariliitoskoodi on vanhentunut tai jo käytetty. Pariliitoslinkit ovat kertakäyttöisiä ja vanhenevat nopeasti – Viestit-sovelluksen tai Slackin linkkiesikatselut voivat käyttää ne. Hae uusi koodi OpenCode Desktopin kohdasta Asetukset › Pariliitos tai suorita `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Laiteparin muodostus epäonnistui, koska tämä palvelin ei tue pariliitoslinkkejä. Päivitä tietokoneesi OpenCode Desktop tai CLI, tai lisää palvelin käsin.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Tämä palvelin ei tue mukautettuja palveluntarjoajia.</string>
+    <string name="server_error_provider_config_invalid">Palvelimen opencode.json-tiedostoa ei voitu lukea.</string>
+    <string name="server_error_provider_exists">Palveluntarjoaja, jolla on tämä tunnus, on jo olemassa.</string>
+    <string name="server_error_provider_models_invalid">Palveluntarjoaja palautti mallit odottamattomassa muodossa.</string>
+    <string name="server_error_provider_models_unauthorized">Palveluntarjoaja hylkäsi API-avaimen.</string>
+    <string name="server_error_insecure_url">Salaamaton HTTP ei ole sallittu tässä osoitteessa.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Anna kelvollinen palvelimen HTTP- tai HTTPS-URL-osoite.</string>
     <string name="server_error_credentials_rejected">Palvelin hylkäsi nämä tunnistetiedot.</string>

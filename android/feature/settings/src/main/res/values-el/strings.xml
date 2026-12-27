@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">Αποσύνδεση από το %1$s παντού;</string>
     <string name="settings_connections_remove_description">Το %1$s θα σταματήσει να χρησιμοποιεί αυτόν τον λογαριασμό στο %2$s.</string>
     <string name="settings_connections_needs_sign_in">Χρειάζεται σύνδεση</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Προσθήκη προσαρμοσμένου παρόχου</string>
+    <string name="settings_connections_custom_description">Προσθέστε έναν πάροχο συμβατό με OpenAI. Αποθηκεύεται στο opencode.json στον διακομιστή.</string>
+    <string name="settings_connections_custom_loading_config">Φόρτωση ρυθμίσεων…</string>
+    <string name="settings_connections_custom_provider_id_label">ID παρόχου</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Εμφανιζόμενο όνομα</string>
+    <string name="settings_connections_custom_display_name_placeholder">Ο πάροχός μου</string>
+    <string name="settings_connections_custom_protocol_header">Πρωτόκολλο API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Βασικό URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Μοντέλα</string>
+    <string name="settings_connections_custom_model_id_label">ID μοντέλου</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Όνομα μοντέλου</string>
+    <string name="settings_connections_custom_model_name_placeholder">Προαιρετικό όνομα</string>
+    <string name="settings_connections_custom_remove_model">Αφαίρεση μοντέλου</string>
+    <string name="settings_connections_custom_add_model">Προσθήκη μοντέλου</string>
+    <string name="settings_connections_custom_fetch_models">Λήψη διαθέσιμων μοντέλων</string>
+    <string name="settings_connections_custom_add_selected">Προσθήκη επιλεγμένων (%1$d)</string>
+    <string name="settings_connections_custom_create">Δημιουργία παρόχου</string>
+    <string name="settings_connections_custom_footer">Ο πάροχος αποθηκεύεται στο opencode.json στο %1$s και φορτώνεται ξανά αυτόματα.</string>
+    <string name="settings_connections_custom_badge">Προσαρμοσμένος</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d μοντέλο</item>
+        <item quantity="other">%1$d μοντέλα</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Δεν βρέθηκαν μοντέλα.</string>
+    <string name="settings_connections_custom_models_required">Προσθέστε τουλάχιστον ένα μοντέλο.</string>
+    <string name="settings_connections_custom_model_id_required">Εισαγάγετε ID μοντέλου.</string>
+    <string name="settings_connections_custom_model_duplicate">Το %1$s εμφανίζεται δύο φορές.</string>
+    <string name="settings_connections_custom_id_required">Εισαγάγετε ID παρόχου.</string>
+    <string name="settings_connections_custom_id_invalid">Χρησιμοποιήστε πεζά γράμματα, αριθμούς, τελείες, παύλες και κάτω παύλες, ξεκινώντας με γράμμα ή αριθμό.</string>
+    <string name="settings_connections_custom_id_exists">Υπάρχει ήδη πάροχος με αυτό το ID.</string>
+    <string name="settings_connections_custom_url_required">Εισαγάγετε βασικό URL.</string>
+    <string name="settings_connections_custom_url_invalid">Εισαγάγετε έγκυρο βασικό URL HTTP ή HTTPS.</string>
+    <string name="settings_connections_custom_url_insecure">Το απλό HTTP επιτρέπεται μόνο για διευθύνσεις τοπικού ή ιδιωτικού δικτύου.</string>
+    <string name="settings_connections_custom_key_required">Εισαγάγετε API κλειδί.</string>
+    <string name="settings_connections_custom_key_invalid">Το API κλειδί περιέχει χαρακτήρες που δεν επιτρέπονται.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Ενεργό</string>
     <string name="settings_value_off">Ανενεργό</string>

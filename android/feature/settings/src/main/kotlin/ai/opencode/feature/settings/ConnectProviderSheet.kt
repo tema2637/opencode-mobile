@@ -127,14 +127,14 @@ internal fun ConnectProviderSheet(state: ConnectionsFeature.State, send: (Action
 // Shared pieces
 
 @Composable
-private fun Body(text: String) {
+internal fun Body(text: String) {
     SelectionContainer {
         Text(text, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
     }
 }
 
 @Composable
-private fun StatusLine(symbol: SFSymbol, color: Color, text: String) {
+internal fun StatusLine(symbol: SFSymbol, color: Color, text: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         OpenCodeIcon(symbol, contentDescription = null, size = 16.dp, tint = color)
         SelectionContainer {
@@ -144,12 +144,12 @@ private fun StatusLine(symbol: SFSymbol, color: Color, text: String) {
 }
 
 @Composable
-private fun ErrorLine(message: String?) {
+internal fun ErrorLine(message: String?) {
     if (message != null) StatusLine(SFSymbol.ExclamationmarkCircleFill, OpenCodeTheme.colors.danger, message)
 }
 
 @Composable
-private fun Waiting(text: String) {
+internal fun Waiting(text: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
         Text(text, style = SettingsText.title, color = OpenCodeTheme.colors.text)
@@ -158,7 +158,7 @@ private fun Waiting(text: String) {
 
 /** The grouped card the sheet's rows sit on. */
 @Composable
-private fun Card(content: @Composable ColumnScope.() -> Unit) {
+internal fun Card(content: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(OpenCodeRadius.card)).background(OpenCodeTheme.colors.groupedCard),
         content = content,
@@ -166,7 +166,7 @@ private fun Card(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun BusyButton(title: String, busy: Boolean, enabled: Boolean, onClick: () -> Unit) {
+internal fun BusyButton(title: String, busy: Boolean, enabled: Boolean, onClick: () -> Unit) {
     OpenCodePrimaryButton(onClick = onClick, modifier = Modifier.fillMaxWidth(), enabled = enabled && !busy) {
         if (busy) CircularProgressIndicator(Modifier.padding(end = 8.dp).size(16.dp), strokeWidth = 2.dp)
         Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -198,7 +198,7 @@ private fun CodeBox(text: String, caption: String?, send: (Action) -> Unit, copi
 
 /** A row that is picked from a list: a radio or check mark, a title and an optional description. */
 @Composable
-private fun PickRow(title: String, description: String?, picked: Boolean, onClick: () -> Unit, several: Boolean = false, trailing: @Composable () -> Unit = {}) {
+internal fun PickRow(title: String, description: String?, picked: Boolean, onClick: () -> Unit, several: Boolean = false, trailing: @Composable () -> Unit = {}) {
     val symbol = when {
         several -> if (picked) SFSymbol.CheckmarkSquareFill else SFSymbol.Square
         else -> if (picked) SFSymbol.CheckmarkCircleFill else SFSymbol.Circle

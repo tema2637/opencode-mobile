@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Den här parkopplingskoden har gått ut eller redan använts. Parkopplingslänkar fungerar bara en gång och går snabbt ut – länkförhandsvisningar i Meddelanden eller Slack kan förbruka dem. Hämta en ny kod under Inställningar › Parkoppling i OpenCode Desktop eller kör `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Kunde inte para ihop eftersom den här servern inte stöder parningslänkar. Uppdatera OpenCode-datorappen eller CLI på din dator, eller ange servern manuellt.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Den här servern stöder inte anpassade leverantörer.</string>
+    <string name="server_error_provider_config_invalid">Serverns opencode.json kunde inte läsas.</string>
+    <string name="server_error_provider_exists">Det finns redan en leverantör med det här ID:t.</string>
+    <string name="server_error_provider_models_invalid">Leverantören returnerade modeller i ett oväntat format.</string>
+    <string name="server_error_provider_models_unauthorized">Leverantören avvisade API-nyckeln.</string>
+    <string name="server_error_insecure_url">Oskyddad HTTP är inte tillåtet för den här adressen.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Ange en giltig server-URL med HTTP eller HTTPS.</string>
     <string name="server_error_credentials_rejected">Servern avvisade inloggningsuppgifterna.</string>

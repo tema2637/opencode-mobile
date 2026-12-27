@@ -14,6 +14,7 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.settings.serverdetails.methodTitle
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeAccount
+import ai.opencode.server.model.OpenCodeCustomProvider
 import ai.opencode.server.model.OpenCodeIntegration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -102,7 +103,8 @@ fun ConnectionsSettingsView(store: SettingsStore) {
                 state.integrations != null -> {
                     settingsSection(key = "connected", header = connectedHeader) {
                         val connected = state.connectedIntegrations
-                        if (connected.isEmpty()) {
+                        val customProviders = state.configuredCustomProviders
+                        if (connected.isEmpty() && customProviders.isEmpty()) {
                             SettingsRowFrame {
                                 androidx.compose.material3.Text(
                                     stringResource(R.string.settings_connections_none),
@@ -115,12 +117,22 @@ fun ConnectionsSettingsView(store: SettingsStore) {
                             if (index > 0) SettingsDivider(inset = true)
                             ConnectedProviderRow(integration) { send(ConnectionsFeature.Action.ProviderTapped(integration.id)) }
                         }
+                        customProviders.forEachIndexed { index, provider ->
+                            if (connected.isNotEmpty() || index > 0) SettingsDivider(inset = true)
+                            CustomProviderRow(provider)
+                        }
                     }
                     settingsSection(key = "add", footer = footerText(savedFooter)) {
                         SettingsButtonRow(
                             stringResource(R.string.settings_connections_add_provider),
                             onClick = { store.send(SettingsFeature.Action.PagePushed(SettingsPage.AddProvider)) },
                             symbol = SFSymbol.Plus,
+                        )
+                        SettingsDivider(inset = true)
+                        SettingsButtonRow(
+                            stringResource(R.string.settings_connections_custom_add_provider),
+                            onClick = { send(ConnectionsFeature.Action.CustomProviderOpened) },
+                            symbol = SFSymbol.ServerRack,
                         )
                     }
                 }
@@ -143,7 +155,10 @@ fun ConnectionsSettingsView(store: SettingsStore) {
             modifier = Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.statusBars).padding(top = 64.dp),
         )
     }
-    stateOrNull?.let { ConnectProviderSheet(it, send) }
+    stateOrNull?.let {
+        ConnectProviderSheet(it, send)
+        CustomProviderSheet(it, send)
+    }
 }
 
 /** Settings › Connections › Add Provider: every provider the server can connect, with search. */
@@ -161,6 +176,13 @@ fun AddProviderSettingsView(store: SettingsStore) {
 
     SettingsPageScaffold(title = stringResource(R.string.settings_connections_add_provider), store = store) {
         val state = stateOrNull ?: return@SettingsPageScaffold
+        settingsSection(key = "custom") {
+            SettingsButtonRow(
+                stringResource(R.string.settings_connections_custom_add_provider),
+                onClick = { send(ConnectionsFeature.Action.CustomProviderOpened) },
+                symbol = SFSymbol.ServerRack,
+            )
+        }
         val integrations = state.integrations
         if (integrations == null) {
             item(key = "loading") { LoadingRow() }
@@ -186,6 +208,10 @@ fun AddProviderSettingsView(store: SettingsStore) {
             if (connected.isNotEmpty()) {
                 providerSection("connected", connectedHeader, connected, pick)
             }
+            val customProviders = state.configuredCustomProviders
+            if (customProviders.isNotEmpty()) {
+                customProviderSection("custom-connected", if (connected.isEmpty()) connectedHeader else null, customProviders)
+            }
             val popular = state.popularIntegrations
             if (popular.isNotEmpty()) {
                 providerSection("popular", popularHeader, popular, pick)
@@ -205,7 +231,10 @@ fun AddProviderSettingsView(store: SettingsStore) {
             providerSection("results", null, results, pick)
         }
     }
-    stateOrNull?.let { ConnectProviderSheet(it, send) }
+    stateOrNull?.let {
+        ConnectProviderSheet(it, send)
+        CustomProviderSheet(it, send)
+    }
 }
 
 @Composable
@@ -237,6 +266,51 @@ private fun ConnectedProviderRow(integration: OpenCodeIntegration, onClick: () -
         SettingsRowText(integration.name, details.joinToString(" · ").ifEmpty { null }, Modifier.weight(1f), summaryLines = 1)
         SettingsBadge(active.methodTitle)
         OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.secondaryText)
+    }
+}
+
+/** A custom provider from the server's config: its mark, name, model count and Custom badge. */
+@Composable
+private fun CustomProviderRow(provider: OpenCodeCustomProvider) {
+    SettingsRowFrame {
+        ProviderIcon(provider.id, Modifier.size(24.dp), tint = OpenCodeTheme.colors.text)
+        SettingsRowText(
+            provider.name,
+            pluralStringResource(R.plurals.settings_connections_custom_model_count, provider.models.size, provider.models.size),
+            Modifier.weight(1f),
+            summaryLines = 1,
+        )
+        SettingsBadge(stringResource(R.string.settings_connections_custom_badge))
+    }
+}
+
+/** Custom providers as their own card of list items, like [providerSection]. */
+private fun LazyListScope.customProviderSection(
+    key: String,
+    header: String?,
+    providers: List<OpenCodeCustomProvider>,
+) {
+    if (header != null) {
+        item(key = "$key-header", contentType = "provider-header") {
+            Text(
+                header,
+                style = SettingsText.header,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 16.dp, bottom = 8.dp).semantics { heading() },
+            )
+        }
+    }
+    itemsIndexed(providers, key = { _, provider -> "$key-${provider.id}" }, contentType = { _, _ -> "provider-row" }) { index, provider ->
+        val isFirst = index == 0
+        val isLast = index == providers.lastIndex
+        Column(
+            Modifier
+                .padding(start = 16.dp, end = 16.dp, top = if (isFirst && header == null) 8.dp else 0.dp, bottom = if (isLast) 8.dp else 0.dp)
+                .cardSlice(isFirst, isLast),
+        ) {
+            if (!isFirst) SettingsDivider(inset = true)
+            CustomProviderRow(provider)
+        }
     }
 }
 

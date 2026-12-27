@@ -177,6 +177,50 @@
     <string name="settings_connections_sign_out_title">Odhlásit se z %1$s všude?</string>
     <string name="settings_connections_remove_description">%1$s přestane používat tento účet na %2$s.</string>
     <string name="settings_connections_needs_sign_in">Vyžaduje přihlášení</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Přidat vlastního poskytovatele</string>
+    <string name="settings_connections_custom_description">Přidejte poskytovatele kompatibilního s OpenAI. Uloží se do opencode.json na serveru.</string>
+    <string name="settings_connections_custom_loading_config">Načítání konfigurace…</string>
+    <string name="settings_connections_custom_provider_id_label">ID poskytovatele</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Zobrazovaný název</string>
+    <string name="settings_connections_custom_display_name_placeholder">Můj poskytovatel</string>
+    <string name="settings_connections_custom_protocol_header">Protokol API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Základní URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modely</string>
+    <string name="settings_connections_custom_model_id_label">ID modelu</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Název modelu</string>
+    <string name="settings_connections_custom_model_name_placeholder">Volitelný název</string>
+    <string name="settings_connections_custom_remove_model">Odebrat model</string>
+    <string name="settings_connections_custom_add_model">Přidat model</string>
+    <string name="settings_connections_custom_fetch_models">Načíst dostupné modely</string>
+    <string name="settings_connections_custom_add_selected">Přidat vybrané (%1$d)</string>
+    <string name="settings_connections_custom_create">Vytvořit poskytovatele</string>
+    <string name="settings_connections_custom_footer">Poskytovatel se uloží do opencode.json na %1$s a automaticky se znovu načte.</string>
+    <string name="settings_connections_custom_badge">Vlastní</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="few">%1$d modely</item>
+        <item quantity="many">%1$d modelu</item>
+        <item quantity="other">%1$d modelů</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Nebyly nalezeny žádné modely.</string>
+    <string name="settings_connections_custom_models_required">Přidejte alespoň jeden model.</string>
+    <string name="settings_connections_custom_model_id_required">Zadejte ID modelu.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s je uvedeno dvakrát.</string>
+    <string name="settings_connections_custom_id_required">Zadejte ID poskytovatele.</string>
+    <string name="settings_connections_custom_id_invalid">Použijte malá písmena, číslice, tečky, pomlčky a podtržítka, začněte písmenem nebo číslicí.</string>
+    <string name="settings_connections_custom_id_exists">Poskytovatel s tímto ID už existuje.</string>
+    <string name="settings_connections_custom_url_required">Zadejte základní URL.</string>
+    <string name="settings_connections_custom_url_invalid">Zadejte platnou základní URL s HTTP nebo HTTPS.</string>
+    <string name="settings_connections_custom_url_insecure">Prosté HTTP je povoleno jen pro místní nebo privátní síťové adresy.</string>
+    <string name="settings_connections_custom_key_required">Zadejte API klíč.</string>
+    <string name="settings_connections_custom_key_invalid">API klíč obsahuje nepovolené znaky.</string>
     <!-- Shared values -->
     <string name="settings_value_on">Zapnuto</string>
     <string name="settings_value_off">Vypnuto</string>

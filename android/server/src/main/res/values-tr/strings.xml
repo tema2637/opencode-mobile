@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Bu eşleştirme kodunun süresi doldu veya kod zaten kullanıldı. Eşleştirme bağlantıları tek kullanımlıktır ve süresi çabuk dolar; Mesajlar veya Slack\'teki bağlantı önizlemeleri bunları tüketebilir. OpenCode Masaüstü\'nde Ayarlar › Eşleştirme bölümünden yeni bir kod alın veya `opencode pair --remote` komutunu çalıştırın.</string>
     <string name="server_error_pairing_unsupported">Bu sunucu eşleştirme bağlantılarını desteklemediği için eşleştirilemedi. Bilgisayarınızda OpenCode Masaüstü veya CLI sürümünü güncelleyin ya da sunucuyu elle girin.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Bu sunucu özel sağlayıcıları desteklemiyor.</string>
+    <string name="server_error_provider_config_invalid">Sunucunun opencode.json dosyası okunamadı.</string>
+    <string name="server_error_provider_exists">Bu kimliğe sahip bir sağlayıcı zaten var.</string>
+    <string name="server_error_provider_models_invalid">Sağlayıcı modelleri beklenmeyen bir biçimde döndürdü.</string>
+    <string name="server_error_provider_models_unauthorized">Sağlayıcı API anahtarını reddetti.</string>
+    <string name="server_error_insecure_url">Bu adres için düz HTTP\'ye izin verilmiyor.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Geçerli bir HTTP veya HTTPS sunucu URL\'si girin.</string>
     <string name="server_error_credentials_rejected">Sunucu bu kimlik bilgilerini reddetti.</string>

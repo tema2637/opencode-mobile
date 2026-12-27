@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Bu cütləşdirmə kodunun müddəti bitib və ya artıq istifadə edilib. Cütləşdirmə linkləri bir dəfə işləyir və vaxtı tez bitir — Messages və ya Slack-dəki link önbaxışları onları istifadə edib bitirə bilər. OpenCode Masaüstü tətbiqində Tənzimləmələr › Cütləşdirmə bölməsindən yeni kod alın və ya `opencode pair --remote` əmrini işə salın.</string>
     <string name="server_error_pairing_unsupported">Bu server cütləşdirmə linklərini dəstəkləmədiyi üçün cütləşdirmək mümkün olmadı. Kompüterinizdə OpenCode Desktop və ya CLI-ı yeniləyin, yaxud serveri əl ilə daxil edin.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Bu server fərdi provayderləri dəstəkləmir.</string>
+    <string name="server_error_provider_config_invalid">Serverin opencode.json faylını oxumaq mümkün olmadı.</string>
+    <string name="server_error_provider_exists">Bu ID ilə provayder artıq mövcuddur.</string>
+    <string name="server_error_provider_models_invalid">Provayder modelləri gözlənilməz formatda qaytardı.</string>
+    <string name="server_error_provider_models_unauthorized">Provayder API açarını qəbul etmədi.</string>
+    <string name="server_error_insecure_url">Bu ünvan üçün sadə HTTP icazəli deyil.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Düzgün HTTP və ya HTTPS server URL-i daxil edin.</string>
     <string name="server_error_credentials_rejected">Server bu giriş məlumatlarını qəbul etmədi.</string>

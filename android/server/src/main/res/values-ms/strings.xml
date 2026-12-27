@@ -110,6 +110,14 @@
     <string name="server_error_pairing_expired">Kod pemasangan ini telah tamat tempoh atau sudah digunakan. Pautan pasangan hanya sah sekali dan cepat tamat tempoh—pratonton pautan dalam Messages atau Slack boleh menggunakannya terlebih dahulu. Dapatkan kod baharu dari Tetapan › Memasangkan dalam OpenCode Desktop atau jalankan `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Tidak dapat berpasangan kerana pelayan ini tidak menyokong pautan pasangan. Kemas kini OpenCode Desktop atau CLI pada komputer anda, atau masukkan pelayan secara manual.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Pelayan ini tidak menyokong penyedia pilihan sendiri.</string>
+    <string name="server_error_provider_config_invalid">opencode.json pada pelayan tidak dapat dibaca.</string>
+    <string name="server_error_provider_exists">Penyedia dengan ID ini sudah wujud.</string>
+    <string name="server_error_provider_models_invalid">Penyedia memulangkan model dalam format yang tidak dijangka.</string>
+    <string name="server_error_provider_models_unauthorized">Penyedia menolak kunci API.</string>
+    <string name="server_error_insecure_url">HTTP biasa tidak dibenarkan untuk alamat ini.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Masukkan URL pelayan HTTP atau HTTPS yang sah.</string>
     <string name="server_error_credentials_rejected">Pelayan menolak maklumat log masuk ini.</string>

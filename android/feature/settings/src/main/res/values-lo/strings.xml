@@ -168,6 +168,47 @@
     <string name="settings_connections_sign_out_title">ອອກຈາກລະບົບ %1$s ຢູ່ທຸກບ່ອນບໍ?</string>
     <string name="settings_connections_remove_description">%1$s ຈະຢຸດໃຊ້ບັນຊີນີ້ໃນ %2$s</string>
     <string name="settings_connections_needs_sign_in">ຕ້ອງເຂົ້າສູ່ລະບົບ</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">ເພີ່ມຜູ້ໃຫ້ບໍລິການກຳນົດເອງ</string>
+    <string name="settings_connections_custom_description">ເພີ່ມຜູ້ໃຫ້ບໍລິການທີ່ໃຊ້ໄດ້ກັບ OpenAI. ມັນຈະຖືກບັນທຶກໄວ້ໃນ opencode.json ເທິງເຊີບເວີ.</string>
+    <string name="settings_connections_custom_loading_config">ກຳລັງໂຫຼດການຕັ້ງຄ່າ…</string>
+    <string name="settings_connections_custom_provider_id_label">ລະຫັດຜູ້ໃຫ້ບໍລິການ</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">ຊື່ທີ່ສະແດງ</string>
+    <string name="settings_connections_custom_display_name_placeholder">My Provider</string>
+    <string name="settings_connections_custom_protocol_header">ໂປຣໂຕຄອນ API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Base URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">ຕົວແບບ</string>
+    <string name="settings_connections_custom_model_id_label">ລະຫັດຕົວແບບ</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">ຊື່ຕົວແບບ</string>
+    <string name="settings_connections_custom_model_name_placeholder">ຊື່ (ທາງເລືອກ)</string>
+    <string name="settings_connections_custom_remove_model">ເອົາຕົວແບບອອກ</string>
+    <string name="settings_connections_custom_add_model">ເພີ່ມຕົວແບບ</string>
+    <string name="settings_connections_custom_fetch_models">ດຶງຕົວແບບທີ່ມີ</string>
+    <string name="settings_connections_custom_add_selected">ເພີ່ມທີ່ເລືອກ (%1$d)</string>
+    <string name="settings_connections_custom_create">ສ້າງຜູ້ໃຫ້ບໍລິການ</string>
+    <string name="settings_connections_custom_footer">ຜູ້ໃຫ້ບໍລິການຈະຖືກບັນທຶກໄວ້ໃນ opencode.json ເທິງ %1$s ແລະ ໂຫຼດຄືນໃໝ່ອັດຕະໂນມັດ.</string>
+    <string name="settings_connections_custom_badge">ກຳນົດເອງ</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="other">%1$d ຕົວແບບ</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">ບໍ່ພົບຕົວແບບໃດໆ.</string>
+    <string name="settings_connections_custom_models_required">ເພີ່ມຕົວແບບຢ່າງໜ້ອຍໜຶ່ງ.</string>
+    <string name="settings_connections_custom_model_id_required">ປ້ອນລະຫັດຕົວແບບ.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s ຖືກລະບຸສອງເທື່ອ.</string>
+    <string name="settings_connections_custom_id_required">ປ້ອນລະຫັດຜູ້ໃຫ້ບໍລິການ.</string>
+    <string name="settings_connections_custom_id_invalid">ໃຊ້ຕົວພິມນ້ອຍ, ຕົວເລກ, ຈຸດ, ຂີດ ແລະ ເສັ້ນລຸ່ມ, ເລີ່ມດ້ວຍຕົວອັກສອນ ຫຼື ຕົວເລກ.</string>
+    <string name="settings_connections_custom_id_exists">ມີຜູ້ໃຫ້ບໍລິການທີ່ໃຊ້ລະຫັດນີ້ແລ້ວ.</string>
+    <string name="settings_connections_custom_url_required">ປ້ອນ Base URL.</string>
+    <string name="settings_connections_custom_url_invalid">ປ້ອນ Base URL ທີ່ຖືກຕ້ອງ ແບບ HTTP ຫຼື HTTPS.</string>
+    <string name="settings_connections_custom_url_insecure">HTTP ທຳມະດາອະນຸຍາດສະເພາະທີ່ຢູ່ໃນເຄືອຂ່າຍທ້ອງຖິ່ນ ຫຼື ເຄືອຂ່າຍສ່ວນຕົວເທົ່ານັ້ນ.</string>
+    <string name="settings_connections_custom_key_required">ປ້ອນລະຫັດ API.</string>
+    <string name="settings_connections_custom_key_invalid">ລະຫັດ API ມີຕົວອັກສອນທີ່ບໍ່ອະນຸຍາດ.</string>
     <!-- Shared values -->
     <string name="settings_value_on">ເປີດ</string>
     <string name="settings_value_off">ປິດ</string>

@@ -122,6 +122,14 @@
     <string name="server_error_pairing_expired">Questo codice di associazione è scaduto o è già stato usato. I link di associazione funzionano una sola volta e scadono in fretta: le anteprime dei link in Messaggi o Slack possono consumarli. Ottieni un nuovo codice da Impostazioni › Associazione in OpenCode Desktop o esegui `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Impossibile completare l\'associazione perché questo server non supporta i link di abbinamento. Aggiorna OpenCode Desktop o la CLI sul tuo computer, oppure inserisci il server manualmente.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Questo server non supporta i provider personalizzati.</string>
+    <string name="server_error_provider_config_invalid">Impossibile leggere opencode.json del server.</string>
+    <string name="server_error_provider_exists">Esiste già un provider con questo ID.</string>
+    <string name="server_error_provider_models_invalid">Il provider ha restituito i modelli in un formato inatteso.</string>
+    <string name="server_error_provider_models_unauthorized">Il provider ha rifiutato la chiave API.</string>
+    <string name="server_error_insecure_url">HTTP semplice non è consentito per questo indirizzo.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Inserisci un URL del server HTTP o HTTPS valido.</string>
     <string name="server_error_credentials_rejected">Il server ha rifiutato queste credenziali.</string>

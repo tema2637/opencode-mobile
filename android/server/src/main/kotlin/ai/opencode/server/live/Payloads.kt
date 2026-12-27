@@ -735,6 +735,11 @@ internal data class CommandAttemptPayload(val attemptID: String)
 @Serializable
 internal data class OAuthStatusPayload(val status: String, val message: String? = null)
 
+// Config.
+
+@Serializable
+internal data class ConfigEntryPayload(val type: String? = null, val path: String? = null)
+
 // Files.
 
 @Serializable

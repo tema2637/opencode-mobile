@@ -116,6 +116,14 @@
     <string name="server_error_pairing_expired">Þessi pörunarkóði er útrunninn eða hefur þegar verið notaður. Pörunartenglar virka bara einu sinni og renna fljótt út – forskoðun tengla í Skilaboðum eða Slack getur notað þá. Sæktu nýjan kóða í Stillingar › Pörun í OpenCode-tölvuforritinu eða keyrðu `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Ekki tókst að para því þessi netþjónn styður ekki pörunartengla. Uppfærðu OpenCode-tölvuforritið eða CLI á tölvunni þinni, eða skráðu netþjóninn handvirkt.</string>
 
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Þessi netþjónn styður ekki sérsniðna þjónustuveitendur.</string>
+    <string name="server_error_provider_config_invalid">Ekki tókst að lesa opencode.json á netþjóninum.</string>
+    <string name="server_error_provider_exists">Þjónustuveitandi með þetta auðkenni er þegar til.</string>
+    <string name="server_error_provider_models_invalid">Þjónustuveitandinn skilaði fyrirmyndum á óvæntu sniði.</string>
+    <string name="server_error_provider_models_unauthorized">Þjónustuveitandinn hafnaði API lyklinum.</string>
+    <string name="server_error_insecure_url">Ekki er leyfilegt að nota HTTP án dulkóðunar fyrir þetta heimilisfang.</string>
+
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Sláðu inn gilt HTTP- eða HTTPS-veffang netþjóns.</string>
     <string name="server_error_credentials_rejected">Netþjónninn hafnaði þessum auðkenningarupplýsingum.</string>

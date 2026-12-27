@@ -171,6 +171,48 @@
     <string name="settings_connections_sign_out_title">Logge ut av %1$s overalt?</string>
     <string name="settings_connections_remove_description">%1$s slutter å bruke denne kontoen på %2$s.</string>
     <string name="settings_connections_needs_sign_in">Krever pålogging</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Legg til egendefinert leverandør</string>
+    <string name="settings_connections_custom_description">Legg til en OpenAI-kompatibel leverandør. Den lagres i opencode.json på serveren.</string>
+    <string name="settings_connections_custom_loading_config">Laster konfigurasjon…</string>
+    <string name="settings_connections_custom_provider_id_label">Leverandør-ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">min-leverandør</string>
+    <string name="settings_connections_custom_display_name_label">Visningsnavn</string>
+    <string name="settings_connections_custom_display_name_placeholder">Min leverandør</string>
+    <string name="settings_connections_custom_protocol_header">API-protokoll</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Base-URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modeller</string>
+    <string name="settings_connections_custom_model_id_label">Modell-ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">modell-id</string>
+    <string name="settings_connections_custom_model_name_label">Modellnavn</string>
+    <string name="settings_connections_custom_model_name_placeholder">Valgfritt navn</string>
+    <string name="settings_connections_custom_remove_model">Fjern modell</string>
+    <string name="settings_connections_custom_add_model">Legg til modell</string>
+    <string name="settings_connections_custom_fetch_models">Hent tilgjengelige modeller</string>
+    <string name="settings_connections_custom_add_selected">Legg til valgte (%1$d)</string>
+    <string name="settings_connections_custom_create">Opprett leverandør</string>
+    <string name="settings_connections_custom_footer">Leverandøren lagres i opencode.json på %1$s og lastes inn på nytt automatisk.</string>
+    <string name="settings_connections_custom_badge">Egendefinert</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d modell</item>
+        <item quantity="other">%1$d modeller</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Fant ingen modeller.</string>
+    <string name="settings_connections_custom_models_required">Legg til minst én modell.</string>
+    <string name="settings_connections_custom_model_id_required">Skriv inn en modell-ID.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s er oppført to ganger.</string>
+    <string name="settings_connections_custom_id_required">Skriv inn en leverandør-ID.</string>
+    <string name="settings_connections_custom_id_invalid">Bruk små bokstaver, tall, punktum, bindestreker og understreker, og start med en bokstav eller et tall.</string>
+    <string name="settings_connections_custom_id_exists">Det finnes allerede en leverandør med denne ID-en.</string>
+    <string name="settings_connections_custom_url_required">Skriv inn en base-URL.</string>
+    <string name="settings_connections_custom_url_invalid">Skriv inn en gyldig HTTP- eller HTTPS-base-URL.</string>
+    <string name="settings_connections_custom_url_insecure">Vanlig HTTP er bare tillatt for lokale eller private nettverksadresser.</string>
+    <string name="settings_connections_custom_key_required">Skriv inn en API-nøkkel.</string>
+    <string name="settings_connections_custom_key_invalid">API-nøkkelen inneholder tegn som ikke er tillatt.</string>
     <!-- Shared values -->
     <string name="settings_value_on">På</string>
     <string name="settings_value_off">Av</string>
