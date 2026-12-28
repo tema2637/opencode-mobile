@@ -1165,7 +1165,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
     private fun customProviderSaveFailed(state: State, message: String): Reduced<State, Action> {
         val form = state.customSheet
-        if (form == null) {
+        return if (form == null) {
             Reduced(state, play(Haptic.error))
         } else {
             Reduced(state.copy(customSheet = form.copy(isCreating = false, error = message)), play(Haptic.error))
