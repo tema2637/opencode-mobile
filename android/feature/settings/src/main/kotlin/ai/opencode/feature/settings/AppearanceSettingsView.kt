@@ -135,6 +135,7 @@ fun AppearanceSettingsView(store: SettingsStore) {
     val appTheme by remember { shared(ThemeSharedKeys.appTheme).flow }.collectAsState()
     val scheme by remember { shared(ThemeSharedKeys.appearanceColorScheme).flow }.collectAsState()
     val style by remember { shared(ThemeSharedKeys.appearanceStyle).flow }.collectAsState()
+    val selectedBackdrop = rememberAppBackdrop(style)
     val motionProfile by remember { shared(MotionSharedKeys.motionProfile).flow }.collectAsState()
     val isDark = scheme.resolveIsDark(isSystemInDarkTheme())
     val send = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
@@ -204,8 +205,7 @@ fun AppearanceSettingsView(store: SettingsStore) {
                 )
             }
         }
-        if (style.hasBackdrop) {
-            val selectedBackdrop = rememberAppBackdrop(style) ?: AppearanceBackdrop.entriesOf(style).first()
+        if (selectedBackdrop != null) {
             settingsSection(
                 key = "backdrop",
                 header = backdropHeader,
