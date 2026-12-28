@@ -117,6 +117,8 @@
     <string name="server_error_provider_models_invalid">ผู้ให้บริการส่งคืนโมเดลในรูปแบบที่ไม่คาดคิด</string>
     <string name="server_error_provider_models_unauthorized">ผู้ให้บริการปฏิเสธคีย์ API</string>
     <string name="server_error_insecure_url">ที่อยู่นี้ไม่อนุญาตให้ใช้ HTTP แบบไม่เข้ารหัส</string>
+    <string name="server_error_provider_missing">ไม่มีผู้ให้บริการนี้ใน opencode.json แล้ว</string>
+    <string name="server_error_provider_key_missing">ผู้ให้บริการนี้ไม่มีคีย์ API ที่บันทึกไว้ กรอกคีย์เพื่อดำเนินการต่อ</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ป้อน URL เซิร์ฟเวอร์แบบ HTTP หรือ HTTPS ที่ถูกต้อง</string>

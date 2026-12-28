@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">پرووائیڈر نے ماڈل انجانی شکل وچ واپس بھیجے۔</string>
     <string name="server_error_provider_models_unauthorized">پرووائیڈر نے API کلید رد کر دتی۔</string>
     <string name="server_error_insecure_url">ایس پتے لئی سادہ HTTP دی اجازت نئیں۔</string>
+    <string name="server_error_provider_missing">ایہہ پرووائیڈر ہُن opencode.json وچ نئیں اے۔</string>
+    <string name="server_error_provider_key_missing">ایہدے پرووائیڈر لئی کوئی API کلید محفوظ نئیں۔ جاری رکھن لئی اک کلید درج کرو۔</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">درست HTTP یا HTTPS سرور URL درج کرو۔</string>

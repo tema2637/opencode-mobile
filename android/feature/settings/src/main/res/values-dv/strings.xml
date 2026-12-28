@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">ޕްލޭން HTTP އެހުއްދަވާނީ ލޯކަލް ނުވަތަ ޕްރައިވެޓް ނެޓްވާކް އެޑްރެސްތަކަށް އެކަނި.</string>
     <string name="settings_connections_custom_key_required">API ކީއެއް ލިޔުއްވާ.</string>
     <string name="settings_connections_custom_key_invalid">API ކީގައި ބޭނުންކުރަން ނުކުރެވޭ އަކުރުތައް ހިމެނޭ.</string>
+    <string name="settings_connections_custom_edit_provider">ޕްރޮވައިޑަރ އެޑިޓް ކުރާ</string>
+    <string name="settings_connections_custom_edit_description">OpenAI އާ ގުޅޭ މި ޕްރޮވައިޑަރ އެޑިޓް ކުރާ. އެއީ ސަރވަރުގައިވާ opencode.json އަށް ރައްކާކުރެވިފައިވޭ.</string>
+    <string name="settings_connections_custom_save_changes">ބަދަލުތައް ރައްކާކުރުން</string>
+    <string name="settings_connections_custom_delete">ޕްރޮވައިޑަރ ފުހެލުން</string>
+    <string name="settings_connections_custom_delete_title">%1$s ފުހެންތޯ؟</string>
+    <string name="settings_connections_custom_delete_message">ޕްރޮވައިޑަރ ސަރވަރުގައިވާ opencode.json އިން ނައްތާލެވޭނެ، އަދި އޭގެ މޮޑެލްތައް ފަހުން ބޭނުންކުރެވޭނެ ގޮތެއް ނެތް.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">މިހާރުގެ ކީ ބަހައްޓަން ހުސްކޮށްލާ</string>
     <!-- Shared values -->
     <string name="settings_value_on">އޮން</string>
     <string name="settings_value_off">އޮފް</string>

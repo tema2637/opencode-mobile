@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">प्रोवाइडर ने मॉडल अनपेक्षित फ़ॉर्मेट में लौटाए।</string>
     <string name="server_error_provider_models_unauthorized">प्रोवाइडर ने API कुंजी अस्वीकार कर दी।</string>
     <string name="server_error_insecure_url">इस पते के लिए सादा HTTP अनुमत नहीं है।</string>
+    <string name="server_error_provider_missing">यह प्रोवाइडर अब opencode.json में नहीं है।</string>
+    <string name="server_error_provider_key_missing">इस प्रोवाइडर के लिए कोई सहेजी गई API कुंजी नहीं है। जारी रखने के लिए एक दर्ज करें।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">मान्य HTTP या HTTPS सर्वर URL दर्ज करें।</string>

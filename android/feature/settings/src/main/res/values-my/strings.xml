@@ -209,6 +209,13 @@
     <string name="settings_connections_custom_url_insecure">ရိုးရိုး HTTP ကို local သို့မဟုတ် ကိုယ်ပိုင်ကွန်ရက် လိပ်စာများအတွက်သာ ခွင့်ပြုသည်။</string>
     <string name="settings_connections_custom_key_required">API သော့ ထည့်ပါ။</string>
     <string name="settings_connections_custom_key_invalid">API သော့တွင် ခွင့်မပြုသော အက္ခရာများ ပါဝင်သည်။</string>
+    <string name="settings_connections_custom_edit_provider">ဝန်ဆောင်မှုပေးသူကို တည်းဖြတ်ပါ။</string>
+    <string name="settings_connections_custom_edit_description">OpenAI နှင့် ကိုက်ညီသော ဤဝန်ဆောင်မှုပေးသူကို တည်းဖြတ်ပါ။ ၎င်းကို ဆာဗာပေါ်ရှိ opencode.json တွင် သိမ်းဆည်းထားသည်။</string>
+    <string name="settings_connections_custom_save_changes">ပြောင်းလဲမှုများကို သိမ်းဆည်းပါ။</string>
+    <string name="settings_connections_custom_delete">ဝန်ဆောင်မှုပေးသူကို ဖျက်ပါ။</string>
+    <string name="settings_connections_custom_delete_title">%1$s ကို ဖျက်မည်လား။</string>
+    <string name="settings_connections_custom_delete_message">ဝန်ဆောင်မှုပေးသူကို ဆာဗာပေါ်ရှိ opencode.json မှ ဖယ်ရှားမည်ဖြစ်ပြီး ၎င်း၏ မော်ဒယ်များကို ဆက်အသုံးပြု၍ မရတော့ပါ။</string>
+    <string name="settings_connections_custom_key_keep_placeholder">လက်ရှိသော့ကို ဆက်ထားရန် ကွက်လပ်ထားပါ။</string>
     <!-- Shared values -->
     <string name="settings_value_on">ဖွင့်</string>
     <string name="settings_value_off">ပိတ်</string>

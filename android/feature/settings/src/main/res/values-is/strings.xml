@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Aðeins má nota HTTP án dulkóðunar fyrir staðbundin eða einkanetföng.</string>
     <string name="settings_connections_custom_key_required">Sláðu inn API lykil.</string>
     <string name="settings_connections_custom_key_invalid">API lykillinn inniheldur stafi sem eru ekki leyfðir.</string>
+    <string name="settings_connections_custom_edit_provider">Breyta þjónustuveitu</string>
+    <string name="settings_connections_custom_edit_description">Breyttu þessari þjónustuveitu sem er samhæf við OpenAI. Hún er vistuð í opencode.json á netþjónnum.</string>
+    <string name="settings_connections_custom_save_changes">Vista breytingar</string>
+    <string name="settings_connections_custom_delete">Eyða þjónustuveitu</string>
+    <string name="settings_connections_custom_delete_title">Eyða %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Þjónustuveitan er fjarlægð úr opencode.json á netþjónnum og líkönin hennar eru ekki lengur tiltæk.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Hafðu þetta autt til að halda núverandi lykli</string>
     <!-- Shared values -->
     <string name="settings_value_on">Kveikt</string>
     <string name="settings_value_off">Slökkt</string>

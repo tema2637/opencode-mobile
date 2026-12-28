@@ -209,6 +209,13 @@
     <string name="settings_connections_custom_url_insecure">暗号化されていないHTTPは、ローカルまたはプライベートネットワークのアドレスでのみ使用できます。</string>
     <string name="settings_connections_custom_key_required">APIキーを入力してください。</string>
     <string name="settings_connections_custom_key_invalid">APIキーに使用できない文字が含まれています。</string>
+    <string name="settings_connections_custom_edit_provider">プロバイダーを編集</string>
+    <string name="settings_connections_custom_edit_description">このOpenAI互換プロバイダーを編集します。サーバーのopencode.jsonに保存されます。</string>
+    <string name="settings_connections_custom_save_changes">変更を保存</string>
+    <string name="settings_connections_custom_delete">プロバイダーを削除</string>
+    <string name="settings_connections_custom_delete_title">%1$sを削除しますか？</string>
+    <string name="settings_connections_custom_delete_message">サーバーのopencode.jsonからプロバイダーが削除され、そのモデルは使用できなくなります。</string>
+    <string name="settings_connections_custom_key_keep_placeholder">空欄のままにすると現在のキーを保持します</string>
     <!-- Shared values -->
     <string name="settings_value_on">オン</string>
     <string name="settings_value_off">オフ</string>

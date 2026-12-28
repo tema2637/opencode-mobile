@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">সাধারণ HTTP শুধু লোকাল বা প্রাইভেট নেটওয়ার্ক ঠিকানার জন্য অনুমোদিত।</string>
     <string name="settings_connections_custom_key_required">একটি API কী লিখুন।</string>
     <string name="settings_connections_custom_key_invalid">API কী-তে এমন অক্ষর আছে যা অনুমোদিত নয়।</string>
+    <string name="settings_connections_custom_edit_provider">প্রদানকারী সম্পাদনা করুন</string>
+    <string name="settings_connections_custom_edit_description">এই OpenAI-সমঞ্জস্যপূর্ণ প্রদানকারী সম্পাদনা করুন। এটি সার্ভারের opencode.json-এ সংরক্ষিত থাকে।</string>
+    <string name="settings_connections_custom_save_changes">পরিবর্তন সংরক্ষণ করুন</string>
+    <string name="settings_connections_custom_delete">প্রদানকারী মুছে দিন</string>
+    <string name="settings_connections_custom_delete_title">%1$s মুছে ফেলবেন?</string>
+    <string name="settings_connections_custom_delete_message">সার্ভারের opencode.json থেকে প্রদানকারীটি সরানো হবে এবং এর মডেলগুলো আর উপলব্ধ থাকবে না।</string>
+    <string name="settings_connections_custom_key_keep_placeholder">বর্তমান কী রাখতে খালি রাখুন</string>
     <!-- Shared values -->
     <string name="settings_value_on">চালু</string>
     <string name="settings_value_off">বন্ধ</string>

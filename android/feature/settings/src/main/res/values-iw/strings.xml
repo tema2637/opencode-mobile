@@ -217,6 +217,13 @@
     <string name="settings_connections_custom_url_insecure">מותר להשתמש ב-HTTP לא מוצפן רק בכתובות מקומיות או בכתובות של רשת פרטית.</string>
     <string name="settings_connections_custom_key_required">הזן מפתח API.</string>
     <string name="settings_connections_custom_key_invalid">מפתח ה-API מכיל תווים שאינם מותרים.</string>
+    <string name="settings_connections_custom_edit_provider">עריכת ספק</string>
+    <string name="settings_connections_custom_edit_description">ערוך את הספק הזה, שתואם ל-OpenAI. הוא נשמר בקובץ opencode.json בשרת.</string>
+    <string name="settings_connections_custom_save_changes">שמור שינויים</string>
+    <string name="settings_connections_custom_delete">מחק ספק</string>
+    <string name="settings_connections_custom_delete_title">למחוק את %1$s?</string>
+    <string name="settings_connections_custom_delete_message">הספק מוסר מ-opencode.json בשרת והמודלים שלו כבר לא זמינים.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">השאר ריק כדי לשמור על המפתח הנוכחי</string>
     <!-- Shared values -->
     <string name="settings_value_on">פעיל</string>
     <string name="settings_value_off">כבוי</string>

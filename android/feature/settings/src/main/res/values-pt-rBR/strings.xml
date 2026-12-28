@@ -217,6 +217,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP puro só é permitido para endereços locais ou de rede privada.</string>
     <string name="settings_connections_custom_key_required">Digite uma chave de API.</string>
     <string name="settings_connections_custom_key_invalid">A chave de API tem caracteres que não são permitidos.</string>
+    <string name="settings_connections_custom_edit_provider">Editar provedor</string>
+    <string name="settings_connections_custom_edit_description">Edite este provedor compatível com OpenAI. Ele é salvo em opencode.json no servidor.</string>
+    <string name="settings_connections_custom_save_changes">Salvar alterações</string>
+    <string name="settings_connections_custom_delete">Excluir provedor</string>
+    <string name="settings_connections_custom_delete_title">Excluir %1$s?</string>
+    <string name="settings_connections_custom_delete_message">O provedor é removido de opencode.json no servidor e seus modelos não ficam mais disponíveis.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Deixe em branco para manter a chave atual</string>
     <!-- Shared values -->
     <string name="settings_value_on">Ativado</string>
     <string name="settings_value_off">Desativado</string>

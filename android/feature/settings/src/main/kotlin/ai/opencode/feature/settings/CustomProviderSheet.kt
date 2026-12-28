@@ -2,6 +2,8 @@ package ai.opencode.feature.settings
 
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.diagnostics.HidesFromScreenshots
+import ai.opencode.core.ui.OpenCodeAlertDialog
+import ai.opencode.core.ui.OpenCodeButtonRole
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodePrimaryButton
@@ -35,6 +37,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -58,19 +61,19 @@ import kotlinx.coroutines.launch
 
 private const val fetchedModelsShownAtFirst = 12
 
-/** The sheet over Connections and Add Provider for adding an OpenAI-compatible provider to the server's config. */
+/** The sheet over Connections and Add Provider for adding or editing an OpenAI-compatible provider in the server's config. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CustomProviderSheet(state: ConnectionsFeature.State, send: (Action) -> Unit) {
     val form = state.customSheet ?: return
     HidesFromScreenshots()
-    val creating by rememberUpdatedState(form.isCreating)
+    val busy by rememberUpdatedState(form.isBusy)
     val sheetState = rememberModalBottomSheetState(
         skipPartiallyExpanded = true,
-        confirmValueChange = { value -> value != SheetValue.Hidden || !creating },
+        confirmValueChange = { value -> value != SheetValue.Hidden || !busy },
     )
     val scope = rememberCoroutineScope()
-    val dismiss = { if (!creating) send(Action.CustomProviderDismissed) }
+    val dismiss = { if (!busy) send(Action.CustomProviderDismissed) }
     ModalBottomSheet(
         onDismissRequest = dismiss,
         sheetState = sheetState,
@@ -87,9 +90,9 @@ internal fun CustomProviderSheet(state: ConnectionsFeature.State, send: (Action)
                 .padding(bottom = 24.dp),
         ) {
             TrayHeader(
-                title = stringResource(R.string.settings_connections_custom_add_provider),
+                title = stringResource(if (form.isEditing) R.string.settings_connections_custom_edit_provider else R.string.settings_connections_custom_add_provider),
                 subtitle = null,
-                onClose = { if (!creating) scope.launch { sheetState.hide() }.invokeOnCompletion { dismiss() } },
+                onClose = { if (!busy) scope.launch { sheetState.hide() }.invokeOnCompletion { dismiss() } },
                 onBack = null,
             )
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -118,16 +121,19 @@ private fun ConfigUnavailable(message: String, send: (Action) -> Unit) {
 private fun CustomProviderFormContent(state: ConnectionsFeature.State, form: CustomProviderForm, send: (Action) -> Unit) {
     // The key is a credential: it stays out of the store's state, and screenshots leave it out.
     var apiKey by remember { mutableStateOf("") }
+    val busy = form.isBusy
     val creating = form.isCreating
+    val editing = form.isEditing
     val focus = LocalFocusManager.current
-    Body(stringResource(R.string.settings_connections_custom_description))
+    val hasKey = apiKey.isNotBlank() || (editing && form.hasStoredKey)
+    Body(stringResource(if (editing) R.string.settings_connections_custom_edit_description else R.string.settings_connections_custom_description))
     OpenCodeTextField(
         value = form.providerID,
         onValueChange = { send(Action.CustomProviderIdChanged(it)) },
         modifier = Modifier.fillMaxWidth(),
         label = stringResource(R.string.settings_connections_custom_provider_id_label),
         placeholder = stringResource(R.string.settings_connections_custom_provider_id_placeholder),
-        enabled = !creating,
+        enabled = !busy,
         textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
         singleLine = true,
         keyboardOptions = KeyboardOptions(
@@ -143,7 +149,7 @@ private fun CustomProviderFormContent(state: ConnectionsFeature.State, form: Cus
         modifier = Modifier.fillMaxWidth(),
         label = stringResource(R.string.settings_connections_custom_display_name_label),
         placeholder = stringResource(R.string.settings_connections_custom_display_name_placeholder),
-        enabled = !creating,
+        enabled = !busy,
         singleLine = true,
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.Words,
@@ -163,7 +169,7 @@ private fun CustomProviderFormContent(state: ConnectionsFeature.State, form: Cus
                 title = stringResource(protocolTitle(protocol)),
                 description = null,
                 picked = form.protocol == protocol,
-                onClick = { if (!creating) send(Action.CustomProviderProtocolChanged(protocol)) },
+                onClick = { if (!busy) send(Action.CustomProviderProtocolChanged(protocol)) },
             )
         }
     }
@@ -173,7 +179,7 @@ private fun CustomProviderFormContent(state: ConnectionsFeature.State, form: Cus
         modifier = Modifier.fillMaxWidth(),
         label = stringResource(R.string.settings_connections_custom_base_url_label),
         placeholder = stringResource(R.string.settings_connections_custom_base_url_placeholder),
-        enabled = !creating,
+        enabled = !busy,
         textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
         singleLine = true,
         keyboardOptions = KeyboardOptions(
@@ -188,7 +194,8 @@ private fun CustomProviderFormContent(state: ConnectionsFeature.State, form: Cus
         onValueChange = { apiKey = it },
         modifier = Modifier.fillMaxWidth(),
         label = stringResource(R.string.settings_connections_api_key),
-        enabled = !creating,
+        placeholder = if (editing) stringResource(R.string.settings_connections_custom_key_keep_placeholder) else null,
+        enabled = !busy,
         textStyle = OpenCodeTextFieldDefaults.textStyle.copy(textDirection = TextDirection.Ltr),
         singleLine = true,
         visualTransformation = PasswordVisualTransformation(),
@@ -204,8 +211,8 @@ private fun CustomProviderFormContent(state: ConnectionsFeature.State, form: Cus
         ModelDraftCard(
             index = index,
             draft = draft,
-            canRemove = form.models.size > 1 && !creating,
-            enabled = !creating,
+            canRemove = form.models.size > 1 && !busy,
+            enabled = !busy,
             send = send,
         )
     }
@@ -213,9 +220,9 @@ private fun CustomProviderFormContent(state: ConnectionsFeature.State, form: Cus
         text = stringResource(R.string.settings_connections_custom_add_model),
         onClick = { send(Action.AddCustomModelTapped) },
         modifier = Modifier.fillMaxWidth(),
-        enabled = !creating,
+        enabled = !busy,
     )
-    val canFetch = !creating && !form.isFetchingModels && form.baseURL.isNotBlank() && apiKey.isNotBlank()
+    val canFetch = !busy && !form.isFetchingModels && form.baseURL.isNotBlank() && hasKey
     OpenCodeSecondaryButton(
         onClick = { focus.clearFocus(); send(Action.FetchCustomModelsTapped(apiKey)) },
         modifier = Modifier.fillMaxWidth(),
@@ -228,9 +235,9 @@ private fun CustomProviderFormContent(state: ConnectionsFeature.State, form: Cus
     if (form.fetchedModels.isNotEmpty()) FetchedModels(form, send)
     ErrorLine(form.error)
     BusyButton(
-        title = stringResource(R.string.settings_connections_custom_create),
+        title = stringResource(if (editing) R.string.settings_connections_custom_save_changes else R.string.settings_connections_custom_create),
         busy = creating,
-        enabled = form.providerID.isNotBlank() && form.baseURL.isNotBlank() && apiKey.isNotBlank() && !form.isFetchingModels,
+        enabled = form.providerID.isNotBlank() && form.baseURL.isNotBlank() && hasKey && !form.isFetchingModels && !form.isDeleting,
         onClick = {
             focus.clearFocus()
             send(Action.CustomProviderSubmitTapped(apiKey))
@@ -240,9 +247,44 @@ private fun CustomProviderFormContent(state: ConnectionsFeature.State, form: Cus
         text = stringResource(R.string.settings_connections_cancel),
         onClick = { send(Action.CustomProviderDismissed) },
         modifier = Modifier.fillMaxWidth(),
-        enabled = !creating,
+        enabled = !busy,
     )
+    if (editing) {
+        OpenCodeSecondaryButton(
+            onClick = {
+                focus.clearFocus()
+                send(Action.CustomProviderDeleteTapped)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = !busy && !form.isFetchingModels,
+            role = OpenCodeButtonRole.Destructive,
+        ) {
+            if (form.isDeleting) CircularProgressIndicator(Modifier.padding(end = 8.dp).size(16.dp), strokeWidth = 2.dp)
+            Text(stringResource(R.string.settings_connections_custom_delete), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
     SettingsFooterText(stringResource(R.string.settings_connections_custom_footer, state.server.friendlyName))
+    if (form.confirmDelete) DeleteConfirmation(form, send)
+}
+
+@Composable
+private fun DeleteConfirmation(form: CustomProviderForm, send: (Action) -> Unit) {
+    val name = form.displayName.trim().ifEmpty { form.providerID }
+    OpenCodeAlertDialog(
+        onDismissRequest = { send(Action.CustomProviderDeleteDismissed) },
+        title = { Text(stringResource(R.string.settings_connections_custom_delete_title, name)) },
+        text = { Text(stringResource(R.string.settings_connections_custom_delete_message)) },
+        confirmButton = {
+            TextButton(onClick = { send(Action.CustomProviderDeleteConfirmed) }) {
+                Text(stringResource(CoreR.string.common_delete), color = OpenCodeTheme.colors.destructive)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { send(Action.CustomProviderDeleteDismissed) }) {
+                Text(stringResource(CoreR.string.common_cancel))
+            }
+        },
+    )
 }
 
 private fun protocolTitle(protocol: OpenCodeProviderProtocol): Int = when (protocol) {

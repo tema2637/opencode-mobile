@@ -117,6 +117,8 @@
     <string name="server_error_provider_models_invalid">Nhà cung cấp trả về mô hình ở định dạng không mong đợi.</string>
     <string name="server_error_provider_models_unauthorized">Nhà cung cấp đã từ chối khóa API.</string>
     <string name="server_error_insecure_url">Không cho phép HTTP thường cho địa chỉ này.</string>
+    <string name="server_error_provider_missing">Nhà cung cấp này không còn trong opencode.json.</string>
+    <string name="server_error_provider_key_missing">Nhà cung cấp này chưa có khóa API được lưu. Hãy nhập khóa để tiếp tục.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Nhập URL máy chủ HTTP hoặc HTTPS hợp lệ.</string>

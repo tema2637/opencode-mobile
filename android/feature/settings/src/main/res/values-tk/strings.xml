@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Adaty HTTP diňe ýerli ýa-da hususy tor salgylary üçin rugsat berilýär.</string>
     <string name="settings_connections_custom_key_required">API açaryny giriziň.</string>
     <string name="settings_connections_custom_key_invalid">API açarynda rugsat berilmedik nyşanlar bar.</string>
+    <string name="settings_connections_custom_edit_provider">Üpjün edijini redaktirläň</string>
+    <string name="settings_connections_custom_edit_description">OpenAI bilen gabat gelýän bu üpjün edijini redaktirläň. Ol serwerdäki opencode.json faýlynda saklanýar.</string>
+    <string name="settings_connections_custom_save_changes">Üýtgeşmeleri saklaň</string>
+    <string name="settings_connections_custom_delete">Üpjün edijini poz</string>
+    <string name="settings_connections_custom_delete_title">%1$s pozylsynmy?</string>
+    <string name="settings_connections_custom_delete_message">Üpjün ediji serwerdäki opencode.json faýlyndan aýyrylýar we onuň modelleri indi elýeterli däl.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Häzirki açary saklamak üçin boş goýuň</string>
     <!-- Shared values -->
     <string name="settings_value_on">Işledilen</string>
     <string name="settings_value_off">Öçürilen</string>

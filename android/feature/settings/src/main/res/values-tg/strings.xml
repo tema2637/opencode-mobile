@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP-и оддӣ танҳо барои суроғаҳои маҳаллӣ ё шабакаи хусусӣ иҷозат дода мешавад.</string>
     <string name="settings_connections_custom_key_required">API калидро ворид кунед.</string>
     <string name="settings_connections_custom_key_invalid">API калид аломатҳои иҷозатнашударо дар бар мегирад.</string>
+    <string name="settings_connections_custom_edit_provider">Таъминкунандаро таҳрир кунед</string>
+    <string name="settings_connections_custom_edit_description">Ин таъминкунандаи мутобиқи OpenAI-ро таҳрир кунед. Он дар сервер ба opencode.json захира мешавад.</string>
+    <string name="settings_connections_custom_save_changes">Тағйиротро захира кунед</string>
+    <string name="settings_connections_custom_delete">Таъминкунандаро нобуд кунед</string>
+    <string name="settings_connections_custom_delete_title">%1$s-ро нобуд кунед?</string>
+    <string name="settings_connections_custom_delete_message">Таъминкунанда аз opencode.json дар сервер хориҷ карда мешавад ва моделҳои он дигар дастрас нестанд.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Барои нигоҳ доштани калиди ҷорӣ холӣ гузоред</string>
     <!-- Shared values -->
     <string name="settings_value_on">Фаъол</string>
     <string name="settings_value_off">Хомӯш</string>

@@ -129,6 +129,8 @@
     <string name="server_error_provider_models_invalid">Pružatelj usluga vratio je modele u neočekivanom formatu.</string>
     <string name="server_error_provider_models_unauthorized">Pružatelj usluga odbio je ključ API.</string>
     <string name="server_error_insecure_url">Obični HTTP nije dopušten za ovu adresu.</string>
+    <string name="server_error_provider_missing">Ovaj pružatelj usluga više nije u opencode.json.</string>
+    <string name="server_error_provider_key_missing">Ovaj pružatelj usluga nema spremljeni ključ API. Unesite ga da nastavite.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Unesite valjani HTTP ili HTTPS URL poslužitelja.</string>

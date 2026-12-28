@@ -217,6 +217,13 @@
     <string name="settings_connections_custom_url_insecure">Običan HTTP je dozvoljen samo za lokalne ili privatne mrežne adrese.</string>
     <string name="settings_connections_custom_key_required">Unesi API ključ.</string>
     <string name="settings_connections_custom_key_invalid">API ključ sadrži znakove koji nisu dozvoljeni.</string>
+    <string name="settings_connections_custom_edit_provider">Uredi provajdera</string>
+    <string name="settings_connections_custom_edit_description">Uredi ovog OpenAI-kompatibilnog provajdera. Čuva se u opencode.json na serveru.</string>
+    <string name="settings_connections_custom_save_changes">Sačuvaj promjene</string>
+    <string name="settings_connections_custom_delete">Izbriši provajdera</string>
+    <string name="settings_connections_custom_delete_title">Izbrisati %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Provajder se uklanja iz opencode.json na serveru i njegovi modeli više nisu dostupni.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Ostavi prazno da zadržiš trenutni ključ</string>
     <!-- Shared values -->
     <string name="settings_value_on">Uključeno</string>
     <string name="settings_value_off">Isključeno</string>

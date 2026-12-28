@@ -221,6 +221,13 @@
     <string name="settings_connections_custom_url_insecure">Nezabezpečené HTTP je povolené iba pre miestne alebo súkromné sieťové adresy.</string>
     <string name="settings_connections_custom_key_required">Zadajte API kľúč.</string>
     <string name="settings_connections_custom_key_invalid">API kľúč obsahuje nepovolené znaky.</string>
+    <string name="settings_connections_custom_edit_provider">Upraviť poskytovateľa</string>
+    <string name="settings_connections_custom_edit_description">Upraviť tohto poskytovateľa kompatibilného s OpenAI. Uloží sa do opencode.json na serveri.</string>
+    <string name="settings_connections_custom_save_changes">Uložiť zmeny</string>
+    <string name="settings_connections_custom_delete">Odstrániť poskytovateľa</string>
+    <string name="settings_connections_custom_delete_title">Odstrániť %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Poskytovateľ sa odstráni z opencode.json na serveri a jeho modely už nebudú dostupné.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Nechajte prázdne, ak chcete ponechať aktuálny kľúč</string>
     <!-- Shared values -->
     <string name="settings_value_on">Zapnuté</string>
     <string name="settings_value_off">Vypnuté</string>

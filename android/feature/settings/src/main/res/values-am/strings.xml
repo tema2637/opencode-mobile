@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">ተራ HTTP የሚፈቀደው ለአካባቢ ወይም ለግል ኔትወርክ አድራሻዎች ብቻ ነው።</string>
     <string name="settings_connections_custom_key_required">API ቁልፍ አስገባ።</string>
     <string name="settings_connections_custom_key_invalid">API ቁልፉ የማይፈቀዱ ቁምፊዎች ይዟል።</string>
+    <string name="settings_connections_custom_edit_provider">አቅራቢ አርትዕ</string>
+    <string name="settings_connections_custom_edit_description">ይህን ከOpenAI ጋር የሚስማማ አቅራቢ ያርትዑ። በአገልጋዩ ላይ በopencode.json ውስጥ ይቀመጣል።</string>
+    <string name="settings_connections_custom_save_changes">ለውጦችን አስቀምጥ</string>
+    <string name="settings_connections_custom_delete">አቅራቢ ሰርዝ</string>
+    <string name="settings_connections_custom_delete_title">%1$sን ይሰረዝ?</string>
+    <string name="settings_connections_custom_delete_message">አቅራቢው በአገልጋዩ ላይ ከopencode.json ይወገዳል፤ ሞዴሎቹም ከእንግዲህ አይገኙም።</string>
+    <string name="settings_connections_custom_key_keep_placeholder">የአሁኑን ቁልፍ ለማቆየት ባዶ ይተው</string>
     <!-- Shared values -->
     <string name="settings_value_on">በርቷል</string>
     <string name="settings_value_off">ጠፍቷል</string>

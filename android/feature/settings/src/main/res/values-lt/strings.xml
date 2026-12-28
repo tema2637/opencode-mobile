@@ -221,6 +221,13 @@
     <string name="settings_connections_custom_url_insecure">Paprastas HTTP leidžiamas tik vietiniams arba privataus tinklo adresams.</string>
     <string name="settings_connections_custom_key_required">Įveskite API raktą.</string>
     <string name="settings_connections_custom_key_invalid">API rakte yra neleidžiamų simbolių.</string>
+    <string name="settings_connections_custom_edit_provider">Redaguoti teikėją</string>
+    <string name="settings_connections_custom_edit_description">Redaguokite šį OpenAI-saugotą teikėją. Ji saugoma opencode.json faile serveryje.</string>
+    <string name="settings_connections_custom_save_changes">Išsaugoti pakeitimus</string>
+    <string name="settings_connections_custom_delete">Pašalinti teikėją</string>
+    <string name="settings_connections_custom_delete_title">Pašalinti %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Teikėjas pašalinamas iš opencode.json faipo serveryje ir jo modeliai nebebus prieinami.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Palikti tuščią lauką išsaugos dabartinį raktą</string>
     <!-- Shared values -->
     <string name="settings_value_on">Įjungta</string>
     <string name="settings_value_off">Išjungta</string>

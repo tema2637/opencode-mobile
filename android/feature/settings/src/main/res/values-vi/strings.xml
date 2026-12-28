@@ -209,6 +209,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP thường chỉ được phép cho địa chỉ mạng cục bộ hoặc riêng tư.</string>
     <string name="settings_connections_custom_key_required">Nhập khóa API.</string>
     <string name="settings_connections_custom_key_invalid">Khóa API chứa ký tự không được phép.</string>
+    <string name="settings_connections_custom_edit_provider">Chỉnh sửa nhà cung cấp</string>
+    <string name="settings_connections_custom_edit_description">Chỉnh sửa nhà cung cấp tương thích OpenAI này. Nó được lưu vào opencode.json trên máy chủ.</string>
+    <string name="settings_connections_custom_save_changes">Lưu thay đổi</string>
+    <string name="settings_connections_custom_delete">Xóa nhà cung cấp</string>
+    <string name="settings_connections_custom_delete_title">Xóa %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Nhà cung cấp sẽ bị xóa khỏi opencode.json trên máy chủ và các mô hình của nó sẽ không còn khả dụng.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Để trống để giữ khóa hiện tại</string>
     <!-- Shared values -->
     <string name="settings_value_on">Bật</string>
     <string name="settings_value_off">Tắt</string>

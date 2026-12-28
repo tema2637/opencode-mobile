@@ -117,6 +117,8 @@
     <string name="server_error_provider_models_invalid">프로바이더가 예상치 않은 형식으로 모델을 반환했습니다.</string>
     <string name="server_error_provider_models_unauthorized">프로바이더가 API 키를 거부했습니다.</string>
     <string name="server_error_insecure_url">이 주소에는 일반 HTTP를 사용할 수 없습니다.</string>
+    <string name="server_error_provider_missing">이 프로바이더는 더 이상 opencode.json에 없습니다.</string>
+    <string name="server_error_provider_key_missing">이 프로바이더에 저장된 API 키가 없습니다. 계속하려면 키를 입력하세요.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">올바른 HTTP 또는 HTTPS 서버 URL을 입력해 주세요.</string>

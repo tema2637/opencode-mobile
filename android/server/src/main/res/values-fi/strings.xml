@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Palveluntarjoaja palautti mallit odottamattomassa muodossa.</string>
     <string name="server_error_provider_models_unauthorized">Palveluntarjoaja hylkäsi API-avaimen.</string>
     <string name="server_error_insecure_url">Salaamaton HTTP ei ole sallittu tässä osoitteessa.</string>
+    <string name="server_error_provider_missing">Tätä palveluntarjoajaa ei ole enää tiedostossa opencode.json.</string>
+    <string name="server_error_provider_key_missing">Tälle palveluntarjoajalle ei ole tallennettua API-avainta. Anna avain jatkaaksesi.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Anna kelvollinen palvelimen HTTP- tai HTTPS-URL-osoite.</string>

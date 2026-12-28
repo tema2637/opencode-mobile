@@ -117,6 +117,8 @@
     <string name="server_error_provider_models_invalid">ဝန်ဆောင်မှုပေးသူက မော်ဒယ်များကို မမျှော်လင့်သော ပုံစံဖြင့် ပြန်ပေးသည်။</string>
     <string name="server_error_provider_models_unauthorized">ဝန်ဆောင်မှုပေးသူက API သော့ကို ငြင်းပယ်သည်။</string>
     <string name="server_error_insecure_url">ဤလိပ်စာအတွက် ရိုးရိုး HTTP ကို ခွင့်မပြုပါ။</string>
+    <string name="server_error_provider_missing">ဤဝန်ဆောင်မှုပေးသူသည် opencode.json တွင် မရှိတော့ပါ။</string>
+    <string name="server_error_provider_key_missing">ဤဝန်ဆောင်မှုပေးသူတွင် သိမ်းထားသော API သော့ မရှိပါ။ ဆက်ရန် သော့တစ်ခု ထည့်ပါ။</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">မှန်ကန်သော HTTP သို့မဟုတ် HTTPS ဆာဗာ URL ကို ထည့်ပါ။</string>

@@ -135,6 +135,8 @@
     <string name="server_error_provider_models_invalid">Teikėjas grąžino modelius netikėtu formatu.</string>
     <string name="server_error_provider_models_unauthorized">Teikėjas atmetė API raktą.</string>
     <string name="server_error_insecure_url">Paprastas HTTP šiam adresui neleidžiamas.</string>
+    <string name="server_error_provider_missing">Šis teikėjas nebeyra opencode.json faile.</string>
+    <string name="server_error_provider_key_missing">Šam teikėjas nėra išsaugoto API rakto. Įveskite vieną,kad tęsti.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Įveskite tinkamą serverio HTTP arba HTTPS URL.</string>

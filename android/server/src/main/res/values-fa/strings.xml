@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">ارائه‌دهنده مدل‌ها را در قالبی غیرمنتظره برگرداند.</string>
     <string name="server_error_provider_models_unauthorized">ارائه‌دهنده کلید API را رد کرد.</string>
     <string name="server_error_insecure_url">HTTP ساده برای این آدرس مجاز نیست.</string>
+    <string name="server_error_provider_missing">این ارائه‌دهنده دیگر در opencode.json نیست.</string>
+    <string name="server_error_provider_key_missing">این ارائه‌دهنده کلید API ذخیره‌شده‌ای ندارد. برای ادامه یکی وارد کنید.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">یک URL معتبر HTTP یا HTTPS برای سرور وارد کنید.</string>

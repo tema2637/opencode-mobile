@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Ofruesi ktheu modelet në një format të papritur.</string>
     <string name="server_error_provider_models_unauthorized">Ofruesi e refuzoi tastin API.</string>
     <string name="server_error_insecure_url">HTTP i thjeshtë nuk lejohet për këtë adresë.</string>
+    <string name="server_error_provider_missing">Ky ofrues nuk është më te opencode.json.</string>
+    <string name="server_error_provider_key_missing">Ky ofrues nuk ka tast API të ruajtur. Vendos një për të vazhduar.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Fut një URL të vlefshme HTTP ose HTTPS të serverit.</string>

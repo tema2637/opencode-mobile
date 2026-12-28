@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Der Anbieter hat Modelle in einem unerwarteten Format zurückgegeben.</string>
     <string name="server_error_provider_models_unauthorized">Der Anbieter hat den API-Schlüssel abgelehnt.</string>
     <string name="server_error_insecure_url">Unverschlüsseltes HTTP ist für diese Adresse nicht erlaubt.</string>
+    <string name="server_error_provider_missing">Dieser Anbieter ist nicht mehr in opencode.json.</string>
+    <string name="server_error_provider_key_missing">Dieser Anbieter hat keinen gespeicherten API-Schlüssel. Nehmen Sie einen erneut vor.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Gib eine gültige HTTP- oder HTTPS-Server-URL ein.</string>

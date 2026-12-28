@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP i thjeshtë lejohet vetëm për adresa lokale ose të rrjetit privat.</string>
     <string name="settings_connections_custom_key_required">Shkruaj një tast API.</string>
     <string name="settings_connections_custom_key_invalid">Tasti API përmban karaktere që nuk lejohen.</string>
+    <string name="settings_connections_custom_edit_provider">Redakto ofruesin</string>
+    <string name="settings_connections_custom_edit_description">Redakto këtë ofrues të përputhshëm me OpenAI. Ruhet te opencode.json në server.</string>
+    <string name="settings_connections_custom_save_changes">Ruaj ndryshimet</string>
+    <string name="settings_connections_custom_delete">Fshi ofruesin</string>
+    <string name="settings_connections_custom_delete_title">Të fshihet %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Ofruesi hiqet nga opencode.json në server dhe modelet e tij nuk janë më të disponueshme.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Lëre bosh për të mbajtur tastin aktual</string>
     <!-- Shared values -->
     <string name="settings_value_on">Aktivizuar</string>
     <string name="settings_value_off">Çaktivizuar</string>

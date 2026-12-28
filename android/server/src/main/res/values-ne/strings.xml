@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">प्रदायकले अप्रत्याशित ढाँचामा मोडेलहरू फर्कायो।</string>
     <string name="server_error_provider_models_unauthorized">प्रदायकले API कुञ्जी अस्वीकार गर्‍यो।</string>
     <string name="server_error_insecure_url">यो ठेगानाका लागि सादा HTTP अनुमति छैन।</string>
+    <string name="server_error_provider_missing">यो प्रदायक अब opencode.json मा छैन।</string>
+    <string name="server_error_provider_key_missing">यो प्रदायकमा सुरक्षित API कुञ्जी छैन। जारी राख्न एउटा प्रविष्ट गर्नुहोस्।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">मान्य HTTP वा HTTPS सर्भर URL प्रविष्ट गर्नुहोस्।</string>

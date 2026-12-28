@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Gewone HTTP is alleen toegestaan voor lokale of privénetwerkadressen.</string>
     <string name="settings_connections_custom_key_required">Voer een API-sleutel in.</string>
     <string name="settings_connections_custom_key_invalid">De API-sleutel bevat tekens die niet zijn toegestaan.</string>
+    <string name="settings_connections_custom_edit_provider">Aanbieder bewerken</string>
+    <string name="settings_connections_custom_edit_description">Bewerk deze provider die compatibel is met OpenAI. Het wordt opgeslagen in opencode.json op de server.</string>
+    <string name="settings_connections_custom_save_changes">Wijzigingen opslaan</string>
+    <string name="settings_connections_custom_delete">Aanbieder verwijderen</string>
+    <string name="settings_connections_custom_delete_title">%1$s verwijderen?</string>
+    <string name="settings_connections_custom_delete_message">De aanbieder wordt verwijderd uit opencode.json op de server en de modellen ervan zijn niet langer beschikbaar.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Laat leeg om de huidige sleutel te behouden</string>
     <!-- Shared values -->
     <string name="settings_value_on">Aan</string>
     <string name="settings_value_off">Uit</string>

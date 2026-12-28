@@ -217,6 +217,13 @@
     <string name="settings_connections_custom_url_insecure">L\'HTTP sense xifrar només es permet per a adreces locals o de xarxa privada.</string>
     <string name="settings_connections_custom_key_required">Introdueix una tecla API.</string>
     <string name="settings_connections_custom_key_invalid">La tecla API conté caràcters que no es permeten.</string>
+    <string name="settings_connections_custom_edit_provider">Edita el proveïdor</string>
+    <string name="settings_connections_custom_edit_description">Edita aquest proveïdor compatible amb OpenAI. Es desa a opencode.json al servidor.</string>
+    <string name="settings_connections_custom_save_changes">Desa els canvis</string>
+    <string name="settings_connections_custom_delete">Suprimeix el proveïdor</string>
+    <string name="settings_connections_custom_delete_title">Vols suprimir %1$s?</string>
+    <string name="settings_connections_custom_delete_message">El proveïdor s\'elimina d\'opencode.json al servidor i els seus models ja no estan disponibles.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Deixa-ho en blanc per mantenir la tecla actual</string>
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>
     <string name="settings_value_off">Desactivat</string>

@@ -135,6 +135,8 @@
     <string name="server_error_provider_models_invalid">Poskytovateľ vrátil modely v neočakávanom formáte.</string>
     <string name="server_error_provider_models_unauthorized">Poskytovateľ odmietol API kľúč.</string>
     <string name="server_error_insecure_url">Nezabezpečené HTTP nie je pre túto adresu povolené.</string>
+    <string name="server_error_provider_missing">Tento poskytovateľ už nie je v opencode.json.</string>
+    <string name="server_error_provider_key_missing">Tento poskytovateľ nemá uložený API kľúč. Zadajte ho, ak chcete pokračovať.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Zadajte platnú HTTP alebo HTTPS URL servera.</string>

@@ -119,7 +119,7 @@ fun ConnectionsSettingsView(store: SettingsStore) {
                         }
                         customProviders.forEachIndexed { index, provider ->
                             if (connected.isNotEmpty() || index > 0) SettingsDivider(inset = true)
-                            CustomProviderRow(provider)
+                            CustomProviderRow(provider) { send(ConnectionsFeature.Action.CustomProviderEditOpened(provider.id)) }
                         }
                     }
                     settingsSection(key = "add", footer = footerText(savedFooter)) {
@@ -210,7 +210,9 @@ fun AddProviderSettingsView(store: SettingsStore) {
             }
             val customProviders = state.configuredCustomProviders
             if (customProviders.isNotEmpty()) {
-                customProviderSection("custom-connected", if (connected.isEmpty()) connectedHeader else null, customProviders)
+                customProviderSection("custom-connected", if (connected.isEmpty()) connectedHeader else null, customProviders) {
+                    send(ConnectionsFeature.Action.CustomProviderEditOpened(it.id))
+                }
             }
             val popular = state.popularIntegrations
             if (popular.isNotEmpty()) {
@@ -271,8 +273,8 @@ private fun ConnectedProviderRow(integration: OpenCodeIntegration, onClick: () -
 
 /** A custom provider from the server's config: its mark, name, model count and Custom badge. */
 @Composable
-private fun CustomProviderRow(provider: OpenCodeCustomProvider) {
-    SettingsRowFrame {
+private fun CustomProviderRow(provider: OpenCodeCustomProvider, onClick: () -> Unit) {
+    SettingsRowFrame(onClick = onClick) {
         ProviderIcon(provider.id, Modifier.size(24.dp), tint = OpenCodeTheme.colors.text)
         SettingsRowText(
             provider.name,
@@ -281,6 +283,7 @@ private fun CustomProviderRow(provider: OpenCodeCustomProvider) {
             summaryLines = 1,
         )
         SettingsBadge(stringResource(R.string.settings_connections_custom_badge))
+        OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.secondaryText)
     }
 }
 
@@ -289,6 +292,7 @@ private fun LazyListScope.customProviderSection(
     key: String,
     header: String?,
     providers: List<OpenCodeCustomProvider>,
+    pick: (OpenCodeCustomProvider) -> Unit,
 ) {
     if (header != null) {
         item(key = "$key-header", contentType = "provider-header") {
@@ -309,7 +313,7 @@ private fun LazyListScope.customProviderSection(
                 .cardSlice(isFirst, isLast),
         ) {
             if (!isFirst) SettingsDivider(inset = true)
-            CustomProviderRow(provider)
+            CustomProviderRow(provider) { pick(provider) }
         }
     }
 }

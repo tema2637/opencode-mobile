@@ -209,6 +209,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP ທຳມະດາອະນຸຍາດສະເພາະທີ່ຢູ່ໃນເຄືອຂ່າຍທ້ອງຖິ່ນ ຫຼື ເຄືອຂ່າຍສ່ວນຕົວເທົ່ານັ້ນ.</string>
     <string name="settings_connections_custom_key_required">ປ້ອນລະຫັດ API.</string>
     <string name="settings_connections_custom_key_invalid">ລະຫັດ API ມີຕົວອັກສອນທີ່ບໍ່ອະນຸຍາດ.</string>
+    <string name="settings_connections_custom_edit_provider">ແກ້ໄຂຜູ້ໃຫ້ບໍລິການ</string>
+    <string name="settings_connections_custom_edit_description">ແກ້ໄຂຜູ້ໃຫ້ບໍລິການທີ່ເຂົ້າກັນໄດ້ກັບ OpenAI ນີ້. ມັນຖືກບັນທຶກໄວ້ໃນ opencode.json ໃນເຊີບເວີ.</string>
+    <string name="settings_connections_custom_save_changes">ບັນທຶກການປ່ຽນແປງ</string>
+    <string name="settings_connections_custom_delete">ລຶບຜູ້ໃຫ້ບໍລິການ</string>
+    <string name="settings_connections_custom_delete_title">ລຶບ %1$s ບໍ?</string>
+    <string name="settings_connections_custom_delete_message">ຜູ້ໃຫ້ບໍລິການຖືກເອົາອອກຈາກ opencode.json ໃນເຊີບເວີ ແລະ ຕົວແບບຂອງມັນຈະບໍ່ສາມາດໃຊ້ໄດ້ອີກ.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">ປ່ອຍຫວ່າງໄວ້ເພື່ອເກັບລະຫັດປັດຈຸບັນໄວ້</string>
     <!-- Shared values -->
     <string name="settings_value_on">ເປີດ</string>
     <string name="settings_value_off">ປິດ</string>

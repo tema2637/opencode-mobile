@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Salaamatonta HTTP:tä saa käyttää vain paikallisissa tai yksityisverkon osoitteissa.</string>
     <string name="settings_connections_custom_key_required">Anna API-avain.</string>
     <string name="settings_connections_custom_key_invalid">API-avain sisältää kiellettyjä merkkejä.</string>
+    <string name="settings_connections_custom_edit_provider">Muokkaa palveluntarjoajaa</string>
+    <string name="settings_connections_custom_edit_description">Muokkaa tätä OpenAI-yhteensopivaa palveluntarjoajaa. Se tallennetaan palvelimen opencode.json-tiedostoon.</string>
+    <string name="settings_connections_custom_save_changes">Tallenna muutokset</string>
+    <string name="settings_connections_custom_delete">Poista palveluntarjoaja</string>
+    <string name="settings_connections_custom_delete_title">Poistetaanko %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Palveluntarjoaja poistetaan palvelimen opencode.json-tiedostosta, eivätkä sen mallit ole enää käytettävissä.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Jätä tyhjäksi säilyttääksesi nykyisen avaimen</string>
     <!-- Shared values -->
     <string name="settings_value_on">Käytössä</string>
     <string name="settings_value_off">Pois käytöstä</string>

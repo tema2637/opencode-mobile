@@ -129,6 +129,8 @@
     <string name="server_error_provider_models_invalid">Добављач је вратио моделе у неочекиваном формату.</string>
     <string name="server_error_provider_models_unauthorized">Добављач је одбио API кључ.</string>
     <string name="server_error_insecure_url">Обичан HTTP није дозвољен за ову адресу.</string>
+    <string name="server_error_provider_missing">Овај добављач више није у opencode.json.</string>
+    <string name="server_error_provider_key_missing">Овај добављач нема сачуван API кључ. Унесите га да наставите.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Унесите важећи HTTP или HTTPS URL сервера.</string>

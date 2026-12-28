@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">सादा HTTP स्थानीय वा निजी नेटवर्क ठेगानाका लागि मात्र अनुमति छ।</string>
     <string name="settings_connections_custom_key_required">API कुञ्जी प्रविष्ट गर्नुहोस्।</string>
     <string name="settings_connections_custom_key_invalid">API कुञ्जीमा अनुमति नभएका अक्षरहरू छन्।</string>
+    <string name="settings_connections_custom_edit_provider">प्रदायक सम्पादन गर्नुहोस्</string>
+    <string name="settings_connections_custom_edit_description">यो OpenAI-मिल्दो प्रदायक सम्पादन गर्नुहोस्। यो सर्भरको opencode.json मा सुरक्षित हुन्छ।</string>
+    <string name="settings_connections_custom_save_changes">परिवर्तनहरू बचत गर्नुहोस्</string>
+    <string name="settings_connections_custom_delete">प्रदायक मेट्नुहोस्</string>
+    <string name="settings_connections_custom_delete_title">%1$s मेट्ने हो?</string>
+    <string name="settings_connections_custom_delete_message">प्रदायक सर्भरको opencode.json बाट हटाइन्छ र यसका मोडेलहरू अब उपलब्ध हुँदैनन्।</string>
+    <string name="settings_connections_custom_key_keep_placeholder">हालको कुञ्जी राख्न खाली छोड्नुहोस्</string>
     <!-- Shared values -->
     <string name="settings_value_on">चालु</string>
     <string name="settings_value_off">बन्द</string>

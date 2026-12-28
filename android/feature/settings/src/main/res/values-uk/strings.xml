@@ -221,6 +221,13 @@
     <string name="settings_connections_custom_url_insecure">Звичайний HTTP дозволено лише для локальних або приватних мережевих адрес.</string>
     <string name="settings_connections_custom_key_required">Введіть ключ API.</string>
     <string name="settings_connections_custom_key_invalid">Ключ API містить заборонені символи.</string>
+    <string name="settings_connections_custom_edit_provider">Редагувати провайдера</string>
+    <string name="settings_connections_custom_edit_description">Редагуйте цього провайдера, сумісного з OpenAI. Він зберігається в opencode.json на сервері.</string>
+    <string name="settings_connections_custom_save_changes">Зберегти зміни</string>
+    <string name="settings_connections_custom_delete">Видалити провайдера</string>
+    <string name="settings_connections_custom_delete_title">Видалити %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Провайдера буде видалено з opencode.json на сервері, і його моделі стануть недоступними.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Залиште порожнім, щоб зберегти поточний ключ</string>
     <!-- Shared values -->
     <string name="settings_value_on">Увімкнено</string>
     <string name="settings_value_off">Вимкнено</string>

@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Düz HTTP yalnızca yerel veya özel ağ adreslerinde kullanılabilir.</string>
     <string name="settings_connections_custom_key_required">Bir API anahtarı girin.</string>
     <string name="settings_connections_custom_key_invalid">API anahtarı izin verilmeyen karakterler içeriyor.</string>
+    <string name="settings_connections_custom_edit_provider">Düzenle sağlayıcı</string>
+    <string name="settings_connections_custom_edit_description">Bu OpenAI uyumlu sağlayıcı sunucu üzerinde opencode.json\'a kaydedilir.</string>
+    <string name="settings_connections_custom_save_changes">Değişiklikleri Kaydet</string>
+    <string name="settings_connections_custom_delete">Sil sağlayıcı</string>
+    <string name="settings_connections_custom_delete_title">Sil %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Sağlayıcı sunucu opencode.json\'dan silinir ve modelleri artık mevcut değildir.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Mevcut anahtarı korumak için boş bırakın</string>
     <!-- Shared values -->
     <string name="settings_value_on">Açık</string>
     <string name="settings_value_off">Kapalı</string>

@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Պարզ HTTP-ն թույլատրվում է միայն տեղական կամ ներքին ցանցի հասցեների համար։</string>
     <string name="settings_connections_custom_key_required">Մուտքագրեք API բանալի։</string>
     <string name="settings_connections_custom_key_invalid">API բանալին պարունակում է չթույլատրված նշաններ։</string>
+    <string name="settings_connections_custom_edit_provider">Խմբագրել մատակարարը</string>
+    <string name="settings_connections_custom_edit_description">Խմբագրել այս OpenAI-ի համապարփակ մատակարարը: Այն պահվում է opencode.json-ում սերվերում:</string>
+    <string name="settings_connections_custom_save_changes">Ժամանակերժումները պահել</string>
+    <string name="settings_connections_custom_delete">Խճպպել մատակարարը</string>
+    <string name="settings_connections_custom_delete_title">Ջնջել %1$s՝ այո:</string>
+    <string name="settings_connections_custom_delete_message">Մատակարարը հեռացնվում է opencode.json-ից սերվերում և մոդելները больше доступны չեն:</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Թղթավորվել բանալին պահելով գոյությունը բանալի:</string>
     <!-- Shared values -->
     <string name="settings_value_on">Միացված</string>
     <string name="settings_value_off">Անջատված</string>

@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Almindelig HTTP er kun tilladt for lokale adresser eller adresser på et privat netværk.</string>
     <string name="settings_connections_custom_key_required">Angiv en API-nøgle.</string>
     <string name="settings_connections_custom_key_invalid">API-nøglen indeholder tegn, der ikke er tilladt.</string>
+    <string name="settings_connections_custom_edit_provider">Rediger udbyder</string>
+    <string name="settings_connections_custom_edit_description">Rediger denne OpenAI-kompatible udbyder. Den gemmes i opencode.json på serveren.</string>
+    <string name="settings_connections_custom_save_changes">Gem ændringer</string>
+    <string name="settings_connections_custom_delete">Slet udbyder</string>
+    <string name="settings_connections_custom_delete_title">Slet %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Udbyderen fjernes fra opencode.json på serveren, og dens modeller er ikke længere tilgængelige.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Lad feltet være tomt for at beholde den nuværende nøgle</string>
     <!-- Shared values -->
     <string name="settings_value_on">Til</string>
     <string name="settings_value_off">Fra</string>

@@ -11,6 +11,9 @@ data class OpenCodeCustomProvider(
     val id: String,
     val name: String,
     val models: List<OpenCodeCustomProviderModel>,
+    val protocol: OpenCodeProviderProtocol = OpenCodeProviderProtocol.ChatCompletions,
+    val baseURL: String = "",
+    val hasAPIKey: Boolean = false,
 )
 
 data class OpenCodeProviderConfig(

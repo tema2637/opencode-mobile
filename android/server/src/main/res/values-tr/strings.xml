@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Sağlayıcı modelleri beklenmeyen bir biçimde döndürdü.</string>
     <string name="server_error_provider_models_unauthorized">Sağlayıcı API anahtarını reddetti.</string>
     <string name="server_error_insecure_url">Bu adres için düz HTTP\'ye izin verilmiyor.</string>
+    <string name="server_error_provider_missing">Bu sağlayıcı artık opencode.json\'da bulunmuyor.</string>
+    <string name="server_error_provider_key_missing">Bu sağlayıcı kaydedilmiş bir API anahtarı yok. Birini girin ve devam edin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Geçerli bir HTTP veya HTTPS sunucu URL\'si girin.</string>

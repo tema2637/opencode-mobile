@@ -135,6 +135,8 @@
     <string name="server_error_provider_models_invalid">Провайдер вернул модели в неожиданном формате.</string>
     <string name="server_error_provider_models_unauthorized">Провайдер отклонил ключ API.</string>
     <string name="server_error_insecure_url">Для этого адреса HTTP без шифрования не разрешён.</string>
+    <string name="server_error_provider_missing">Этот провайдер больше не в opencode.json.</string>
+    <string name="server_error_provider_key_missing">У этого провайдера нет сохранённого ключа API. Введите его, чтобы продолжить.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Введите корректный URL сервера с HTTP или HTTPS.</string>

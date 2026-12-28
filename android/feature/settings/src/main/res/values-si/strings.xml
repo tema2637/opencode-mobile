@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">සරල HTTP අනුමත වන්නේ දේශීය හෝ පෞද්ගලික ජාල ලිපින සඳහා පමණි.</string>
     <string name="settings_connections_custom_key_required">API යතුරක් ඇතුළත් කරන්න.</string>
     <string name="settings_connections_custom_key_invalid">API යතුරේ අනුමත නොවන අක්ෂර ඇත.</string>
+    <string name="settings_connections_custom_edit_provider">සපයන්නා සංස්කරණය කරන්න</string>
+    <string name="settings_connections_custom_edit_description">මෙම OpenAI-අනුකූල සපයන්නා සංස්කරණය කරන්න. එය සේවාදායකයේ opencode.json වෙත සුරැකේ.</string>
+    <string name="settings_connections_custom_save_changes">වෙනස්කම් සුරකින්න</string>
+    <string name="settings_connections_custom_delete">සපයන්නා මකන්න</string>
+    <string name="settings_connections_custom_delete_title">%1$s මකන්නද?</string>
+    <string name="settings_connections_custom_delete_message">සේවාදායකයේ opencode.json වෙතින් සපයන්නා ඉවත් වන අතර එහි ආකෘති තවදුරටත් ලබා ගත නොහැක.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">දැනට ඇති යතුර තබා ගැනීමට හිස්ව තබන්න</string>
     <!-- Shared values -->
     <string name="settings_value_on">සක්‍රියයි</string>
     <string name="settings_value_off">අක්‍රියයි</string>

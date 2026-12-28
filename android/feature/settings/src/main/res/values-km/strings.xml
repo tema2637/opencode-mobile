@@ -209,6 +209,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP ធម្មតាអនុញ្ញាតតែសម្រាប់អាសយដ្ឋានបណ្តាញមូលដ្ឋាន ឬឯកជនប៉ុណ្ណោះ។</string>
     <string name="settings_connections_custom_key_required">បញ្ចូលសោ API។</string>
     <string name="settings_connections_custom_key_invalid">សោ API មានតួអក្សរដែលមិនត្រូវបានអនុញ្ញាត។</string>
+    <string name="settings_connections_custom_edit_provider">កែសម្រួលអ្នកផ្តល់សេវា</string>
+    <string name="settings_connections_custom_edit_description">កែសម្រួលអ្នកផ្តល់សេវាដែលត្រូវគ្នានឹង OpenAI នេះ។ វាត្រូវបានរក្សាទុកទៅ opencode.json នៅលើម៉ាស៊ីនមេ។</string>
+    <string name="settings_connections_custom_save_changes">រក្សាទុកការផ្លាស់ប្តូរ</string>
+    <string name="settings_connections_custom_delete">លុបអ្នកផ្តល់សេវា</string>
+    <string name="settings_connections_custom_delete_title">លុប %1$s?</string>
+    <string name="settings_connections_custom_delete_message">អ្នកផ្តល់សេវាត្រូវបានដកចេញពី opencode.json នៅលើម៉ាស៊ីនមេ ហើយម៉ូដែលរបស់វាមិនអាចប្រើបានទៀតទេ។</string>
+    <string name="settings_connections_custom_key_keep_placeholder">ទុកទទេ ដើម្បីរក្សាសោបច្ចុប្បន្ន</string>
     <!-- Shared values -->
     <string name="settings_value_on">បើក</string>
     <string name="settings_value_off">បិទ</string>

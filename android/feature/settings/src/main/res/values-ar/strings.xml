@@ -229,6 +229,13 @@
     <string name="settings_connections_custom_url_insecure">لا يُسمح بـ HTTP غير المشفر إلا لعناوين الشبكة المحلية أو الخاصة.</string>
     <string name="settings_connections_custom_key_required">أدخل مفتاح API.</string>
     <string name="settings_connections_custom_key_invalid">يحتوي مفتاح API على أحرف غير مسموح بها.</string>
+    <string name="settings_connections_custom_edit_provider">تعديل الموفر</string>
+    <string name="settings_connections_custom_edit_description">تعديل هذا الموفر المتوافق مع OpenAI. يُحفظ في opencode.json على الخادم.</string>
+    <string name="settings_connections_custom_save_changes">حفظ التغييرات</string>
+    <string name="settings_connections_custom_delete">حذف الموفر</string>
+    <string name="settings_connections_custom_delete_title">حذف %1$s؟</string>
+    <string name="settings_connections_custom_delete_message">تتم إزالة الموفر من opencode.json على الخادم، ولم تعد نماذجه متاحة.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">اتركه فارغًا للإبقاء على المفتاح الحالي</string>
     <!-- Shared values -->
     <string name="settings_value_on">تشغيل</string>
     <string name="settings_value_off">إيقاف</string>

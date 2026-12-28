@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Провајдерот врати модели во неочекуван формат.</string>
     <string name="server_error_provider_models_unauthorized">Провајдерот го отфрли клучот API.</string>
     <string name="server_error_insecure_url">Обичен HTTP не е дозволен за оваа адреса.</string>
+    <string name="server_error_provider_missing">Овој провајдер više не е во opencode.json.</string>
+    <string name="server_error_provider_key_missing">Овој провајдер нема зачуван API клуч. Внеси го за да продолжиш.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Внеси важечки HTTP или HTTPS URL на серверот.</string>

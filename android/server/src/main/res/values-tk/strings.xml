@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Üpjün ediji modelleri garaşylmadyk görnüşde gaýtardy.</string>
     <string name="server_error_provider_models_unauthorized">Üpjün ediji API açaryny ret etdi.</string>
     <string name="server_error_insecure_url">Bu salgy üçin adaty HTTP rugsat berilmeýär.</string>
+    <string name="server_error_provider_missing">Bu üpjün ediji indi opencode.json faýlynda ýok.</string>
+    <string name="server_error_provider_key_missing">Bu üpjün edijiniň saklanan API açary ýok. Dowam etmek üçin birini giriziň.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Dogry HTTP ýa-da HTTPS serwer URL salgysyny giriziň.</string>

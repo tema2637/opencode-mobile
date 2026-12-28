@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">සපයන්නා අනපේක්ෂිත ආකෘතියකින් ආකෘති ලබා දුන්නේය.</string>
     <string name="server_error_provider_models_unauthorized">සපයන්නා API යතුර ප්රතික්ෂේප කළේය.</string>
     <string name="server_error_insecure_url">මෙම ලිපිනය සඳහා සරල HTTP අනුමත නොවේ.</string>
+    <string name="server_error_provider_missing">මෙම සපයන්නා දැන් opencode.json වල නැත.</string>
+    <string name="server_error_provider_key_missing">මෙම සපයන්නාට සුරැකි API යතුරක් නැත. දිගටම කරගෙන යාමට එකක් ඇතුළත් කරන්න.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">වලංගු HTTP හෝ HTTPS සේවාදායක URL එකක් ඇතුළත් කරන්න.</string>

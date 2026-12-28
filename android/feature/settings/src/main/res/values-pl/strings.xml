@@ -221,6 +221,13 @@
     <string name="settings_connections_custom_url_insecure">Zwykły HTTP jest dozwolony tylko dla adresów lokalnych lub w sieci prywatnej.</string>
     <string name="settings_connections_custom_key_required">Wpisz klucz API.</string>
     <string name="settings_connections_custom_key_invalid">Klucz API zawiera niedozwolone znaki.</string>
+    <string name="settings_connections_custom_edit_provider">Edytuj dostawcę</string>
+    <string name="settings_connections_custom_edit_description">Edytuj dostawcę zgodnego z OpenAI. Jest zapisywany w opencode.json na serwerze.</string>
+    <string name="settings_connections_custom_save_changes">Zapisz zmiany</string>
+    <string name="settings_connections_custom_delete">Usuń dostawcę</string>
+    <string name="settings_connections_custom_delete_title">Usunąć %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Dostawca zostanie usunięty z opencode.json na serwerze, a jego modele przestaną być dostępne.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Zostaw puste, aby zachować bieżący klucz</string>
     <!-- Shared values -->
     <string name="settings_value_on">Włączone</string>
     <string name="settings_value_off">Wyłączone</string>

@@ -117,6 +117,8 @@
     <string name="server_error_provider_models_invalid">提供商返回的模型格式不正确。</string>
     <string name="server_error_provider_models_unauthorized">提供商拒绝了该 API 密钥。</string>
     <string name="server_error_insecure_url">此地址不允许使用明文 HTTP。</string>
+    <string name="server_error_provider_missing">此提供商已不在 opencode.json 中。</string>
+    <string name="server_error_provider_key_missing">此提供商没有已保存的 API 密钥。请输入一个以继续。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">请输入有效的 HTTP 或 HTTPS 服务器 URL。</string>

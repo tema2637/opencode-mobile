@@ -117,6 +117,8 @@
     <string name="server_error_provider_models_invalid">བྱིན་མི་གིས་ དཔེ་ཚད་ཚུ་ རྒྱུན་ལྡན་མེན་པའི་ཐབས་ལམ་ཅིག་གིས་ལོག་སྤྲོད་འབད་ཡོད།</string>
     <string name="server_error_provider_models_unauthorized">བྱིན་མི་གིས་ API ལྡེ་མིག་འདི་ངོས་ལེན་མ་འབད།</string>
     <string name="server_error_insecure_url">ཁ་བྱང་འདི་ལུ་ HTTP རྐྱངམ་ཅིག་ཆོག་མཆན་མེད།</string>
+    <string name="server_error_provider_missing">བྱིན་མི་འདི་ opencode.json ནང་ ལོག་མི་འདུག</string>
+    <string name="server_error_provider_key_missing">བྱིན་མི་འདི་ལུ་ བསྲུངས་ཡོད་པའི་APIལྡེ་མིག་མེད། འཕྲོ་མཐུད་འབད་ནི་གི་དོན་ལུ་ ལྡེ་མིག་བཙུགས།</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ནུས་ཅན་གྱི་ HTTP ཡང་ན་ HTTPS སར་བར་ URL བཙུགས།</string>

@@ -117,6 +117,8 @@
     <string name="server_error_provider_models_invalid">Penyedia mengembalikan model dalam format yang tidak terduga.</string>
     <string name="server_error_provider_models_unauthorized">Penyedia menolak kunci API.</string>
     <string name="server_error_insecure_url">HTTP biasa tidak diizinkan untuk alamat ini.</string>
+    <string name="server_error_provider_missing">Penyedia ini tidak lagi ada di opencode.json.</string>
+    <string name="server_error_provider_key_missing">Penyedia ini tidak memiliki kunci API yang disimpan. Masukkan satu untuk melanjutkan.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Masukkan URL server HTTP atau HTTPS yang valid.</string>

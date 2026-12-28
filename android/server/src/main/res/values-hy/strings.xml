@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Մատակարարը մոդելները վերադարձրել է անսպասելի ձևաչափով։</string>
     <string name="server_error_provider_models_unauthorized">Մատակարարը մերժել է API բանալին։</string>
     <string name="server_error_insecure_url">Պարզ HTTP-ն արգելված է այս հասցեի համար։</string>
+    <string name="server_error_provider_missing">Այս մատակարարը կեղծված է opencode.json-ից:</string>
+    <string name="server_error_provider_key_missing">Այս մատակարարը չունի պահված API բանալ։ Գրեք մեկը շարունակելու համար:</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Մուտքագրեք սերվերի վավեր HTTP կամ HTTPS URL։</string>

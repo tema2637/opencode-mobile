@@ -129,6 +129,8 @@
     <string name="server_error_provider_models_invalid">Le fournisseur a renvoyé les modèles dans un format inattendu.</string>
     <string name="server_error_provider_models_unauthorized">Le fournisseur a refusé la clé API.</string>
     <string name="server_error_insecure_url">HTTP simple n’est pas autorisé pour cette adresse.</string>
+    <string name="server_error_provider_missing">Ce fournisseur n\'est plus dans opencode.json.</string>
+    <string name="server_error_provider_key_missing">Ce fournisseur n\'a pas de clé API enregistrée. Saisissez-en une pour continuer.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Entrez une URL de serveur HTTP ou HTTPS valide.</string>

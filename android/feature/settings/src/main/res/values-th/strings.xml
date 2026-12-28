@@ -209,6 +209,13 @@
     <string name="settings_connections_custom_url_insecure">ใช้ HTTP แบบไม่เข้ารหัสได้เฉพาะกับที่อยู่ในเครื่องหรือในเครือข่ายส่วนตัวเท่านั้น</string>
     <string name="settings_connections_custom_key_required">กรอกคีย์ API</string>
     <string name="settings_connections_custom_key_invalid">คีย์ API มีอักขระที่ไม่อนุญาต</string>
+    <string name="settings_connections_custom_edit_provider">แก้ไขผู้ให้บริการ</string>
+    <string name="settings_connections_custom_edit_description">แก้ไขผู้ให้บริการที่รองรับ OpenAI รายนี้ ระบบจะบันทึกไว้ใน opencode.json บนเซิร์ฟเวอร์</string>
+    <string name="settings_connections_custom_save_changes">บันทึกการเปลี่ยนแปลง</string>
+    <string name="settings_connections_custom_delete">ลบผู้ให้บริการ</string>
+    <string name="settings_connections_custom_delete_title">ลบ %1$s?</string>
+    <string name="settings_connections_custom_delete_message">ผู้ให้บริการจะถูกลบออกจาก opencode.json บนเซิร์ฟเวอร์ และโมเดลของผู้ให้บริการนี้จะใช้งานไม่ได้อีก</string>
+    <string name="settings_connections_custom_key_keep_placeholder">เว้นว่างไว้เพื่อใช้คีย์เดิม</string>
     <!-- Shared values -->
     <string name="settings_value_on">เปิด</string>
     <string name="settings_value_off">ปิด</string>

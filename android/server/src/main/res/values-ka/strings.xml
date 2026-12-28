@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">პროვაიდერმა მოდელები მოულოდნელი ფორმატით დააბრუნა.</string>
     <string name="server_error_provider_models_unauthorized">პროვაიდერმა API გასაღები უარყო.</string>
     <string name="server_error_insecure_url">ჩვეულებრივი HTTP ამ მისამართისთვის დაშვებული არ არის.</string>
+    <string name="server_error_provider_missing">ეს პროვაიდერი opencode.json-ში აღარ არის.</string>
+    <string name="server_error_provider_key_missing">ამ პროვაიდერს შენახული API გასაღები არ აქვს. გასაგრძელებლად შეიყვანეთ.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">შეიყვანეთ სერვერის სწორი HTTP ან HTTPS URL.</string>

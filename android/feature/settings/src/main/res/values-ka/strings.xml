@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">ჩვეულებრივი HTTP დაშვებულია მხოლოდ ლოკალური ან კერძო ქსელის მისამართებისთვის.</string>
     <string name="settings_connections_custom_key_required">შეიყვანეთ API გასაღები.</string>
     <string name="settings_connections_custom_key_invalid">API გასაღები შეიცავს დაუშვებელ სიმბოლოებს.</string>
+    <string name="settings_connections_custom_edit_provider">პროვაიდერის რედაქტირება</string>
+    <string name="settings_connections_custom_edit_description">შეცვალეთ ეს OpenAI-თავსებადი პროვაიდერი. ის ინახება სერვერზე, opencode.json ფაილში.</string>
+    <string name="settings_connections_custom_save_changes">ცვლილებების შენახვა</string>
+    <string name="settings_connections_custom_delete">პროვაიდერის წაშლა</string>
+    <string name="settings_connections_custom_delete_title">წავშალოთ %1$s?</string>
+    <string name="settings_connections_custom_delete_message">პროვაიდერი ამოღებულია სერვერზე opencode.json-დან და მისი მოდელები აღარ არის ხელმისაწვდომი.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">დატოვეთ ცარიელი, რომ მიმდინარე გასაღები შენარჩუნდეს</string>
     <!-- Shared values -->
     <string name="settings_value_on">ჩართული</string>
     <string name="settings_value_off">გამორთული</string>

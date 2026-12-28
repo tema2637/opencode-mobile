@@ -24,6 +24,7 @@ import ai.opencode.server.live.requestCreateCustomProvider
 import ai.opencode.server.live.requestCreateSession
 import ai.opencode.server.live.requestCustomProviderConfig
 import ai.opencode.server.live.requestDefaultDirectory
+import ai.opencode.server.live.requestDeleteCustomProvider
 import ai.opencode.server.live.requestDeleteSession
 import ai.opencode.server.live.requestExportSession
 import ai.opencode.server.live.requestFamilyPendingRequests
@@ -85,6 +86,7 @@ import ai.opencode.server.live.requestSwitchAgent
 import ai.opencode.server.live.requestSwitchModel
 import ai.opencode.server.live.requestTranscript
 import ai.opencode.server.live.requestUnarchiveSession
+import ai.opencode.server.live.requestUpdateCustomProvider
 import ai.opencode.server.live.requestViewSession
 import ai.opencode.server.live.requestWaitForIdle
 import ai.opencode.server.live.subscribeEventsSharingWindows
@@ -341,8 +343,12 @@ data class OpenCodeClient(
     val customProviderConfig: suspend (server: OpenCodeServer) -> OpenCodeProviderConfig,
     /** Adds a provider to the server's `opencode.json` and waits for the server to load it. */
     val createCustomProvider: suspend (server: OpenCodeServer, provider: OpenCodeNewProvider) -> Unit,
-    /** Lists the models an OpenAI-compatible provider offers. */
-    val fetchProviderModels: suspend (baseURL: String, apiKey: String) -> List<OpenCodeAvailableProviderModel>,
+    /** Updates a provider in the server's `opencode.json`, renaming it when the ID changed. A blank API key keeps the stored one. */
+    val updateCustomProvider: suspend (server: OpenCodeServer, originalID: String, provider: OpenCodeNewProvider) -> Unit,
+    /** Removes a provider from the server's `opencode.json` and waits for the server to drop it. */
+    val deleteCustomProvider: suspend (server: OpenCodeServer, providerID: String) -> Unit,
+    /** Lists the models an OpenAI-compatible provider offers; a blank key uses the stored key of [providerID] on the server. */
+    val fetchProviderModels: suspend (server: OpenCodeServer, providerID: String?, baseURL: String, apiKey: String) -> List<OpenCodeAvailableProviderModel>,
 ) {
     companion object Key : DependencyKey<OpenCodeClient> {
         /** The cache key [cachedMarkdownImage] takes for a Markdown image on `server`. */
@@ -450,6 +456,8 @@ data class OpenCodeClient(
             setPushSessionMuted = ::requestSetPushSessionMuted,
             customProviderConfig = ::requestCustomProviderConfig,
             createCustomProvider = ::requestCreateCustomProvider,
+            updateCustomProvider = ::requestUpdateCustomProvider,
+            deleteCustomProvider = ::requestDeleteCustomProvider,
             fetchProviderModels = ::requestFetchProviderModels,
         )
 
@@ -553,7 +561,9 @@ data class OpenCodeClient(
                     setPushSessionMuted = { _, _, _, _ -> unimplemented("setPushSessionMuted") },
                     customProviderConfig = { OpenCodeProviderConfig(emptyList(), emptySet()) },
                     createCustomProvider = { _, _ -> },
-                    fetchProviderModels = { _, _ -> emptyList() },
+                    updateCustomProvider = { _, _, _ -> },
+                    deleteCustomProvider = { _, _ -> },
+                    fetchProviderModels = { _, _, _, _ -> emptyList() },
                 )
             }
 

@@ -62,6 +62,8 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         val isLoadingConfig: Boolean = true,
         val loadError: String? = null,
         val existingIDs: Set<String> = emptySet(),
+        val originalID: String? = null,
+        val hasStoredKey: Boolean = false,
         val providerID: String = "",
         val displayName: String = "",
         val protocol: OpenCodeProviderProtocol = OpenCodeProviderProtocol.ChatCompletions,
@@ -72,8 +74,13 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         val selectedFetchedIDs: Set<String> = emptySet(),
         val fetchError: String? = null,
         val isCreating: Boolean = false,
+        val isDeleting: Boolean = false,
+        val confirmDelete: Boolean = false,
         val error: String? = null,
-    )
+    ) {
+        val isEditing: Boolean get() = originalID != null
+        val isBusy: Boolean get() = isCreating || isDeleting
+    }
 
     /** What the accounts step is changing about one account. */
     sealed interface Editing {
@@ -132,6 +139,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         val error: String? = null,
         val sheet: Sheet? = null,
         val customProviders: List<OpenCodeCustomProvider> = emptyList(),
+        val customProviderIDs: Set<String> = emptySet(),
         val customSheet: CustomProviderForm? = null,
     ) {
         val connectedIntegrations: List<OpenCodeIntegration>
@@ -192,10 +200,12 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         data class Loaded(
             val integrations: List<OpenCodeIntegration>,
             val customProviders: List<OpenCodeCustomProvider> = emptyList(),
+            val existingProviderIDs: Set<String> = emptySet(),
         ) : Action
         data class LoadFailed(val message: String) : Action
 
         data object CustomProviderOpened : Action
+        data class CustomProviderEditOpened(val providerID: String) : Action
         data object CustomProviderDismissed : Action
         data class CustomProviderConfigLoaded(val config: OpenCodeProviderConfig) : Action
         data class CustomProviderConfigFailed(val message: String) : Action
@@ -215,6 +225,13 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         data class CustomProviderSubmitTapped(val apiKey: String) : Action
         data class CustomProviderCreated(val providerID: String) : Action
         data class CustomProviderCreateFailed(val message: String) : Action
+        data class CustomProviderUpdated(val providerID: String) : Action
+        data class CustomProviderUpdateFailed(val message: String) : Action
+        data object CustomProviderDeleteTapped : Action
+        data object CustomProviderDeleteDismissed : Action
+        data object CustomProviderDeleteConfirmed : Action
+        data class CustomProviderDeleted(val providerID: String) : Action
+        data class CustomProviderDeleteFailed(val message: String) : Action
 
         /** A provider's row: its accounts when it has any, else the ways to connect it. */
         data class ProviderTapped(val id: String) : Action
@@ -253,7 +270,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         data class ModelPicked(val model: OpenCodeModel) : Action
     }
 
-    private enum class CancelID { Load, Connect, Submit, Key, Models, Account, CustomConfig, CustomFetch, CustomCreate }
+    private enum class CancelID { Load, Connect, Submit, Key, Models, Account, CustomConfig, CustomFetch, CustomCreate, CustomDelete }
 
     companion object {
         /** Well-known providers, listed first in Add Provider when the server has them, in the desktop app's order. */
@@ -285,11 +302,13 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
         Action.RefreshPulled -> load(state)
 
-        is Action.Loaded -> loaded(state, action.integrations, action.customProviders)
+        is Action.Loaded -> loaded(state, action.integrations, action.customProviders, action.existingProviderIDs)
 
         is Action.LoadFailed -> Reduced(state.copy(isLoading = false, error = action.message))
 
         Action.CustomProviderOpened -> customProviderOpened(state)
+
+        is Action.CustomProviderEditOpened -> customProviderEditOpened(state, action.providerID)
 
         Action.CustomProviderDismissed -> customProviderDismissed(state)
 
@@ -301,6 +320,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
                 Reduced(
                     state.copy(
                         customProviders = action.config.providers,
+                        customProviderIDs = action.config.existingIDs,
                         customSheet = form.copy(isLoadingConfig = false, loadError = null, existingIDs = action.config.existingIDs),
                     ),
                 )
@@ -312,19 +332,19 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         }
 
         is Action.CustomProviderIdChanged -> updateCustom(state) { form ->
-            if (form.isCreating) form else form.copy(providerID = action.value, error = null)
+            if (form.isBusy) form else form.copy(providerID = action.value, error = null)
         }
 
         is Action.CustomProviderNameChanged -> updateCustom(state) { form ->
-            if (form.isCreating) form else form.copy(displayName = action.value, error = null)
+            if (form.isBusy) form else form.copy(displayName = action.value, error = null)
         }
 
         is Action.CustomProviderProtocolChanged -> updateCustom(state) { form ->
-            if (form.isCreating) form else form.copy(protocol = action.protocol, error = null)
+            if (form.isBusy) form else form.copy(protocol = action.protocol, error = null)
         }
 
         is Action.CustomProviderBaseURLChanged -> updateCustom(state) { form ->
-            if (form.isCreating) form else form.copy(baseURL = action.value, fetchError = null, error = null)
+            if (form.isBusy) form else form.copy(baseURL = action.value, fetchError = null, error = null)
         }
 
         is Action.FetchCustomModelsTapped -> fetchCustomModels(state, action.apiKey)
@@ -357,11 +377,11 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         }
 
         Action.AddCustomModelTapped -> updateCustom(state) { form ->
-            if (form.isCreating) form else form.copy(models = form.models + CustomModelDraft(), error = null)
+            if (form.isBusy) form else form.copy(models = form.models + CustomModelDraft(), error = null)
         }
 
         is Action.CustomModelIdChanged -> updateCustom(state) { form ->
-            if (form.isCreating || action.index !in form.models.indices) {
+            if (form.isBusy || action.index !in form.models.indices) {
                 form
             } else {
                 form.copy(
@@ -372,7 +392,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         }
 
         is Action.CustomModelNameChanged -> updateCustom(state) { form ->
-            if (form.isCreating || action.index !in form.models.indices) {
+            if (form.isBusy || action.index !in form.models.indices) {
                 form
             } else {
                 form.copy(
@@ -383,7 +403,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         }
 
         is Action.RemoveCustomModelTapped -> updateCustom(state) { form ->
-            if (form.isCreating || form.models.size <= 1 || action.index !in form.models.indices) {
+            if (form.isBusy || form.models.size <= 1 || action.index !in form.models.indices) {
                 form
             } else {
                 form.copy(models = form.models.filterIndexed { index, _ -> index != action.index }, error = null)
@@ -391,7 +411,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         }
 
         is Action.CustomModelSelectionToggled -> updateCustom(state) { form ->
-            if (form.isFetchingModels || form.isCreating) {
+            if (form.isFetchingModels || form.isBusy) {
                 form
             } else {
                 val picked = if (action.id in form.selectedFetchedIDs) form.selectedFetchedIDs - action.id else form.selectedFetchedIDs + action.id
@@ -403,14 +423,30 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
         is Action.CustomProviderSubmitTapped -> submitCustomProvider(state, action.apiKey)
 
-        is Action.CustomProviderCreated -> customProviderCreated(state)
+        is Action.CustomProviderCreated -> customProviderSaved(state)
 
-        is Action.CustomProviderCreateFailed -> {
+        is Action.CustomProviderCreateFailed -> customProviderSaveFailed(state, action.message)
+
+        is Action.CustomProviderUpdated -> customProviderSaved(state)
+
+        is Action.CustomProviderUpdateFailed -> customProviderSaveFailed(state, action.message)
+
+        Action.CustomProviderDeleteTapped -> customProviderDeleteTapped(state)
+
+        Action.CustomProviderDeleteDismissed -> updateCustom(state) { form ->
+            if (form.isDeleting || !form.confirmDelete) form else form.copy(confirmDelete = false)
+        }
+
+        Action.CustomProviderDeleteConfirmed -> deleteCustomProvider(state)
+
+        is Action.CustomProviderDeleted -> customProviderSaved(state)
+
+        is Action.CustomProviderDeleteFailed -> {
             val form = state.customSheet
             if (form == null) {
                 Reduced(state, play(Haptic.error))
             } else {
-                Reduced(state.copy(customSheet = form.copy(isCreating = false, error = action.message)), play(Haptic.error))
+                Reduced(state.copy(customSheet = form.copy(isDeleting = false, confirmDelete = false, error = action.message)), play(Haptic.error))
             }
         }
 
@@ -950,6 +986,24 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         return Reduced(state.copy(customSheet = CustomProviderForm()), loadCustomProviderConfig(state.server))
     }
 
+    private fun customProviderEditOpened(state: State, providerID: String): Reduced<State, Action> {
+        if (state.sheet != null || state.customSheet != null) return Reduced(state)
+        val provider = state.customProviders.firstOrNull { it.id == providerID } ?: return Reduced(state)
+        val drafts = provider.models.map { CustomModelDraft(id = it.id, name = it.name) }.ifEmpty { listOf(CustomModelDraft()) }
+        val form = CustomProviderForm(
+            isLoadingConfig = false,
+            existingIDs = state.customProviderIDs + state.customProviders.map { it.id },
+            originalID = provider.id,
+            hasStoredKey = provider.hasAPIKey,
+            providerID = provider.id,
+            displayName = provider.name,
+            protocol = provider.protocol,
+            baseURL = provider.baseURL,
+            models = drafts,
+        )
+        return Reduced(state.copy(customSheet = form))
+    }
+
     private fun loadCustomProviderConfig(server: OpenCodeServer): Effect<Action> = Effect.run<Action> { send ->
         try {
             send(Action.CustomProviderConfigLoaded(dependency(OpenCodeClient).customProviderConfig(server)))
@@ -960,20 +1014,21 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
     private fun customProviderDismissed(state: State): Reduced<State, Action> {
         val form = state.customSheet ?: return Reduced(state)
-        if (form.isCreating) return Reduced(state)
+        if (form.isBusy) return Reduced(state)
         return Reduced(
             state.copy(customSheet = null),
-            Effect.merge(Effect.cancel(CancelID.CustomConfig), Effect.cancel(CancelID.CustomFetch)),
+            Effect.merge(Effect.cancel(CancelID.CustomConfig), Effect.cancel(CancelID.CustomFetch), Effect.cancel(CancelID.CustomDelete)),
         )
     }
 
     private fun fetchCustomModels(state: State, apiKey: String): Reduced<State, Action> {
         val form = state.customSheet ?: return Reduced(state)
-        if (form.isFetchingModels || form.isCreating || form.isLoadingConfig || form.loadError != null) return Reduced(state)
+        if (form.isFetchingModels || form.isBusy || form.isLoadingConfig || form.loadError != null) return Reduced(state)
         val base = form.baseURL.trim().trimEnd('/')
         customBaseURLError(base)?.let { return Reduced(state.copy(customSheet = form.copy(fetchError = it)), play(Haptic.error)) }
         val key = apiKey.trim()
-        customKeyError(key)?.let { return Reduced(state.copy(customSheet = form.copy(fetchError = it)), play(Haptic.error)) }
+        val keepsStoredKey = form.originalID != null && key.isEmpty() && form.hasStoredKey
+        if (!keepsStoredKey) customKeyError(key)?.let { return Reduced(state.copy(customSheet = form.copy(fetchError = it)), play(Haptic.error)) }
         val started = form.copy(
             isFetchingModels = true,
             fetchedModels = emptyList(),
@@ -981,13 +1036,15 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
             fetchError = null,
             error = null,
         )
+        val server = state.server
+        val providerID = form.originalID
         return Reduced(
             state.copy(customSheet = started),
             Effect.merge(
                 play(Haptic.tap),
                 Effect.run<Action> { send ->
                     try {
-                        send(Action.CustomModelsFetched(dependency(OpenCodeClient).fetchProviderModels(base, key)))
+                        send(Action.CustomModelsFetched(dependency(OpenCodeClient).fetchProviderModels(server, providerID, base, key)))
                     } catch (error: OpenCodeClientError) {
                         send(Action.CustomModelsFetchFailed(error.message))
                     }
@@ -998,7 +1055,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
     private fun addSelectedCustomModels(state: State): Reduced<State, Action> {
         val form = state.customSheet ?: return Reduced(state)
-        if (form.isCreating || form.isFetchingModels) return Reduced(state)
+        if (form.isBusy || form.isFetchingModels) return Reduced(state)
         val picked = form.fetchedModels.filter { it.id in form.selectedFetchedIDs }
         if (picked.isEmpty()) return Reduced(state)
         val models = form.models.filter { it.id.isNotBlank() || it.name.isNotBlank() }.toMutableList()
@@ -1022,13 +1079,16 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
     private fun submitCustomProvider(state: State, apiKey: String): Reduced<State, Action> {
         val form = state.customSheet ?: return Reduced(state)
-        if (form.isCreating || form.isLoadingConfig || form.loadError != null || form.isFetchingModels) return Reduced(state)
+        if (form.isBusy || form.isLoadingConfig || form.loadError != null || form.isFetchingModels) return Reduced(state)
+        val originalID = form.originalID
         val id = form.providerID.trim()
-        customProviderIDError(id, form.existingIDs)?.let { return invalidCustom(state, form, it) }
+        val taken = originalID?.let { original -> form.existingIDs.filterNot { it.equals(original, ignoreCase = true) }.toSet() } ?: form.existingIDs
+        if (id != originalID) customProviderIDError(id, taken)?.let { return invalidCustom(state, form, it) }
         val base = form.baseURL.trim().trimEnd('/')
         customBaseURLError(base)?.let { return invalidCustom(state, form, it) }
         val key = apiKey.trim()
-        customKeyError(key)?.let { return invalidCustom(state, form, it) }
+        val keepsStoredKey = originalID != null && key.isEmpty() && form.hasStoredKey
+        if (!keepsStoredKey) customKeyError(key)?.let { return invalidCustom(state, form, it) }
         val drafts = form.models.filter { it.id.isNotBlank() || it.name.isNotBlank() }
         if (drafts.isEmpty()) return invalidCustom(state, form, localized(R.string.settings_connections_custom_models_required))
         val seen = mutableSetOf<String>()
@@ -1049,17 +1109,53 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         )
         val server = state.server
         return Reduced(
-            state.copy(customSheet = form.copy(isCreating = true, error = null, fetchError = null)),
+            state.copy(customSheet = form.copy(isCreating = true, error = null, fetchError = null, confirmDelete = false)),
             Effect.merge(
                 play(Haptic.tap),
                 Effect.run<Action> { send ->
                     try {
-                        dependency(OpenCodeClient).createCustomProvider(server, provider)
-                        send(Action.CustomProviderCreated(id))
+                        val client = dependency(OpenCodeClient)
+                        if (originalID == null) {
+                            client.createCustomProvider(server, provider)
+                            send(Action.CustomProviderCreated(id))
+                        } else {
+                            client.updateCustomProvider(server, originalID, provider)
+                            send(Action.CustomProviderUpdated(id))
+                        }
                     } catch (error: OpenCodeClientError) {
-                        send(Action.CustomProviderCreateFailed(error.message))
+                        send(
+                            if (originalID == null) Action.CustomProviderCreateFailed(error.message)
+                            else Action.CustomProviderUpdateFailed(error.message),
+                        )
                     }
                 }.cancellable(CancelID.CustomCreate, cancelInFlight = true),
+            ),
+        )
+    }
+
+    private fun customProviderDeleteTapped(state: State): Reduced<State, Action> {
+        val form = state.customSheet ?: return Reduced(state)
+        if (form.originalID == null || form.isBusy) return Reduced(state)
+        return Reduced(state.copy(customSheet = form.copy(confirmDelete = true, error = null)))
+    }
+
+    private fun deleteCustomProvider(state: State): Reduced<State, Action> {
+        val form = state.customSheet ?: return Reduced(state)
+        val originalID = form.originalID ?: return Reduced(state)
+        if (form.isBusy) return Reduced(state)
+        val server = state.server
+        return Reduced(
+            state.copy(customSheet = form.copy(confirmDelete = false, isDeleting = true, error = null, fetchError = null)),
+            Effect.merge(
+                play(Haptic.tap),
+                Effect.run<Action> { send ->
+                    try {
+                        dependency(OpenCodeClient).deleteCustomProvider(server, originalID)
+                        send(Action.CustomProviderDeleted(originalID))
+                    } catch (error: OpenCodeClientError) {
+                        send(Action.CustomProviderDeleteFailed(error.message))
+                    }
+                }.cancellable(CancelID.CustomDelete, cancelInFlight = true),
             ),
         )
     }
@@ -1067,7 +1163,16 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
     private fun invalidCustom(state: State, form: CustomProviderForm, message: String): Reduced<State, Action> =
         Reduced(state.copy(customSheet = form.copy(error = message)), play(Haptic.error))
 
-    private fun customProviderCreated(state: State): Reduced<State, Action> {
+    private fun customProviderSaveFailed(state: State, message: String): Reduced<State, Action> {
+        val form = state.customSheet
+        if (form == null) {
+            Reduced(state, play(Haptic.error))
+        } else {
+            Reduced(state.copy(customSheet = form.copy(isCreating = false, error = message)), play(Haptic.error))
+        }
+    }
+
+    private fun customProviderSaved(state: State): Reduced<State, Action> {
         val loading = load(state.copy(customSheet = null))
         return Reduced(loading.state, Effect.merge(play(Haptic.success), loading.effect))
     }
@@ -1101,8 +1206,19 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
     // Reading
 
-    private fun loaded(state: State, integrations: List<OpenCodeIntegration>, customProviders: List<OpenCodeCustomProvider>): Reduced<State, Action> {
-        var next = state.copy(isLoading = false, error = null, integrations = integrations, customProviders = customProviders)
+    private fun loaded(
+        state: State,
+        integrations: List<OpenCodeIntegration>,
+        customProviders: List<OpenCodeCustomProvider>,
+        existingProviderIDs: Set<String>,
+    ): Reduced<State, Action> {
+        var next = state.copy(
+            isLoading = false,
+            error = null,
+            integrations = integrations,
+            customProviders = customProviders,
+            customProviderIDs = existingProviderIDs,
+        )
         val sheet = next.sheet
         // The last account went: there is nothing left to manage.
         if (sheet != null && sheet.step is Step.Accounts && next.integration(sheet.integrationID)?.isConnected != true) next = next.copy(sheet = null)
@@ -1127,7 +1243,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
                         }
                         integrations.await() to config.await()
                     }
-                    send(Action.Loaded(integrations, config.providers))
+                    send(Action.Loaded(integrations, config.providers, config.existingIDs))
                 } catch (error: OpenCodeClientError) {
                     send(Action.LoadFailed(error.message))
                 }

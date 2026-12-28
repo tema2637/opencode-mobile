@@ -217,6 +217,13 @@
     <string name="settings_connections_custom_url_insecure">Nešifrēts HTTP ir atļauts tikai vietējām vai privātā tīkla adresēm.</string>
     <string name="settings_connections_custom_key_required">Ievadi API atslēgu.</string>
     <string name="settings_connections_custom_key_invalid">API atslēgā ir neatļautas rakstzīmes.</string>
+    <string name="settings_connections_custom_edit_provider">Rediģēt pakalpojumu sniedzēju</string>
+    <string name="settings_connections_custom_edit_description">Rediģē šo OpenAI saderīgo pakalpojumu sniedzēju. Tas tiek saglabāts failā opencode.json serverī.</string>
+    <string name="settings_connections_custom_save_changes">Saglabāt izmaiņas</string>
+    <string name="settings_connections_custom_delete">Dzēst pakalpojumu sniedzēju</string>
+    <string name="settings_connections_custom_delete_title">Dzēst %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Pakalpojumu sniedzējs tiks noņemts no opencode.json serverī, un tā modeļi vairs nebūs pieejami.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Atstāj tukšu, lai saglabātu pašreizējo atslēgu</string>
     <!-- Shared values -->
     <string name="settings_value_on">Ieslēgts</string>
     <string name="settings_value_off">Izslēgts</string>

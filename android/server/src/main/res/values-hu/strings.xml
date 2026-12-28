@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">A szolgáltató váratlan formátumban adta vissza a modelleket.</string>
     <string name="server_error_provider_models_unauthorized">A szolgáltató elutasította az API kulcsot.</string>
     <string name="server_error_insecure_url">Ehhez a címhez nem engedélyezett a titkosítás nélküli HTTP.</string>
+    <string name="server_error_provider_missing">Ez a szolgáltató már nincs az opencode.json-ban.</string>
+    <string name="server_error_provider_key_missing">Ezt a szolgáltatót nem tárolja API kulcs. Írjon be egyet a folytatáshoz.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Adjon meg egy érvényes HTTP vagy HTTPS kiszolgáló-URL-t.</string>

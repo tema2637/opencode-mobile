@@ -209,6 +209,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP biasa hanya diizinkan untuk alamat lokal atau jaringan privat.</string>
     <string name="settings_connections_custom_key_required">Masukkan kunci API.</string>
     <string name="settings_connections_custom_key_invalid">Kunci API berisi karakter yang tidak diizinkan.</string>
+    <string name="settings_connections_custom_edit_provider">Sunting penyedia</string>
+    <string name="settings_connections_custom_edit_description">Sunting penyedia OpenAI yang kompatibel ini. Disimpan di opencode.json pada server.</string>
+    <string name="settings_connections_custom_save_changes">Simpan Perubahan</string>
+    <string name="settings_connections_custom_delete">Hapus penyedia</string>
+    <string name="settings_connections_custom_delete_title">Hapus %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Penyedia dihapus dari opencode.json pada server dan modelnya tidak lagi tersedia.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Buang kosong untuk mempertahankan kunci saat ini</string>
     <!-- Shared values -->
     <string name="settings_value_on">Aktif</string>
     <string name="settings_value_off">Nonaktif</string>

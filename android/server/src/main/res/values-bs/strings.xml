@@ -129,6 +129,8 @@
     <string name="server_error_provider_models_invalid">Provajder je vratio modele u neočekivanom formatu.</string>
     <string name="server_error_provider_models_unauthorized">Provajder je odbio API ključ.</string>
     <string name="server_error_insecure_url">Običan HTTP nije dozvoljen za ovu adresu.</string>
+    <string name="server_error_provider_missing">Ovog provajdera više nema u opencode.json.</string>
+    <string name="server_error_provider_key_missing">Ovaj provajder nema sačuvan API ključ. Unesi ga da nastaviš.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Unesi važeći HTTP ili HTTPS URL servera.</string>

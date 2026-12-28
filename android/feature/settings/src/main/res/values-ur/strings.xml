@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">سادہ HTTP صرف مقامی یا نجی نیٹ ورک پتوں کے لیے اجازت شدہ ہے۔</string>
     <string name="settings_connections_custom_key_required">API کلید درج کریں۔</string>
     <string name="settings_connections_custom_key_invalid">API کلید میں ایسے حروف ہیں جن کی اجازت نہیں۔</string>
+    <string name="settings_connections_custom_edit_provider">فراہم کنندہ میں ترمیم کریں</string>
+    <string name="settings_connections_custom_edit_description">اس OpenAI سے مطابقت رکھنے والے فراہم کنندہ میں ترمیم کریں۔ یہ سرور پر opencode.json میں محفوظ ہوتا ہے۔</string>
+    <string name="settings_connections_custom_save_changes">تبدیلیاں محفوظ کریں</string>
+    <string name="settings_connections_custom_delete">فراہم کنندہ حذف کریں</string>
+    <string name="settings_connections_custom_delete_title">%1$s حذف کریں؟</string>
+    <string name="settings_connections_custom_delete_message">فراہم کنندہ سرور پر opencode.json سے ہٹا دیا جائے گا اور اس کے ماڈلز اب دستیاب نہیں رہیں گے۔</string>
+    <string name="settings_connections_custom_key_keep_placeholder">موجودہ کلید رکھنے کے لیے خالی چھوڑیں</string>
     <!-- Shared values -->
     <string name="settings_value_on">آن</string>
     <string name="settings_value_off">آف</string>

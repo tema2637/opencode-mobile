@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Unverschlüsseltes HTTP ist nur für lokale oder private Netzwerkadressen erlaubt.</string>
     <string name="settings_connections_custom_key_required">Gib einen API-Schlüssel ein.</string>
     <string name="settings_connections_custom_key_invalid">Der API-Schlüssel enthält unzulässige Zeichen.</string>
+    <string name="settings_connections_custom_edit_provider">Anbieter bearbeiten</string>
+    <string name="settings_connections_custom_edit_description">So bearbeiten Sie diesen OpenAI-kompatiblen Anbieter. Er wird in opencode.json auf dem Server gespeichert.</string>
+    <string name="settings_connections_custom_save_changes">Änderungen speichern</string>
+    <string name="settings_connections_custom_delete">Anbieter löschen</string>
+    <string name="settings_connections_custom_delete_title">Anbieter %1$s löschen?</string>
+    <string name="settings_connections_custom_delete_message">Der Anbieter wird aus opencode.json auf dem Server entfernt und seine Modelle sind nicht mehr verfügbar.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Leerlassen, um den aktuellen Schlüssel beizubehalten</string>
     <!-- Shared values -->
     <string name="settings_value_on">An</string>
     <string name="settings_value_off">Aus</string>

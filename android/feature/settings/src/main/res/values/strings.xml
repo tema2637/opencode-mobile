@@ -180,7 +180,9 @@
 
     <!-- Connections › Custom Provider -->
     <string name="settings_connections_custom_add_provider">Add Custom Provider</string>
+    <string name="settings_connections_custom_edit_provider">Edit Provider</string>
     <string name="settings_connections_custom_description">Add an OpenAI-compatible provider. It’s saved to opencode.json on the server.</string>
+    <string name="settings_connections_custom_edit_description">Edit this OpenAI-compatible provider. It’s saved to opencode.json on the server.</string>
     <string name="settings_connections_custom_loading_config">Loading configuration…</string>
     <string name="settings_connections_custom_provider_id_label">Provider ID</string>
     <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
@@ -201,6 +203,10 @@
     <string name="settings_connections_custom_fetch_models">Fetch Available Models</string>
     <string name="settings_connections_custom_add_selected">Add Selected (%1$d)</string>
     <string name="settings_connections_custom_create">Create Provider</string>
+    <string name="settings_connections_custom_save_changes">Save Changes</string>
+    <string name="settings_connections_custom_delete">Delete Provider</string>
+    <string name="settings_connections_custom_delete_title">Delete %1$s?</string>
+    <string name="settings_connections_custom_delete_message">The provider is removed from opencode.json on the server and its models are no longer available.</string>
     <string name="settings_connections_custom_footer">The provider is saved to opencode.json on %1$s and reloaded automatically.</string>
     <string name="settings_connections_custom_badge">Custom</string>
     <plurals name="settings_connections_custom_model_count">
@@ -219,6 +225,7 @@
     <string name="settings_connections_custom_url_insecure">Plain HTTP is only allowed for local or private network addresses.</string>
     <string name="settings_connections_custom_key_required">Enter an API key.</string>
     <string name="settings_connections_custom_key_invalid">The API key contains characters that aren’t allowed.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Leave blank to keep the current key</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">On</string>

@@ -120,6 +120,8 @@
     <string name="server_error_custom_provider_unsupported">This server doesn’t support custom providers.</string>
     <string name="server_error_provider_config_invalid">The server’s opencode.json couldn’t be read.</string>
     <string name="server_error_provider_exists">A provider with this ID already exists.</string>
+    <string name="server_error_provider_missing">This provider is no longer in opencode.json.</string>
+    <string name="server_error_provider_key_missing">This provider has no saved API key. Enter one to continue.</string>
     <string name="server_error_provider_models_invalid">The provider returned models in an unexpected format.</string>
     <string name="server_error_provider_models_unauthorized">The provider rejected the API key.</string>
     <string name="server_error_insecure_url">Plain HTTP isn’t allowed for this address.</string>

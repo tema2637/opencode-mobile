@@ -129,6 +129,8 @@
     <string name="server_error_provider_models_invalid">O provedor retornou modelos em um formato inesperado.</string>
     <string name="server_error_provider_models_unauthorized">O provedor recusou a chave de API.</string>
     <string name="server_error_insecure_url">HTTP puro não é permitido para este endereço.</string>
+    <string name="server_error_provider_missing">Este provedor não está mais em opencode.json.</string>
+    <string name="server_error_provider_key_missing">Este provedor não tem uma chave de API salva. Insira uma para continuar.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Digite uma URL HTTP ou HTTPS válida para o servidor.</string>

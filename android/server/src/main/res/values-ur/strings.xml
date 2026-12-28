@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">فراہم کنندہ نے ماڈلز غیر متوقع شکل میں واپس کیے۔</string>
     <string name="server_error_provider_models_unauthorized">فراہم کنندہ نے API کلید مسترد کر دی۔</string>
     <string name="server_error_insecure_url">اس پتے کے لیے سادہ HTTP کی اجازت نہیں۔</string>
+    <string name="server_error_provider_missing">یہ فراہم کنندہ اب opencode.json میں نہیں ہے۔</string>
+    <string name="server_error_provider_key_missing">اس فراہم کنندہ کی کوئی محفوظ API کلید نہیں۔ جاری رکھنے کے لیے ایک درج کریں۔</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">درست HTTP یا HTTPS سرور URL درج کریں۔</string>

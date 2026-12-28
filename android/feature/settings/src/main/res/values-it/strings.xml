@@ -217,6 +217,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP semplice è consentito solo per indirizzi locali o di rete privata.</string>
     <string name="settings_connections_custom_key_required">Inserisci una chiave API.</string>
     <string name="settings_connections_custom_key_invalid">La chiave API contiene caratteri non consentiti.</string>
+    <string name="settings_connections_custom_edit_provider">Modifica provider</string>
+    <string name="settings_connections_custom_edit_description">Modifica questo provider compatibile con OpenAI. Viene salvato in opencode.json sul server.</string>
+    <string name="settings_connections_custom_save_changes">Salva modifiche</string>
+    <string name="settings_connections_custom_delete">Elimina provider</string>
+    <string name="settings_connections_custom_delete_title">Eliminare %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Il provider viene rimosso da opencode.json sul server e i suoi modelli non sono più disponibili.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Lascia vuoto per mantenere la chiave attuale</string>
     <!-- Shared values -->
     <string name="settings_value_on">Attivato</string>
     <string name="settings_value_off">Disattivato</string>

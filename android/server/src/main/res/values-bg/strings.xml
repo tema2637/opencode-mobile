@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Доставчикът върна модели в неочакван формат.</string>
     <string name="server_error_provider_models_unauthorized">Доставчикът отхвърли API ключа.</string>
     <string name="server_error_insecure_url">Обикновеният HTTP не е разрешен за този адрес.</string>
+    <string name="server_error_provider_missing">Този доставчик вече не е в opencode.json.</string>
+    <string name="server_error_provider_key_missing">Този доставчик няма запазен API ключ. Въведете такъв, за да продължите.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Въведете валиден HTTP или HTTPS URL на сървъра.</string>

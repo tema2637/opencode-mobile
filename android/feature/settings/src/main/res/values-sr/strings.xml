@@ -217,6 +217,13 @@
     <string name="settings_connections_custom_url_insecure">Обичан HTTP је дозвољен само за локалне или приватне мрежне адресе.</string>
     <string name="settings_connections_custom_key_required">Унесите API кључ.</string>
     <string name="settings_connections_custom_key_invalid">API кључ садржи знакове који нису дозвољени.</string>
+    <string name="settings_connections_custom_edit_provider">Уреди добављача</string>
+    <string name="settings_connections_custom_edit_description">Уредите овог добављача компатибилног са OpenAI. Чува се у opencode.json на серверу.</string>
+    <string name="settings_connections_custom_save_changes">Сачувај измене</string>
+    <string name="settings_connections_custom_delete">Избриши добављача</string>
+    <string name="settings_connections_custom_delete_title">Избрисати %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Добављач се уклања из opencode.json на серверу и његови модели више нису доступни.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Оставите празно да задржите тренутни кључ</string>
     <!-- Shared values -->
     <string name="settings_value_on">Укључено</string>
     <string name="settings_value_off">Искључено</string>

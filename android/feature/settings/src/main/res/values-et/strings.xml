@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Tavaline HTTP on lubatud ainult kohalike või privaatvõrgu aadresside puhul.</string>
     <string name="settings_connections_custom_key_required">Sisesta API klahv.</string>
     <string name="settings_connections_custom_key_invalid">API klahv sisaldab lubamatuid märke.</string>
+    <string name="settings_connections_custom_edit_provider">Muuda pakkujat</string>
+    <string name="settings_connections_custom_edit_description">Muuda seda OpenAI-ga ühilduvat pakkujat. See salvestatakse serveris faili opencode.json.</string>
+    <string name="settings_connections_custom_save_changes">Salvesta muudatused</string>
+    <string name="settings_connections_custom_delete">Kustuta pakkuja</string>
+    <string name="settings_connections_custom_delete_title">Kas kustutada %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Pakkuja eemaldatakse serveris failist opencode.json ja selle mudelid ei ole enam saadaval.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Jäta tühjaks, et praegune klahv säiliks</string>
     <!-- Shared values -->
     <string name="settings_value_on">Sees</string>
     <string name="settings_value_off">Väljas</string>

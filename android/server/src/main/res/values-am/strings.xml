@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">አቅራቢው ሞዴሎችን ባልተጠበቀ ቅርጸት መለሰ።</string>
     <string name="server_error_provider_models_unauthorized">አቅራቢው API ቁልፉን አልተቀበለም።</string>
     <string name="server_error_insecure_url">ለዚህ አድራሻ ተራ HTTP አይፈቀድም።</string>
+    <string name="server_error_provider_missing">ይህ አቅራቢ ከእንግዲህ በopencode.json ውስጥ የለም።</string>
+    <string name="server_error_provider_key_missing">ይህ አቅራቢ የተቀመጠ API ቁልፍ የለውም። ለመቀጠል አንዱን ያስገቡ።</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ትክክለኛ የHTTP ወይም HTTPS አገልጋይ URL አስገባ።</string>

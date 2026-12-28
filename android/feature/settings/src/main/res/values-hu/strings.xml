@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Titkosítás nélküli HTTP csak helyi vagy privát hálózati címekhez engedélyezett.</string>
     <string name="settings_connections_custom_key_required">Adja meg az API kulcsot.</string>
     <string name="settings_connections_custom_key_invalid">Az API kulcs nem engedélyezett karaktereket tartalmaz.</string>
+    <string name="settings_connections_custom_edit_provider">Szolgáltató szerkesztése</string>
+    <string name="settings_connections_custom_edit_description">Ezt az OpenAI-kompatibilis szolgáltatót szerkeszte. A konfiguráció mentve az opencode.json fájlba a kiszolgálón.</string>
+    <string name="settings_connections_custom_save_changes">Változások mentése</string>
+    <string name="settings_connections_custom_delete">Szolgáltató törlése</string>
+    <string name="settings_connections_custom_delete_title">%1$s törlése?</string>
+    <string name="settings_connections_custom_delete_message">A szolgáltató törlésre kerül az opencode.json-ból a kiszolgálon, és azért már nem érhető el annak modellei.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Hagyja üresen a jelenlegi kulcs megtartására</string>
     <!-- Shared values -->
     <string name="settings_value_on">Bekapcsolva</string>
     <string name="settings_value_off">Kikapcsolva</string>

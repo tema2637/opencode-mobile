@@ -129,6 +129,8 @@
     <string name="server_error_provider_models_invalid">Furnizorul a returnat modele într-un format neașteptat.</string>
     <string name="server_error_provider_models_unauthorized">Furnizorul a respins cheia API.</string>
     <string name="server_error_insecure_url">HTTP simplu nu este permis pentru această adresă.</string>
+    <string name="server_error_provider_missing">Acest furnizor nu mai există în opencode.json.</string>
+    <string name="server_error_provider_key_missing">Acest furnizor nu are o cheie API salvată. Introdu una pentru a continua.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdu un URL de server HTTP sau HTTPS valid.</string>

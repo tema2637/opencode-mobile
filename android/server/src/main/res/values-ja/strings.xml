@@ -117,6 +117,8 @@
     <string name="server_error_provider_models_invalid">プロバイダーが予期しない形式でモデルを返しました。</string>
     <string name="server_error_provider_models_unauthorized">プロバイダーがAPIキーを拒否しました。</string>
     <string name="server_error_insecure_url">このアドレスでは暗号化されていないHTTPは使用できません。</string>
+    <string name="server_error_provider_missing">このプロバイダーはopencode.jsonにありません。</string>
+    <string name="server_error_provider_key_missing">このプロバイダーには保存されたAPIキーがありません。続けるにはキーを入力してください。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">有効なHTTPまたはHTTPSのサーバーURLを入力してください。</string>

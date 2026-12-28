@@ -209,6 +209,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP རྐྱངམ་ཅིག་ ཉེ་འཁོར་ཡང་ན་ སྒེར་གྱི་ཡོངས་འབྲེལ་གྱི་ཁ་བྱང་ཚུ་ལུ་རྐྱངམ་ཅིག་ཆོགཔ་ཨིན།</string>
     <string name="settings_connections_custom_key_required">API ལྡེ་མིག་ཅིག་འཇུག།</string>
     <string name="settings_connections_custom_key_invalid">API ལྡེ་མིག་ནང་ ཆོག་མཆན་མེད་པའི་ཡིག་རྟགས་ཚུ་ཡོད།</string>
+    <string name="settings_connections_custom_edit_provider">བྱིན་མི་ཞུན་དག་འབད།</string>
+    <string name="settings_connections_custom_edit_description">OpenAI དང་མཐུན་པའི་བྱིན་མི་འདི་ཞུན་དག་འབད། འདི་ སར་བར་གྱི་ opencode.json ནང་ བསྲུངས་ཡོདཔ་ཨིན།</string>
+    <string name="settings_connections_custom_save_changes">བསྒྱུར་བཅོས་སྲུང་སྐྱོབས་འབད་བ</string>
+    <string name="settings_connections_custom_delete">བྱིན་མི་བཏོན་གཏང་།</string>
+    <string name="settings_connections_custom_delete_title">%1$s བཏོན་གཏང་ནི་ཨིན་ན?</string>
+    <string name="settings_connections_custom_delete_message">བྱིན་མི་འདི་ སར་བར་གྱི་ opencode.json ལས་ བཏོན་གཏང་ཡོདཔ་དང་ དེ་གི་དཔེ་ཚད་ཚུ་ ལོག་སྟེ་ཐོབ་མི་ཚུགས།</string>
+    <string name="settings_connections_custom_key_keep_placeholder">ད་ལྟོའི་ལྡེ་མིག་བཞག་ནི་ཨིན་ན་ སྟོང་པ་བཞག</string>
     <!-- Shared values -->
     <string name="settings_value_on">ཨོན།</string>
     <string name="settings_value_off">ཨོཕ།</string>

@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Provayder modellarni kutilmagan formatda qaytardi.</string>
     <string name="server_error_provider_models_unauthorized">Provayder API kalitini rad etdi.</string>
     <string name="server_error_insecure_url">Bu manzil uchun oddiy HTTP ruxsat etilmagan.</string>
+    <string name="server_error_provider_missing">Bu provayder endi opencode.json faylida yo‘q.</string>
+    <string name="server_error_provider_key_missing">Bu provayderda saqlangan API kaliti yo‘q. Davom etish uchun kalitni kiriting.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Serverning yaroqli HTTP yoki HTTPS URL manzilini kiriting.</string>

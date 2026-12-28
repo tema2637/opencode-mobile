@@ -117,6 +117,8 @@
     <string name="server_error_provider_models_invalid">提供者傳回的模型格式不正確。</string>
     <string name="server_error_provider_models_unauthorized">提供者拒絕了 API 金鑰。</string>
     <string name="server_error_insecure_url">此位址不允許使用一般 HTTP。</string>
+    <string name="server_error_provider_missing">這個提供者已不在 opencode.json 中。</string>
+    <string name="server_error_provider_key_missing">這個提供者沒有已儲存的 API 金鑰。請輸入金鑰以繼續。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">請輸入有效的 HTTP 或 HTTPS 伺服器 URL。</string>

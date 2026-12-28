@@ -117,6 +117,8 @@
     <string name="server_error_provider_models_invalid">ຜູ້ໃຫ້ບໍລິການສົ່ງຕົວແບບກັບມາໃນຮູບແບບທີ່ບໍ່ຄາດຄິດ.</string>
     <string name="server_error_provider_models_unauthorized">ຜູ້ໃຫ້ບໍລິການປະຕິເສດລະຫັດ API.</string>
     <string name="server_error_insecure_url">ບໍ່ອະນຸຍາດໃຫ້ໃຊ້ HTTP ທຳມະດາກັບທີ່ຢູ່ນີ້.</string>
+    <string name="server_error_provider_missing">ຜູ້ໃຫ້ບໍລິການນີ້ບໍ່ມີໃນ opencode.json ອີກແລ້ວ.</string>
+    <string name="server_error_provider_key_missing">ຜູ້ໃຫ້ບໍລິການນີ້ບໍ່ມີລະຫັດ API ທີ່ບັນທຶກໄວ້. ປ້ອນລະຫັດໜຶ່ງເພື່ອສືບຕໍ່.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ປ້ອນ URL ເຊີບເວີ HTTP ຫຼື HTTPS ທີ່ຖືກຕ້ອງ.</string>

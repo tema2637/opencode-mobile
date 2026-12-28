@@ -16,6 +16,7 @@ import ai.opencode.server.model.OpenCodeCustomProvider
 import ai.opencode.server.model.OpenCodeCustomProviderModel
 import ai.opencode.server.model.OpenCodeNewProvider
 import ai.opencode.server.model.OpenCodeProviderConfig
+import ai.opencode.server.model.OpenCodeProviderProtocol
 import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
@@ -26,6 +27,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
@@ -59,19 +61,63 @@ internal suspend fun requestCreateCustomProvider(server: OpenCodeServer, provide
     val directory = resolveConfigDirectory(server)
     val root = parseConfig(readConfigBytes(server, directory))
     if (provider.id in existingProviderIDs(root)) throw OpenCodeClientError(localized(R.string.server_error_provider_exists))
-    val bytes = PRETTY_JSON.encodeToString(JsonObject.serializer(), withProvider(root, provider)).toByteArray(Charsets.UTF_8)
+    val providers = (root["providers"] as? JsonObject).orEmpty().toMutableMap()
+    providers[provider.id] = providerEntry(existing = null, provider = provider, apiKey = provider.apiKey)
+    val bytes = PRETTY_JSON.encodeToString(JsonObject.serializer(), root.withProviders(providers)).toByteArray(Charsets.UTF_8)
     writeConfigBytes(server, directory, bytes)
-    waitForProvider(server, provider.id)
+    waitForProvider(server, provider.id, present = true)
     OpenCodeReadCache.shared.forgetModelCatalogs(server.persistenceID)
 }
 
-internal suspend fun requestFetchProviderModels(baseURL: String, apiKey: String): List<OpenCodeAvailableProviderModel> {
+internal suspend fun requestUpdateCustomProvider(server: OpenCodeServer, originalID: String, provider: OpenCodeNewProvider) {
+    val directory = resolveConfigDirectory(server)
+    val root = parseConfig(readConfigBytes(server, directory))
+    val current = root["providers"] as? JsonObject
+        ?: throw OpenCodeClientError(localized(R.string.server_error_provider_missing))
+    val existing = current[originalID] as? JsonObject
+        ?: throw OpenCodeClientError(localized(R.string.server_error_provider_missing))
+    if (provider.id != originalID && existingProviderIDs(root).any { it.equals(provider.id, ignoreCase = true) && it != originalID }) {
+        throw OpenCodeClientError(localized(R.string.server_error_provider_exists))
+    }
+    val storedKey = (existing["settings"] as? JsonObject)?.stringOrNull("apiKey")?.trim().orEmpty()
+    val key = provider.apiKey.trim().ifEmpty { storedKey }
+    if (key.isEmpty()) throw OpenCodeClientError(localized(R.string.server_error_provider_key_missing))
+    val providers = LinkedHashMap<String, JsonElement>()
+    for ((id, element) in current) {
+        if (id == originalID) providers[provider.id] = providerEntry(existing, provider, key) else providers[id] = element
+    }
+    val bytes = PRETTY_JSON.encodeToString(JsonObject.serializer(), root.withProviders(providers)).toByteArray(Charsets.UTF_8)
+    writeConfigBytes(server, directory, bytes)
+    waitForProvider(server, provider.id, present = true)
+    OpenCodeReadCache.shared.forgetModelCatalogs(server.persistenceID)
+}
+
+internal suspend fun requestDeleteCustomProvider(server: OpenCodeServer, providerID: String) {
+    val directory = resolveConfigDirectory(server)
+    val root = parseConfig(readConfigBytes(server, directory))
+    val current = root["providers"] as? JsonObject
+    if (current == null || providerID !in current) {
+        throw OpenCodeClientError(localized(R.string.server_error_provider_missing))
+    }
+    val providers = current.toMutableMap()
+    providers.remove(providerID)
+    val bytes = PRETTY_JSON.encodeToString(JsonObject.serializer(), root.withProviders(providers)).toByteArray(Charsets.UTF_8)
+    writeConfigBytes(server, directory, bytes)
+    waitForProvider(server, providerID, present = false)
+    OpenCodeReadCache.shared.forgetModelCatalogs(server.persistenceID)
+}
+
+internal suspend fun requestFetchProviderModels(server: OpenCodeServer, providerID: String?, baseURL: String, apiKey: String): List<OpenCodeAvailableProviderModel> {
     val base = baseURL.trim().trimEnd('/')
     val url = (base + "/models").toHttpUrlOrNull() ?: throw OpenCodeClientError(localized(R.string.server_error_invalid_url))
     if (!url.isHttps && !TransportSecurity.allowsInsecureHTTP(url.host.trim('[', ']'))) {
         throw OpenCodeClientError(localized(R.string.server_error_insecure_url))
     }
-    if (apiKey.isEmpty() || apiKey.any { it.code !in 0x21..0x7e }) {
+    val key = apiKey.trim().ifEmpty {
+        if (providerID == null) throw OpenCodeClientError(localized(R.string.server_error_provider_models_unauthorized))
+        storedProviderKey(server, providerID)
+    }
+    if (key.isEmpty() || key.any { it.code !in 0x21..0x7e }) {
         throw OpenCodeClientError(localized(R.string.server_error_provider_models_unauthorized))
     }
     val client = dependency(OpenCodeTransport).media
@@ -82,7 +128,7 @@ internal suspend fun requestFetchProviderModels(baseURL: String, apiKey: String)
         val builder = Request.Builder().url(url)
             .get()
             .header("Accept", "application/json")
-            .header("Authorization", "Bearer $apiKey")
+            .header("Authorization", "Bearer $key")
         val response = try {
             client.withTimeout(20.seconds).newCall(builder.build()).awaitResponse()
         } catch (error: IOException) {
@@ -217,7 +263,17 @@ private fun configFrom(root: JsonObject): OpenCodeProviderConfig {
             val modelName = (modelElement as? JsonObject)?.stringOrNull("name")?.trim().orEmpty().ifEmpty { modelID }
             OpenCodeCustomProviderModel(modelID, modelName)
         }
-        OpenCodeCustomProvider(id, name, listed)
+        val settings = entry["settings"] as? JsonObject
+        val packageName = entry.stringOrNull("package")
+        val protocol = OpenCodeProviderProtocol.entries.firstOrNull { it.packageName == packageName } ?: OpenCodeProviderProtocol.ChatCompletions
+        OpenCodeCustomProvider(
+            id = id,
+            name = name,
+            models = listed,
+            protocol = protocol,
+            baseURL = settings?.stringOrNull("baseURL")?.trim().orEmpty(),
+            hasAPIKey = settings?.stringOrNull("apiKey")?.trim().orEmpty().isNotEmpty(),
+        )
     }
     val collator = standardCollator()
     return OpenCodeProviderConfig(
@@ -228,31 +284,47 @@ private fun configFrom(root: JsonObject): OpenCodeProviderConfig {
 
 private fun JsonObject.stringOrNull(key: String): String? = (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content
 
-private fun withProvider(root: JsonObject, provider: OpenCodeNewProvider): JsonObject {
-    val providers = (root["providers"] as? JsonObject).orEmpty().toMutableMap()
-    providers[provider.id] = buildJsonObject {
-        put("name", provider.name.ifBlank { provider.id })
-        put("package", provider.protocol.packageName)
-        put("settings", buildJsonObject {
-            put("apiKey", provider.apiKey)
-            put("baseURL", provider.baseURL)
-        })
-        put("models", buildJsonObject {
-            for (model in provider.models) {
-                put(model.id, buildJsonObject {
-                    put("name", model.name.ifBlank { model.id })
-                    put("capabilities", buildJsonObject {
-                        put("input", buildJsonArray { add(JsonPrimitive("text")) })
-                        put("output", buildJsonArray { add(JsonPrimitive("text")) })
-                        put("tools", JsonPrimitive(true))
-                    })
-                })
-            }
-        })
-    }
-    val updated = root.toMutableMap()
+private fun JsonObject.withProviders(providers: Map<String, JsonElement>): JsonObject {
+    val updated = toMutableMap()
     updated["providers"] = JsonObject(providers)
     return JsonObject(updated)
+}
+
+private fun providerEntry(existing: JsonObject?, provider: OpenCodeNewProvider, apiKey: String): JsonObject {
+    val entry: MutableMap<String, JsonElement> = existing?.toMutableMap() ?: LinkedHashMap()
+    entry["name"] = JsonPrimitive(provider.name.ifBlank { provider.id })
+    entry["package"] = JsonPrimitive(provider.protocol.packageName)
+    val settings: MutableMap<String, JsonElement> = (existing?.get("settings") as? JsonObject).orEmpty().toMutableMap()
+    settings["apiKey"] = JsonPrimitive(apiKey)
+    settings["baseURL"] = JsonPrimitive(provider.baseURL)
+    entry["settings"] = JsonObject(settings)
+    val existingModels = existing?.get("models") as? JsonObject
+    val models = LinkedHashMap<String, JsonElement>()
+    for (model in provider.models) {
+        val old = existingModels?.get(model.id) as? JsonObject
+        val built: MutableMap<String, JsonElement> = old?.toMutableMap() ?: LinkedHashMap()
+        built["name"] = JsonPrimitive(model.name.ifBlank { model.id })
+        if (old == null) {
+            built["capabilities"] = buildJsonObject {
+                put("input", buildJsonArray { add(JsonPrimitive("text")) })
+                put("output", buildJsonArray { add(JsonPrimitive("text")) })
+                put("tools", JsonPrimitive(true))
+            }
+        }
+        models[model.id] = JsonObject(built)
+    }
+    entry["models"] = JsonObject(models)
+    return JsonObject(entry)
+}
+
+private suspend fun storedProviderKey(server: OpenCodeServer, providerID: String): String {
+    val directory = resolveConfigDirectory(server)
+    val root = parseConfig(readConfigBytes(server, directory))
+    val entry = (root["providers"] as? JsonObject)?.get(providerID) as? JsonObject
+        ?: throw OpenCodeClientError(localized(R.string.server_error_provider_missing))
+    return ((entry["settings"] as? JsonObject)?.stringOrNull("apiKey") ?: "").trim().ifEmpty {
+        throw OpenCodeClientError(localized(R.string.server_error_provider_key_missing))
+    }
 }
 
 private suspend fun writeConfigBytes(server: OpenCodeServer, directory: String, bytes: ByteArray) {
@@ -310,7 +382,7 @@ private suspend fun writeConfigBytes(server: OpenCodeServer, directory: String, 
     }
 }
 
-private suspend fun waitForProvider(server: OpenCodeServer, providerID: String) {
+private suspend fun waitForProvider(server: OpenCodeServer, providerID: String, present: Boolean) {
     val clock = dependency(Clock)
     for (attempt in 0 until CONFIG_POLL_ATTEMPTS) {
         if (attempt > 0) clock.sleep(CONFIG_POLL_INTERVAL)
@@ -321,11 +393,11 @@ private suspend fun waitForProvider(server: OpenCodeServer, providerID: String) 
                 retry = RetryPolicy.once,
                 server = server,
             ).data
-            if (providers.any { it.id == providerID }) return
+            if (providers.any { it.id == providerID } == present) return
         } catch (_: OpenCodeClientError) {
         }
     }
-    AppLog.network.notice("custom provider saved but not listed yet")
+    AppLog.network.notice(if (present) "custom provider saved but not listed yet" else "custom provider deleted but still listed")
 }
 
 private fun parseAvailableModels(body: ByteArray): List<OpenCodeAvailableProviderModel> {

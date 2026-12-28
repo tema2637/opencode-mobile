@@ -217,6 +217,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP simple n’est autorisé que pour les adresses locales ou de réseau privé.</string>
     <string name="settings_connections_custom_key_required">Saisissez une clé API.</string>
     <string name="settings_connections_custom_key_invalid">La clé API contient des caractères non autorisés.</string>
+    <string name="settings_connections_custom_edit_provider">Modifier le fournisseur</string>
+    <string name="settings_connections_custom_edit_description">Modifiez ce fournisseur compatible OpenAI. Il est enregistré dans opencode.json sur le serveur.</string>
+    <string name="settings_connections_custom_save_changes">Enregistrer les modifications</string>
+    <string name="settings_connections_custom_delete">Supprimer le fournisseur</string>
+    <string name="settings_connections_custom_delete_title">Supprimer %1$s ?</string>
+    <string name="settings_connections_custom_delete_message">Le fournisseur est supprimé d\'opencode.json sur le serveur et ses modèles ne sont plus disponibles.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Laissez vide pour garder la clé actuelle</string>
     <!-- Shared values -->
     <string name="settings_value_on">Activé</string>
     <string name="settings_value_off">Désactivé</string>

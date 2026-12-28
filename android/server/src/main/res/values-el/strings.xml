@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Ο πάροχος επέστρεψε μοντέλα σε μη αναμενόμενη μορφή.</string>
     <string name="server_error_provider_models_unauthorized">Ο πάροχος απέρριψε το API κλειδί.</string>
     <string name="server_error_insecure_url">Το απλό HTTP δεν επιτρέπεται για αυτή τη διεύθυνση.</string>
+    <string name="server_error_provider_missing">Αυτός ο πάροχος δεν υπάρχει πλέον στο opencode.json.</string>
+    <string name="server_error_provider_key_missing">Αυτός ο πάροχος δεν έχει αποθηκευμένο API κλειδί. Εισάγετε ένα για να συνεχίσετε.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Εισαγάγετε έγκυρο URL διακομιστή HTTP ή HTTPS.</string>

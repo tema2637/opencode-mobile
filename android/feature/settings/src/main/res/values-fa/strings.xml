@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP ساده فقط برای آدرس‌های محلی یا شبکه خصوصی مجاز است.</string>
     <string name="settings_connections_custom_key_required">کلید API را وارد کنید.</string>
     <string name="settings_connections_custom_key_invalid">کلید API نویسه‌های غیرمجاز دارد.</string>
+    <string name="settings_connections_custom_edit_provider">ویرایش ارائه‌دهنده</string>
+    <string name="settings_connections_custom_edit_description">این ارائه‌دهنده سازگار با OpenAI را ویرایش کنید. در opencode.json روی سرور ذخیره می‌شود.</string>
+    <string name="settings_connections_custom_save_changes">ذخیره تغییرات</string>
+    <string name="settings_connections_custom_delete">حذف ارائه‌دهنده</string>
+    <string name="settings_connections_custom_delete_title">حذف %1$s؟</string>
+    <string name="settings_connections_custom_delete_message">این ارائه‌دهنده از opencode.json روی سرور حذف می‌شود و مدل‌هایش دیگر در دسترس نخواهند بود.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">برای نگه داشتن کلید فعلی خالی بگذارید</string>
     <!-- Shared values -->
     <string name="settings_value_on">روشن</string>
     <string name="settings_value_off">خاموش</string>

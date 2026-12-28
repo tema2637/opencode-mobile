@@ -147,6 +147,8 @@
     <string name="server_error_provider_models_invalid">أعاد الموفر النماذج بتنسيق غير متوقع.</string>
     <string name="server_error_provider_models_unauthorized">رفض الموفر مفتاح API.</string>
     <string name="server_error_insecure_url">لا يُسمح بـ HTTP غير المشفر لهذا العنوان.</string>
+    <string name="server_error_provider_missing">هذا الموفر لم يعد موجودًا في opencode.json.</string>
+    <string name="server_error_provider_key_missing">لا يوجد مفتاح API محفوظ لهذا الموفر. أدخل مفتاحًا للمتابعة.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">أدخل عنوان URL صالحًا لخادم HTTP أو HTTPS.</string>

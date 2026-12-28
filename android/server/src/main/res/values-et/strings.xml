@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Pakkuja tagastas mudelid ootamatus vormingus.</string>
     <string name="server_error_provider_models_unauthorized">Pakkuja lükkas API klahvi tagasi.</string>
     <string name="server_error_insecure_url">Selle aadressi puhul ei ole tavaline HTTP lubatud.</string>
+    <string name="server_error_provider_missing">Seda pakkujat enam opencode.jsonis ei ole.</string>
+    <string name="server_error_provider_key_missing">Sellel pakkujal pole salvestatud API klahvi. Jätkamiseks sisesta klahv.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Sisesta kehtiv serveri HTTP- või HTTPS-URL.</string>

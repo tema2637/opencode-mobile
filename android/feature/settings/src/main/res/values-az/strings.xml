@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Sadə HTTP yalnız lokal və ya daxili şəbəkə ünvanları üçün icazəlidir.</string>
     <string name="settings_connections_custom_key_required">API açarı daxil edin.</string>
     <string name="settings_connections_custom_key_invalid">API açarında icazə verilməyən simvollar var.</string>
+    <string name="settings_connections_custom_edit_provider">Provayderi redaktə et</string>
+    <string name="settings_connections_custom_edit_description">Bu OpenAI-uyğun provayderi redaktə edin. O, serverdəki opencode.json faylına saxlanılır.</string>
+    <string name="settings_connections_custom_save_changes">Dəyişiklikləri saxla</string>
+    <string name="settings_connections_custom_delete">Provayderi sil</string>
+    <string name="settings_connections_custom_delete_title">%1$s silinsin?</string>
+    <string name="settings_connections_custom_delete_message">Provayder serverdəki opencode.json faylından silinir və modelləri artıq əlçatan olmur.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Cari açarı saxlamaq üçün boş buraxın</string>
     <!-- Shared values -->
     <string name="settings_value_on">Aktivdir</string>
     <string name="settings_value_off">Söndürülüb</string>

@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Oskyddad HTTP går bara att använda för lokala eller privata nätverksadresser.</string>
     <string name="settings_connections_custom_key_required">Ange en API-nyckel.</string>
     <string name="settings_connections_custom_key_invalid">API-nyckeln innehåller tecken som inte är tillåtna.</string>
+    <string name="settings_connections_custom_edit_provider">Redigera leverantör</string>
+    <string name="settings_connections_custom_edit_description">Redigera den här OpenAI-kompatibla leverantören. Den sparas i opencode.json på servern.</string>
+    <string name="settings_connections_custom_save_changes">Spara ändringar</string>
+    <string name="settings_connections_custom_delete">Ta bort leverantör</string>
+    <string name="settings_connections_custom_delete_title">Ta bort %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Leverantören tas bort från opencode.json på servern och dess modeller är inte längre tillgängliga.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Lämna tomt för att behålla nuvarande nyckel</string>
     <!-- Shared values -->
     <string name="settings_value_on">På</string>
     <string name="settings_value_off">Av</string>

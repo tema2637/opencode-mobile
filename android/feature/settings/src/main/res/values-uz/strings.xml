@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Oddiy HTTP faqat lokal yoki xususiy tarmoq manzillari uchun ruxsat etilgan.</string>
     <string name="settings_connections_custom_key_required">API kalitini kiriting.</string>
     <string name="settings_connections_custom_key_invalid">API kalitida ruxsat etilmagan belgilar bor.</string>
+    <string name="settings_connections_custom_edit_provider">Provayderni tahrirlash</string>
+    <string name="settings_connections_custom_edit_description">OpenAI bilan mos bu provayderni tahrirlang. U serverdagi opencode.json fayliga saqlanadi.</string>
+    <string name="settings_connections_custom_save_changes">O‘zgarishlarni saqlash</string>
+    <string name="settings_connections_custom_delete">Provayderni o‘chirish</string>
+    <string name="settings_connections_custom_delete_title">%1$s o‘chirilsinmi?</string>
+    <string name="settings_connections_custom_delete_message">Provayder serverdagi opencode.json faylidan olib tashlanadi va uning modellari endi mavjud bo‘lmaydi.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Joriy kalitni saqlab qolish uchun bo‘sh qoldiring</string>
     <!-- Shared values -->
     <string name="settings_value_on">Yoqilgan</string>
     <string name="settings_value_off">O‘chirilgan</string>

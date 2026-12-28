@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Энгийн HTTP-г зөвхөн локал эсвэл дотоод сүлжээний хаягт ашиглахыг зөвшөөрнө.</string>
     <string name="settings_connections_custom_key_required">API түлхүүр оруулна уу.</string>
     <string name="settings_connections_custom_key_invalid">API түлхүүрт зөвшөөрөхгүй тэмдэгт байна.</string>
+    <string name="settings_connections_custom_edit_provider">Үйлчилгээ үзүүлэгчийг засах</string>
+    <string name="settings_connections_custom_edit_description">OpenAI-тэй нийцтэй энэ үйлчилгээ үзүүлэгчийг засах. Сервер дээрх opencode.json файлд хадгална.</string>
+    <string name="settings_connections_custom_save_changes">Өөрчлөлтийг хадгалах</string>
+    <string name="settings_connections_custom_delete">Үйлчилгээ үзүүлэгчийг устгах</string>
+    <string name="settings_connections_custom_delete_title">%1$s-г устгах уу?</string>
+    <string name="settings_connections_custom_delete_message">Үйлчилгээ үзүүлэгч нь сервер дээрх opencode.json файлаас устгагдсан бөгөөд түүний загварууд боломжгүй болно.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Одоогийн түлхүүрийг хадгалж үлдээх бол хоосон орхино уу</string>
     <!-- Shared values -->
     <string name="settings_value_on">Асаалттай</string>
     <string name="settings_value_off">Унтраалттай</string>

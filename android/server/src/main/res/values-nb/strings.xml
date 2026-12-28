@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Leverandøren returnerte modeller i et uventet format.</string>
     <string name="server_error_provider_models_unauthorized">Leverandøren avviste API-nøkkelen.</string>
     <string name="server_error_insecure_url">Vanlig HTTP er ikke tillatt for denne adressen.</string>
+    <string name="server_error_provider_missing">Denne leverandøren er ikke lenger i opencode.json.</string>
+    <string name="server_error_provider_key_missing">Denne leverandøren har ingen lagret API-nøkkel. Angir du en for å fortsette.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriv inn en gyldig HTTP- eller HTTPS-URL til serveren.</string>

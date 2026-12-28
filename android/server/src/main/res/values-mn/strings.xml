@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Үйлчилгээ үзүүлэгч загваруудыг хүлээгдээгүй хэлбэрээр буцаалаа.</string>
     <string name="server_error_provider_models_unauthorized">Үйлчилгээ үзүүлэгч API түлхүүрийг хүлээж аваагүй.</string>
     <string name="server_error_insecure_url">Энэ хаягт энгийн HTTP ашиглахыг зөвшөөрөхгүй.</string>
+    <string name="server_error_provider_missing">Энэ үйлчилгээ үзүүлэгч нь opencode.json файлд байхгүй болсон.</string>
+    <string name="server_error_provider_key_missing">Энэ үйлчилгээ үзүүлэгчид хадгалсан API түлхүүр байхгүй. Үргэлжлүүлэхийн тулд оруулна уу.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Серверийн зөв HTTP эсвэл HTTPS URL оруулна уу.</string>

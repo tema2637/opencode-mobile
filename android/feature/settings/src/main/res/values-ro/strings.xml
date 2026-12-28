@@ -217,6 +217,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP simplu este permis doar pentru adrese locale sau din rețeaua privată.</string>
     <string name="settings_connections_custom_key_required">Introdu o cheie API.</string>
     <string name="settings_connections_custom_key_invalid">Cheia API conține caractere care nu sunt permise.</string>
+    <string name="settings_connections_custom_edit_provider">Editează furnizorul</string>
+    <string name="settings_connections_custom_edit_description">Editează acest furnizor compatibil OpenAI. Este salvat în opencode.json pe server.</string>
+    <string name="settings_connections_custom_save_changes">Salvează modificările</string>
+    <string name="settings_connections_custom_delete">Șterge furnizorul</string>
+    <string name="settings_connections_custom_delete_title">Ștergi %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Furnizorul este eliminat din opencode.json de pe server, iar modelele sale nu mai sunt disponibile.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Lasă gol pentru a păstra cheia actuală</string>
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>
     <string name="settings_value_off">Dezactivat</string>

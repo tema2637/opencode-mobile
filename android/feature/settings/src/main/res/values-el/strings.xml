@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">Το απλό HTTP επιτρέπεται μόνο για διευθύνσεις τοπικού ή ιδιωτικού δικτύου.</string>
     <string name="settings_connections_custom_key_required">Εισαγάγετε API κλειδί.</string>
     <string name="settings_connections_custom_key_invalid">Το API κλειδί περιέχει χαρακτήρες που δεν επιτρέπονται.</string>
+    <string name="settings_connections_custom_edit_provider">Επεξεργασία παρόχου</string>
+    <string name="settings_connections_custom_edit_description">Επεξεργαστείτε αυτόν τον πάροχο συμβατό με OpenAI. Αποθηκεύεται στο opencode.json στον διακομιστή.</string>
+    <string name="settings_connections_custom_save_changes">Αποθήκευση αλλαγών</string>
+    <string name="settings_connections_custom_delete">Διαγραφή παρόχου</string>
+    <string name="settings_connections_custom_delete_title">Διαγραφή %1$s;</string>
+    <string name="settings_connections_custom_delete_message">Ο πάροχος αφαιρείται από το opencode.json στον διακομιστή και τα μοντέλα του δεν είναι πλέον διαθέσιμα.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Αφήστε κενό για να διατηρηθεί το τρέχον κλειδί</string>
     <!-- Shared values -->
     <string name="settings_value_on">Ενεργό</string>
     <string name="settings_value_off">Ανενεργό</string>

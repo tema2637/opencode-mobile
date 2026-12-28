@@ -217,6 +217,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP sin cifrar solo se permite en direcciones locales o de red privada.</string>
     <string name="settings_connections_custom_key_required">Introduce una clave API.</string>
     <string name="settings_connections_custom_key_invalid">La clave API contiene caracteres no permitidos.</string>
+    <string name="settings_connections_custom_edit_provider">Editar proveedor</string>
+    <string name="settings_connections_custom_edit_description">Edita este proveedor compatible con OpenAI. Se guarda en opencode.json en el servidor.</string>
+    <string name="settings_connections_custom_save_changes">Guardar cambios</string>
+    <string name="settings_connections_custom_delete">Eliminar proveedor</string>
+    <string name="settings_connections_custom_delete_title">¿Eliminar %1$s?</string>
+    <string name="settings_connections_custom_delete_message">El proveedor se elimina de opencode.json en el servidor y sus modelos dejan de estar disponibles.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Déjalo en blanco para mantener la clave actual</string>
     <!-- Shared values -->
     <string name="settings_value_on">Activado</string>
     <string name="settings_value_off">Desactivado</string>

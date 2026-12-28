@@ -129,6 +129,8 @@
     <string name="server_error_provider_models_invalid">הספק החזיר מודלים בפורמט לא צפוי.</string>
     <string name="server_error_provider_models_unauthorized">הספק דחה את מפתח ה-API.</string>
     <string name="server_error_insecure_url">אסור להשתמש ב-HTTP לא מוצפן בכתובת הזו.</string>
+    <string name="server_error_provider_missing">הספק הזה כבר לא נמצא ב-opencode.json.</string>
+    <string name="server_error_provider_key_missing">לספק הזה אין מפתח API שמור. הזן מפתח כדי להמשיך.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">הזן כתובת URL תקינה של שרת (HTTP או HTTPS).</string>

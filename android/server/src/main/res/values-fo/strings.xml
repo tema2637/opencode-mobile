@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Veitarin sendi fyrimyndir í óvæntaðum formi.</string>
     <string name="server_error_provider_models_unauthorized">Veitarin góðtók ikki API lykilin.</string>
     <string name="server_error_insecure_url">HTTP uttan kryptering er ikki loyvt fyri hesa adressuna.</string>
+    <string name="server_error_provider_missing">Hesin veitarin er ikki longur í opencode.json.</string>
+    <string name="server_error_provider_key_missing">Hesin veitarin hevur engan goymdan API lykil. Skriva ein at halda fram.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriva eina gilda HTTP- ella HTTPS-URL til ambætaran.</string>

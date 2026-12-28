@@ -129,6 +129,8 @@
     <string name="server_error_provider_models_invalid">El proveïdor ha retornat els models en un format inesperat.</string>
     <string name="server_error_provider_models_unauthorized">El proveïdor ha rebutjat la tecla API.</string>
     <string name="server_error_insecure_url">L\'HTTP sense xifrar no es permet per a aquesta adreça.</string>
+    <string name="server_error_provider_missing">Aquest proveïdor ja no és a opencode.json.</string>
+    <string name="server_error_provider_key_missing">Aquest proveïdor no té cap tecla API desada. Introdueix-ne una per continuar.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdueix un URL de servidor HTTP o HTTPS vàlid.</string>

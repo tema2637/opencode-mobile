@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">De aanbieder gaf modellen in een onverwacht formaat terug.</string>
     <string name="server_error_provider_models_unauthorized">De aanbieder heeft de API-sleutel geweigerd.</string>
     <string name="server_error_insecure_url">Gewone HTTP is niet toegestaan voor dit adres.</string>
+    <string name="server_error_provider_missing">Deze aanbieder staat niet meer in opencode.json.</string>
+    <string name="server_error_provider_key_missing">Deze aanbieder heeft geen opgeslagen API-sleutel. Voer er een in om door te gaan.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Voer een geldige HTTP- of HTTPS-server-URL in.</string>

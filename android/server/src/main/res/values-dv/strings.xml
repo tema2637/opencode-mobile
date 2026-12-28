@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">ޕްރޮވައިޑަރުން މޮޑެލްތައް ފޮނުވީ އުންމީދާ ޚިލާފު ފޯމެޓެއްގައި.</string>
     <string name="server_error_provider_models_unauthorized">ޕްރޮވައިޑަރުން API ކީ ޤަބޫލެއް ނުކުރި.</string>
     <string name="server_error_insecure_url">މި އެޑްރެސްއަށް ޕްލޭން HTTP އެހުއްދައެއް ނުވޭ.</string>
+    <string name="server_error_provider_missing">މި ޕްރޮވައިޑަރ އެކަން opencode.json ގައެއް ނެތް.</string>
+    <string name="server_error_provider_key_missing">މި ޕްރޮވައިޑަރުގައި ރައްކާކުރެވިފައިވާ API ކީއެއް ނެތް. ކުރިއަށް ދިޔުމަށް އެއް ލިޔެލާ.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ރަނގަޅު HTTP ނުވަތަ HTTPS ސަރވަރ URL އެއް ޖަހާ.</string>

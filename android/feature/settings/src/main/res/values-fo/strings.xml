@@ -213,6 +213,13 @@
     <string name="settings_connections_custom_url_insecure">HTTP uttan kryptering er bert loyvt fyri lokalar ella privatar netadressur.</string>
     <string name="settings_connections_custom_key_required">Skriva ein API lykil.</string>
     <string name="settings_connections_custom_key_invalid">API lykilin hevur tekn, sum ikki eru loyvd.</string>
+    <string name="settings_connections_custom_edit_provider">Rætta veitara</string>
+    <string name="settings_connections_custom_edit_description">Rætta henda OpenAI-samsvarandi veitara. Hann verður goymdur í opencode.json á ambætaranum.</string>
+    <string name="settings_connections_custom_save_changes">Goym broytingar</string>
+    <string name="settings_connections_custom_delete">Strika veitara</string>
+    <string name="settings_connections_custom_delete_title">Strika %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Veitarin verður fjernaður úr opencode.json á ambætaranum, og modellini hjá honum eru ikki longur tøk.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Lat tómt fyri at varðveita núverandi lykil</string>
     <!-- Shared values -->
     <string name="settings_value_on">Tendrað</string>
     <string name="settings_value_off">Sløkt</string>

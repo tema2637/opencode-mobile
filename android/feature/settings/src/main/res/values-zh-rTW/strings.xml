@@ -209,6 +209,13 @@
     <string name="settings_connections_custom_url_insecure">只有本機或私人網路位址才允許使用一般 HTTP。</string>
     <string name="settings_connections_custom_key_required">請輸入 API 金鑰。</string>
     <string name="settings_connections_custom_key_invalid">API 金鑰含有不允許的字元。</string>
+    <string name="settings_connections_custom_edit_provider">編輯提供者</string>
+    <string name="settings_connections_custom_edit_description">編輯這個與 OpenAI 相容的提供者。設定會儲存到伺服器上的 opencode.json。</string>
+    <string name="settings_connections_custom_save_changes">儲存變更</string>
+    <string name="settings_connections_custom_delete">刪除提供者</string>
+    <string name="settings_connections_custom_delete_title">刪除 %1$s？</string>
+    <string name="settings_connections_custom_delete_message">這個提供者會從伺服器上的 opencode.json 移除，其模型也將不再可用。</string>
+    <string name="settings_connections_custom_key_keep_placeholder">留空以保留目前的金鑰</string>
     <!-- Shared values -->
     <string name="settings_value_on">開啟</string>
     <string name="settings_value_off">關閉</string>

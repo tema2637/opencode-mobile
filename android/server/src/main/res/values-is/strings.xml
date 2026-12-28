@@ -123,6 +123,8 @@
     <string name="server_error_provider_models_invalid">Þjónustuveitandinn skilaði fyrirmyndum á óvæntu sniði.</string>
     <string name="server_error_provider_models_unauthorized">Þjónustuveitandinn hafnaði API lyklinum.</string>
     <string name="server_error_insecure_url">Ekki er leyfilegt að nota HTTP án dulkóðunar fyrir þetta heimilisfang.</string>
+    <string name="server_error_provider_missing">Þessi þjónustuveita er ekki lengur í opencode.json.</string>
+    <string name="server_error_provider_key_missing">Þessi þjónustuveita er ekki með vistaðan API lykil. Sláðu inn einn til að halda áfram.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Sláðu inn gilt HTTP- eða HTTPS-veffang netþjóns.</string>

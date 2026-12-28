@@ -129,6 +129,8 @@
     <string name="server_error_provider_models_invalid">El proveedor devolvió los modelos en un formato inesperado.</string>
     <string name="server_error_provider_models_unauthorized">El proveedor rechazó la clave API.</string>
     <string name="server_error_insecure_url">No se permite HTTP sin cifrar para esta dirección.</string>
+    <string name="server_error_provider_missing">Este proveedor ya no está en opencode.json.</string>
+    <string name="server_error_provider_key_missing">Este proveedor no tiene ninguna clave API guardada. Introduce una para continuar.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introduce una URL de servidor HTTP o HTTPS válida.</string>
