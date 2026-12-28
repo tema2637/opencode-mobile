@@ -286,7 +286,7 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
     val context = LocalTranscriptRowContext.current
     val tools = remember(items) { InlineToolRow.flattened(items) }
     val disclosure = context.disclosure
-    val groupStartsOpen = disclosure.verbosity != TranscriptVerbosity.Low || tools.any { it is OpenCodeTranscriptItem.Reasoning }
+    val groupStartsOpen = disclosure.verbosity != TranscriptVerbosity.Low
     val images = entry.toolImageAttachments
     val header = InlineToolGroupHeader(tools)
     val rows = InlineToolRow.rows(tools)

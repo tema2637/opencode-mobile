@@ -81,9 +81,8 @@ data class InlineToolRow(
     val repeatCount: Int?
         get() = ((kind as? Kind.Tool)?.call?.metadata?.get(REPEAT_COUNT) as? OpenCodeJSONValue.Number)?.value?.toInt()
 
-    /** Whether the row starts with its detail open at [verbosity]: thoughts always, shell output and file changes at High. */
+    /** Whether the row starts with its detail open at [verbosity]: shell output and file changes at High; thoughts stay closed. */
     fun startsOpen(verbosity: TranscriptVerbosity): Boolean = when (kind) {
-        is Kind.Thought -> true
         is Kind.Tool -> {
             val call = kind.call
             verbosity == TranscriptVerbosity.High && (if (call.isShell) {
@@ -92,7 +91,7 @@ data class InlineToolRow(
                 call.isEdit && (call.fileChanges.any { it.patch != null } || call.input.obj?.get("oldString") != null || call.name == "write" || call.error != null)
             })
         }
-        is Kind.Reads, is Kind.Notice -> false
+        is Kind.Thought, is Kind.Reads, is Kind.Notice -> false
     }
 
     companion object {
