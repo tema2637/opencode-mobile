@@ -52,8 +52,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imeAnimationTarget
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -98,7 +98,13 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -156,11 +162,10 @@ fun AppearanceSettingsView(store: SettingsStore) {
                 },
             ) {
                 val swatch = @Composable {
-                    ThemeSwatchTile(
+                    ThemePreviewTile(
                         rememberThemeDefinition(appTheme),
                         isDark = isDark,
-                        size = ThemeSwatchTile.Size.Compact,
-                        cardBackground = OpenCodeTheme.colors.groupedCard,
+                        size = ThemePreviewTile.Size.Compact,
                     )
                 }
                 if (isAccessibilitySize()) {
@@ -209,35 +214,16 @@ fun AppearanceSettingsView(store: SettingsStore) {
     }
 }
 
-/** One Style pack row: a miniature preview of its backdrop and card, the name, and its summary. */
+/** One Style pack row: a miniature window in the style's backdrop and card, the name, and its summary. */
 @Composable
 private fun AppearanceStyleRow(style: AppearanceStyle, isSelected: Boolean, onClick: () -> Unit) {
     val colors = OpenCodeTheme.colors
-    val tokens = OpenCodeStyleTokens.resolve(style, colors)
-    val previewShape = RoundedCornerShape(OpenCodeRadius.sm)
-    val chipShape = RoundedCornerShape(OpenCodeRadius.xs)
     SettingsRowFrame(
         Modifier.semantics { selected = isSelected },
         onClick = onClick,
         role = Role.RadioButton,
     ) {
-        Box(
-            Modifier
-                .size(width = 46.dp, height = 34.dp)
-                .openCodeStyleBackdrop(style, colors, previewShape)
-                .border(0.5.dp, colors.border, previewShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Box(
-                Modifier
-                    .padding(horizontal = 9.dp)
-                    .fillMaxWidth()
-                    .height(9.dp)
-                    .clip(chipShape)
-                    .background(tokens.cardFill)
-                    .border(0.5.dp, tokens.borderBrush, chipShape),
-            )
-        }
+        AppearanceStylePreview(style)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(style.title, style = SettingsText.title, color = colors.text)
             Text(
@@ -258,6 +244,56 @@ private fun AppearanceStyleRow(style: AppearanceStyle, isSelected: Boolean, onCl
             }
             MotionPresence(isOpen = isSelected) {
                 OpenCodeIcon(SFSymbol.CheckmarkCircleFill, contentDescription = null, size = 22.dp, tint = colors.selection)
+            }
+        }
+    }
+}
+
+/** A miniature window in a style pack's own backdrop, card, bubble and radii. */
+@Composable
+private fun AppearanceStylePreview(style: AppearanceStyle) {
+    val colors = OpenCodeTheme.colors
+    val tokens = OpenCodeStyleTokens.resolve(style, colors)
+    val frameShape = RoundedCornerShape(8.dp)
+    val cardShape = RoundedCornerShape(tokens.cardCorner * 0.32f)
+    val bubbleShape = RoundedCornerShape(tokens.bubbleRadiusScale * 1.6f)
+    val barShape = RoundedCornerShape(1.dp)
+    Box(
+        Modifier
+            .size(width = 56.dp, height = 40.dp)
+            .openCodeStyleBackdrop(style, colors, frameShape)
+            .border(1.dp, colors.border, frameShape)
+            .padding(horizontal = 7.dp, vertical = 7.dp)
+            .clearAndSetSemantics {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .clip(cardShape)
+                .background(tokens.cardFill)
+                .border(1.dp, tokens.borderBrush, cardShape)
+                .padding(horizontal = 5.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.width(11.dp).height(2.dp).clip(barShape).background(colors.text.copy(alpha = 0.78f)))
+                Box(
+                    Modifier
+                        .width(12.dp)
+                        .height(5.dp)
+                        .clip(bubbleShape)
+                        .background(tokens.bubbleFill)
+                        .then(if (tokens.bubbleOutline) Modifier.border(0.5.dp, tokens.borderBrush, bubbleShape) else Modifier),
+                )
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                Box(Modifier.width(8.dp).height(2.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.55f)))
+                Box(Modifier.width(5.dp).height(2.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.30f)))
             }
         }
     }
@@ -537,7 +573,7 @@ private fun ThemeOptionRow(
         onClick = onClick,
         role = Role.RadioButton,
     ) {
-        ThemeSwatchTile(definition, isDark, ThemeSwatchTile.Size.Regular, cardBackground = OpenCodeTheme.colors.groupedCard)
+        ThemePreviewTile(definition, isDark, ThemePreviewTile.Size.Regular)
         Text(
             theme.title,
             style = SettingsText.title.copy(fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal),
@@ -560,51 +596,119 @@ private fun ThemeOptionRow(
     }
 }
 
-/** The three overlapping palette dots (canvas, accent, syntax) with card knockout rings. */
-object ThemeSwatchTile {
-    enum class Size(val dotSize: Dp, val step: Dp, val frameHeight: Dp) {
-        Regular(13.dp, 8.5.dp, 29.dp),
-        Compact(10.5.dp, 7.dp, 24.dp),
+/** A miniature transcript window in a theme's palette: canvas, bubble, prose, accent and code band. */
+object ThemePreviewTile {
+    enum class Size(val width: Dp, val height: Dp, val corner: Dp) {
+        Regular(56.dp, 40.dp, 8.dp),
+        Compact(44.dp, 32.dp, 6.dp),
     }
 }
 
 @Composable
-fun ThemeSwatchTile(
+fun ThemePreviewTile(
     definition: ThemeDefinition,
     isDark: Boolean,
-    size: ThemeSwatchTile.Size = ThemeSwatchTile.Size.Regular,
-    cardBackground: Color = Color.Transparent,
+    size: ThemePreviewTile.Size = ThemePreviewTile.Size.Regular,
+    modifier: Modifier = Modifier,
 ) {
     val variant = definition.variant(isDark)
-    val knockout = if (cardBackground == Color.Transparent) variant.swatchCanvas.color else cardBackground
-    val dots = listOf(
-        Triple(variant.swatchCanvas.color, variant.swatchRing.color.copy(alpha = 0.95f), 1.dp),
-        Triple(variant.swatchAccent.color, variant.swatchRing.color.copy(alpha = 0.35f), 0.5.dp),
-        Triple(variant.syntaxKeyword.color, variant.swatchRing.color.copy(alpha = 0.35f), 0.5.dp),
-    )
-    Box(
-        Modifier.width(size.dotSize + size.step * 2).height(size.frameHeight).clearAndSetSemantics {},
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        dots.forEachIndexed { index, (fill, ring, ringWidth) ->
-            Box(
-                Modifier
-                    .offset(x = size.step * index - 1.5.dp)
-                    .zIndex(index.toFloat())
-                    .size(size.dotSize + 3.dp)
-                    .clip(CircleShape)
-                    .background(knockout),
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(
-                    Modifier
-                        .size(size.dotSize)
-                        .clip(CircleShape)
-                        .background(fill)
-                        .border(ringWidth, ring, CircleShape),
+    val outline = variant.swatchRing.color
+    val canvas = variant.canvas.color
+    val body = variant.bodyText.color
+    val bubble = variant.userBubble.color
+    val band = variant.codeBand.color
+    val border = variant.border.color
+    val keyword = variant.syntaxKeyword.color
+    val string = variant.syntaxString.color
+    val type = variant.syntaxType.color
+    val accent = variant.swatchAccent.color
+    val tileWidth = size.width
+    val tileHeight = size.height
+    val corner = with(LocalDensity.current) { size.corner.toPx() }
+    Canvas(modifier.size(tileWidth, tileHeight).clearAndSetSemantics {}) {
+        val w = this.size.width
+        val h = this.size.height
+        val s = h / 40f
+        val radius = CornerRadius(corner, corner)
+        val window = Path().apply { addRoundRect(RoundRect(0f, 0f, w, h, radius)) }
+        val pad = 5f * s
+        val lineHeight = 2.5f * s
+        val lineRadius = CornerRadius(lineHeight / 2f, lineHeight / 2f)
+        clipPath(window) {
+            drawRect(canvas)
+            val bubbleWidth = w * 0.44f
+            val bubbleHeight = 5f * s
+            drawRoundRect(
+                color = bubble,
+                topLeft = Offset(w - pad - bubbleWidth, pad),
+                size = Size(bubbleWidth, bubbleHeight),
+                cornerRadius = CornerRadius(2f * s, 2f * s),
+            )
+            val firstLine = pad + bubbleHeight + 3.5f * s
+            drawRoundRect(
+                color = body.copy(alpha = body.alpha * 0.82f),
+                topLeft = Offset(pad, firstLine),
+                size = Size(w * 0.46f, lineHeight),
+                cornerRadius = lineRadius,
+            )
+            val dot = 3.5f * s
+            drawCircle(
+                color = accent,
+                radius = dot / 2f,
+                center = Offset(w - pad - dot / 2f, firstLine + lineHeight / 2f),
+            )
+            val secondLine = firstLine + lineHeight + 2.5f * s
+            val keywordWidth = w * 0.14f
+            drawRoundRect(
+                color = keyword,
+                topLeft = Offset(pad, secondLine),
+                size = Size(keywordWidth, lineHeight),
+                cornerRadius = lineRadius,
+            )
+            drawRoundRect(
+                color = body.copy(alpha = body.alpha * 0.82f),
+                topLeft = Offset(pad + keywordWidth + 2f * s, secondLine),
+                size = Size(w * 0.26f, lineHeight),
+                cornerRadius = lineRadius,
+            )
+            val bandTop = secondLine + lineHeight + 4f * s
+            val bandWidth = w - pad * 2f
+            val bandHeight = h - pad - bandTop
+            val bandRadius = CornerRadius(3f * s, 3f * s)
+            drawRoundRect(
+                color = band,
+                topLeft = Offset(pad, bandTop),
+                size = Size(bandWidth, bandHeight),
+                cornerRadius = bandRadius,
+            )
+            drawRoundRect(
+                color = border,
+                topLeft = Offset(pad + 0.25f * s, bandTop + 0.25f * s),
+                size = Size(bandWidth - 0.5f * s, bandHeight - 0.5f * s),
+                cornerRadius = bandRadius,
+                style = Stroke(width = 0.5f * s),
+            )
+            val tokenHeight = 2.5f * s
+            val tokenTop = bandTop + (bandHeight - tokenHeight) / 2f
+            var x = pad + 4f * s
+            for ((color, fraction) in listOf(keyword to 0.18f, string to 0.22f, type to 0.16f)) {
+                val tokenWidth = w * fraction
+                drawRoundRect(
+                    color = color,
+                    topLeft = Offset(x, tokenTop),
+                    size = Size(tokenWidth, tokenHeight),
+                    cornerRadius = CornerRadius(tokenHeight / 2f, tokenHeight / 2f),
                 )
+                x += tokenWidth + 2f * s
             }
         }
+        drawRoundRect(
+            color = outline.copy(alpha = outline.alpha * 0.9f),
+            topLeft = Offset(0.5f * s, 0.5f * s),
+            size = Size(w - 1f * s, h - 1f * s),
+            cornerRadius = CornerRadius(corner - 0.5f * s, corner - 0.5f * s),
+            style = Stroke(width = 1f * s),
+        )
     }
 }
 
