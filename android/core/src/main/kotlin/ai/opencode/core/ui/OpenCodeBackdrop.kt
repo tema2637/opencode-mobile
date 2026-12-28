@@ -103,7 +103,7 @@ fun Modifier.openCodeBackdrop(): Modifier {
 fun Modifier.openCodeStyleBackdrop(style: AppearanceStyle, colors: OpenCodeColors, shape: Shape): Modifier {
     val cache = remember { BackdropCache() }
     val shader = if (colors.isDark && style.hasBackdrop) remember(style) { BackdropShader(style) } else null
-    return Modifier.clip(shape).drawBehind {
+    return clip(shape).drawBehind {
         drawBackdropLayers(cache.layers(style, colors, size.width, size.height, BACKDROP_REST_PHASE))
         shader?.draw(this, style, colors, BACKDROP_REST_PHASE)
     }
