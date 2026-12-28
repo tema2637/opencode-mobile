@@ -55,7 +55,7 @@ enum class AppearanceStyle(
     /** True for styles that paint more than the flat canvas colour. */
     val hasBackdrop: Boolean get() = this != Classic
 
-    /** True when the backdrop drifts on its own (Calm motion and Reduce Motion keep it still). */
+    /** True when the light backdrop drifts on its own; dark backdrops drift for every style (Calm motion and Reduce Motion keep it still). */
     val ambientDrift: Boolean get() = this == Aurora || this == Neon
 
     companion object {

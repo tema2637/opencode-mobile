@@ -4,6 +4,7 @@ import ai.opencode.core.motion.AmbientClock
 import ai.opencode.core.motion.MotionProfile
 import ai.opencode.core.motion.rememberMotionProfile
 import ai.opencode.core.motion.rememberReduceMotion
+import android.graphics.RuntimeShader
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
@@ -16,8 +17,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.Dp
@@ -50,9 +53,10 @@ private const val BACKDROP_FRAME_NANOS = 33_000_000L
 val LocalOpenCodeBackdropPaused = compositionLocalOf { false }
 
 /**
- * Paints the window canvas: the theme's flat canvas, plus the selected [AppearanceStyle]'s ambient
- * light. Aurora and Neon drift slowly unless Reduce Motion is on, the motion profile is Calm, the
- * window is not in front, or [LocalOpenCodeBackdropPaused] is set.
+ * Paints the window canvas: the theme's flat canvas, the selected [AppearanceStyle]'s ambient
+ * light, and on dark themes its AGSL line backdrop. Every dark backdrop drifts slowly; in light
+ * themes only Aurora and Neon drift. Drift holds still when Reduce Motion is on, the motion profile
+ * is Calm, the window is not in front, or [LocalOpenCodeBackdropPaused] is set.
  *
  * The phase is read only in the draw phase, so the drift invalidates the draw phase instead of
  * recomposing the screen around it, and it steps at ~30 fps on the frame clock.
@@ -65,7 +69,7 @@ fun Modifier.openCodeBackdrop(): Modifier {
     val profile = rememberMotionProfile()
     val paused = LocalOpenCodeBackdropPaused.current
     if (!style.hasBackdrop) return Modifier.drawBehind { drawRect(colors.canvas) }
-    val drift = style.ambientDrift && !reduceMotion && profile != MotionProfile.Calm && !paused
+    val drift = (style.ambientDrift || colors.isDark) && !reduceMotion && profile != MotionProfile.Calm && !paused
     val phase = remember { mutableFloatStateOf(BACKDROP_REST_PHASE) }
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
@@ -86,23 +90,81 @@ fun Modifier.openCodeBackdrop(): Modifier {
         }
     }
     val cache = remember { BackdropCache() }
+    val shader = if (colors.isDark) remember(style) { BackdropShader(style) } else null
     return Modifier.drawBehind {
-        drawBackdropLayers(cache.layers(style, colors, size.width, size.height, phase.floatValue))
+        val currentPhase = phase.floatValue
+        drawBackdropLayers(cache.layers(style, colors, size.width, size.height, currentPhase))
+        shader?.draw(this, style, colors, currentPhase)
     }
 }
 
 /** The same backdrop for a fixed [style] and palette, for style previews. */
-fun Modifier.openCodeStyleBackdrop(style: AppearanceStyle, colors: OpenCodeColors, shape: Shape): Modifier =
-    clip(shape).drawBehind { drawOpenCodeStyleBackdrop(style, colors, phase = 0.125f) }
-
-/** Draws the style's ambient light over the canvas colour. [phase] in `0..1` moves the blooms. */
-fun DrawScope.drawOpenCodeStyleBackdrop(
-    style: AppearanceStyle,
-    colors: OpenCodeColors,
-    phase: Float = 0.125f,
-) {
-    drawBackdropLayers(buildBackdropLayers(style, colors, size.width, size.height, phase))
+@Composable
+fun Modifier.openCodeStyleBackdrop(style: AppearanceStyle, colors: OpenCodeColors, shape: Shape): Modifier {
+    val cache = remember { BackdropCache() }
+    val shader = if (colors.isDark && style.hasBackdrop) remember(style) { BackdropShader(style) } else null
+    return Modifier.clip(shape).drawBehind {
+        drawBackdropLayers(cache.layers(style, colors, size.width, size.height, BACKDROP_REST_PHASE))
+        shader?.draw(this, style, colors, BACKDROP_REST_PHASE)
+    }
 }
+
+/**
+ * One compiled AGSL line backdrop, owned by a single draw site because its uniforms are mutated
+ * in the draw phase. A shader the device rejects leaves the bloom layers alone.
+ */
+private class BackdropShader(style: AppearanceStyle) {
+    private val shader: RuntimeShader? = try {
+        RuntimeShader(OpenCodeBackdropShaders.source(style))
+    } catch (_: RuntimeException) {
+        null
+    }
+    private val shaderBrush: ShaderBrush? = shader?.let { ShaderBrush(it) }
+
+    fun draw(scope: DrawScope, style: AppearanceStyle, colors: OpenCodeColors, phase: Float) {
+        val runtime = shader ?: return
+        val brush = shaderBrush ?: return
+        val palette = backdropPalette(colors)
+        val ink = if (style == AppearanceStyle.Terminal) colors.accent else palette.primary
+        val hot = hotColor(ink)
+        runtime.setFloatUniform("uRes", scope.size.width, scope.size.height, scope.density, phase)
+        runtime.setFloatUniform("uColA", ink.red, ink.green, ink.blue, 1f)
+        runtime.setFloatUniform("uColB", palette.secondary.red, palette.secondary.green, palette.secondary.blue, 1f)
+        runtime.setFloatUniform("uColC", palette.tertiary.red, palette.tertiary.green, palette.tertiary.blue, 1f)
+        runtime.setFloatUniform("uColD", hot.red, hot.green, hot.blue, 1f)
+        runtime.setFloatUniform("uParams", if (colors.highContrast) 0.6f else 1f, 0f, 0f, 0f)
+        scope.drawRect(brush, blendMode = BlendMode.Plus)
+    }
+}
+
+private class BackdropPalette(val primary: Color, val secondary: Color, val tertiary: Color)
+
+private fun backdropPalette(colors: OpenCodeColors): BackdropPalette {
+    val link = colors.link
+    val keyword = colors.variant.syntaxKeyword.color
+    val syntaxString = colors.variant.syntaxString.color
+    // Palettes whose accent is a near-neutral (OpenCode's #DBDBDB) would bloom grey fog; the
+    // link and keyword tokens carry the hue instead.
+    val primary = if (colors.accent.chroma() >= 0.16f) colors.accent else if (link.chroma() >= keyword.chroma()) link else keyword
+    val secondary = when {
+        link != primary && link.chroma() >= 0.08f -> link
+        keyword != primary -> keyword
+        else -> colors.accent
+    }
+    val tertiary = when {
+        syntaxString != primary && syntaxString != secondary -> syntaxString
+        keyword != primary && keyword != secondary -> keyword
+        else -> colors.variant.syntaxType.color
+    }
+    return BackdropPalette(primary, secondary, tertiary)
+}
+
+private fun hotColor(color: Color): Color = Color(
+    red = 0.72f + 0.28f * color.red,
+    green = 0.72f + 0.28f * color.green,
+    blue = 0.72f + 0.28f * color.blue,
+    alpha = 1f,
+)
 
 /** One painted part of the backdrop, already positioned in the draw area's pixels. */
 private sealed interface BackdropLayer {
@@ -165,16 +227,10 @@ private fun buildBackdropLayers(
     if (!style.hasBackdrop || width <= 0f || height <= 0f) return layers
     val reach = max(width, height)
     val dark = colors.isDark
-    val link = colors.link
     val keyword = colors.variant.syntaxKeyword.color
-    // Palettes whose accent is a near-neutral (OpenCode's #DBDBDB) would bloom grey fog; the
-    // link and keyword tokens carry the hue instead.
-    val primary = if (colors.accent.chroma() >= 0.16f) colors.accent else if (link.chroma() >= keyword.chroma()) link else keyword
-    val secondary = when {
-        link != primary && link.chroma() >= 0.08f -> link
-        keyword != primary -> keyword
-        else -> colors.accent
-    }
+    val palette = backdropPalette(colors)
+    val primary = palette.primary
+    val secondary = palette.secondary
     val angle = phase * 2f * PI.toFloat()
     val dx = sin(angle) * 0.06f
     val dy = cos(angle) * 0.045f
@@ -209,7 +265,7 @@ private fun buildBackdropLayers(
     when (style) {
         AppearanceStyle.Classic -> Unit
         AppearanceStyle.Aurora -> {
-            val strength = if (dark) 1f else 0.72f
+            val strength = if (dark) 0.55f else 0.72f
             bloom(primary, 0.24f * strength, 0.88f + dx, 0.06f + dy, 0.78f)
             bloom(secondary, 0.15f * strength, 0.06f - dx, 0.80f - dy, 0.70f)
             if (keyword != primary && keyword != secondary) {
@@ -237,8 +293,8 @@ private fun buildBackdropLayers(
                 width = width,
                 height = height,
             )
-            bloom(primary, if (dark) 0.10f else 0.06f, 0.94f, -0.02f, 0.62f)
-            bloom(secondary, if (dark) 0.07f else 0.04f, 0.04f, 1.02f, 0.55f)
+            bloom(primary, if (dark) 0.055f else 0.06f, 0.94f, -0.02f, 0.62f)
+            bloom(secondary, if (dark) 0.039f else 0.04f, 0.04f, 1.02f, 0.55f)
         }
         AppearanceStyle.Terminal -> {
             val fadeHeight = height * 0.34f
@@ -253,7 +309,7 @@ private fun buildBackdropLayers(
             if (line.alpha > 0f) layers += BackdropLayer.Rules(line, 28.dp)
         }
         AppearanceStyle.Neon -> {
-            val strength = if (dark) 1f else 0.5f
+            val strength = if (dark) 0.55f else 0.5f
             bloom(primary, 0.32f * strength, 0.90f + dx, 0.02f + dy, 0.64f)
             bloom(secondary, 0.24f * strength, 0.08f - dx, 0.95f - dy, 0.60f)
             if (keyword != primary && keyword != secondary) {
