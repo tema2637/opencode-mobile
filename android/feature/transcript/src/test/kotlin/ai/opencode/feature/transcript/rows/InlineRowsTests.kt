@@ -292,7 +292,7 @@ class InlineRowsTests {
         assertEquals("Shell finished", InlineToolGroupHeader(listOf(shellFinished)).title)
     }
 
-    @Test fun shellEditsAndThoughtsStartOpenAtHighVerbosity() {
+    @Test fun thoughtsStartOpenAtEveryVerbosityAndShellEditsAtHigh() {
         val rows = InlineToolRow.rows(listOf(
             OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "Checking the tests"),
             tool("t1", call("shell").copy(output = listOf("ok"))),
@@ -304,8 +304,8 @@ class InlineRowsTests {
             tool("t6", call("edit", mapOf("oldString" to str("a"), "newString" to str("b")))),
         ))
         assertEquals(listOf(true, true, true, false, false, false, false, true), rows.map { it.startsOpen(TranscriptVerbosity.High) })
-        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Medium) })
-        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Low) })
+        assertEquals(listOf(true, false, false, false, false, false, false, false), rows.map { it.startsOpen(TranscriptVerbosity.Medium) })
+        assertEquals(listOf(true, false, false, false, false, false, false, false), rows.map { it.startsOpen(TranscriptVerbosity.Low) })
     }
 
     @Test fun anEditWithNoPatchIsADiffOfItsTwoStrings() {

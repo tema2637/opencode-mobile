@@ -594,15 +594,21 @@ class NewMessagesTests {
         val open = session("open")
         val state = h.on { home(open).openingDetail(open, cachedItems = listOf(user("m1"))) }
         val store = h.store(state) {
-            stub { listOf(user("m1"), OpenCodeTranscriptItem.Reasoning(id = "m2-reasoning-0", text = "Plan"), reply("m2")) }
+            stub {
+                if (h.sharedStore.reference(SharedKeys.showThinking).value) {
+                    listOf(user("m1"), OpenCodeTranscriptItem.Reasoning(id = "m2-reasoning-0", text = "Plan"), reply("m2"))
+                } else {
+                    listOf(user("m1"), reply("m2"))
+                }
+            }
         }
         store.exhaustive = false
-        store.send(HomeFeature.Action.Settings(HomeSettingsFeature.Action.ShowThinkingChanged(true)))
+        store.send(HomeFeature.Action.Settings(HomeSettingsFeature.Action.ShowThinkingChanged(false)))
         store.receive(
             { (((it as? HomeFeature.Action.SessionDetail)?.action as? PresentationAction.Presented)?.action is SessionFeature.Action.RefreshResponse) },
             "refreshResponse",
         )
-        assertEquals(listOf("m1", "m2-reasoning-0", "m2"), store.state.sessionDetail?.items?.map { it.id })
+        assertEquals(listOf("m1", "m2"), store.state.sessionDetail?.items?.map { it.id })
         h.skipInFlightEffects()
     }
 }
