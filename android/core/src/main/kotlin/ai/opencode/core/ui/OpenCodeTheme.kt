@@ -60,6 +60,7 @@ fun OpenCodeTheme(
     theme: AppTheme = AppTheme.System,
     appearance: AppearanceColorScheme = AppearanceColorScheme.System,
     style: AppearanceStyle = AppearanceStyle.Classic,
+    backdrop: AppearanceBackdrop? = null,
     highContrast: Boolean = rememberHighContrast(),
     strongBorders: Boolean = highContrast || rememberHighContrastText(),
     reduceMotion: Boolean = rememberReduceMotion(),
@@ -82,6 +83,7 @@ fun OpenCodeTheme(
     val colors = rememberAnimatedOpenCodeColors(targetColors)
     val colorScheme = remember(colors, dynamicScheme) { dynamicScheme.takeIf { colors === targetColors } ?: colors.toColorScheme() }
     val styleTokens = remember(style, colors) { OpenCodeStyleTokens.resolve(style, colors) }
+    val backdropVariant = backdrop?.takeIf { it.style == style } ?: AppearanceBackdrop.defaultFor(style)
     val motionScheme = remember(reduceMotion) { OpenCodeMotionScheme(reduceMotion) }
     val platformClipboard = LocalClipboard.current
     val clipboard = remember(platformClipboard) { serviceSafeClipboard(platformClipboard) }
@@ -96,6 +98,7 @@ fun OpenCodeTheme(
     CompositionLocalProvider(
         LocalOpenCodeColors provides colors,
         LocalOpenCodeStyle provides styleTokens,
+        LocalOpenCodeBackdropVariant provides backdropVariant,
         LocalClipboard provides clipboard,
     ) {
         MaterialExpressiveTheme(
@@ -163,7 +166,13 @@ fun OpenCodeAppTheme(content: @Composable () -> Unit) {
     val profile = rememberMotionProfile()
     SideEffect { Motion.profile = profile }
     SystemBarAppearance(isDark = appearance.colorScheme.resolveIsDark(isSystemInDarkTheme()))
-    OpenCodeTheme(theme = appearance.theme, appearance = appearance.colorScheme, style = style.value, content = content)
+    OpenCodeTheme(
+        theme = appearance.theme,
+        appearance = appearance.colorScheme,
+        style = style.value,
+        backdrop = rememberAppBackdrop(style.value),
+        content = content,
+    )
 }
 
 /**
@@ -203,6 +212,15 @@ fun rememberAppAppearance(): AppAppearance {
     val theme: State<AppTheme> = themeShared.flow.collectAsState()
     val scheme: State<AppearanceColorScheme> = schemeShared.flow.collectAsState()
     return AppAppearance(theme.value, scheme.value)
+}
+
+/** Observes the backdrop variant [style] remembers (read-only; mutate from the Settings reducer). */
+@Composable
+fun rememberAppBackdrop(style: AppearanceStyle): AppearanceBackdrop? {
+    val key = ThemeSharedKeys.appearanceBackdrop(style) ?: return null
+    val backdropShared = remember(key) { shared(key) }
+    val backdrop: State<AppearanceBackdrop> = backdropShared.flow.collectAsState()
+    return backdrop.value.takeIf { it.style == style } ?: AppearanceBackdrop.defaultFor(style)
 }
 
 /**
@@ -260,6 +278,10 @@ object OpenCodeTheme {
     /** The selected Style pack's resolved tokens. */
     val style: OpenCodeStyleTokens
         @Composable @ReadOnlyComposable get() = LocalOpenCodeStyle.current ?: OpenCodeStyleTokens.resolve(AppearanceStyle.Classic, colors)
+
+    /** The active backdrop variant, or null on Classic. */
+    val backdrop: AppearanceBackdrop?
+        @Composable @ReadOnlyComposable get() = LocalOpenCodeBackdropVariant.current
 
     val textStyles: OpenCodeTextStyles get() = OpenCodeTextStyles
 }

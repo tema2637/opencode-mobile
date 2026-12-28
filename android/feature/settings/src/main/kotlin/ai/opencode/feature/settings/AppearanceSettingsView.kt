@@ -4,10 +4,12 @@ import ai.opencode.core.motion.MotionPresence
 import ai.opencode.core.motion.MotionProfile
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.MotionSharedKeys
+import ai.opencode.core.ui.AppearanceBackdrop
 import ai.opencode.core.ui.AppearanceStyle
 import ai.opencode.core.ui.OpenCodeStyleTokens
 import ai.opencode.core.ui.openCodeStyleBackdrop
 import ai.opencode.core.ui.openCodeTapTarget
+import ai.opencode.core.ui.rememberAppBackdrop
 import ai.opencode.core.ui.ThemeFamily
 import ai.opencode.core.ui.family
 import ai.opencode.core.ui.SignatureThemes
@@ -81,6 +83,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -139,6 +142,8 @@ fun AppearanceSettingsView(store: SettingsStore) {
     val returnFocus = rememberSettingsReturnFocus(store, page = SettingsPage.Appearance)
     val modeHeader = stringResource(R.string.settings_appearance_mode_header)
     val styleHeader = stringResource(R.string.settings_appearance_style_header)
+    val backdropHeader = stringResource(R.string.settings_appearance_backdrop_header)
+    val backdropDescription = stringResource(R.string.settings_appearance_backdrop_description)
     val motionHeader = stringResource(R.string.settings_appearance_motion_header)
     val motionDescription = stringResource(R.string.settings_appearance_motion_description)
 
@@ -193,8 +198,23 @@ fun AppearanceSettingsView(store: SettingsStore) {
                 if (index > 0) SettingsDivider()
                 AppearanceStyleRow(
                     style = option,
+                    backdrop = rememberAppBackdrop(option),
                     isSelected = option == style,
                     onClick = { send(HomeSettingsFeature.Action.AppearanceStyleChanged(option)) },
+                )
+            }
+        }
+        if (style.hasBackdrop) {
+            val selectedBackdrop = rememberAppBackdrop(style) ?: AppearanceBackdrop.entriesOf(style).first()
+            settingsSection(
+                key = "backdrop",
+                header = backdropHeader,
+                footer = footerText(backdropDescription),
+            ) {
+                BackdropOptionGrid(
+                    style = style,
+                    selected = selectedBackdrop,
+                    onSelect = { send(HomeSettingsFeature.Action.AppearanceBackdropChanged(it)) },
                 )
             }
         }
@@ -216,14 +236,19 @@ fun AppearanceSettingsView(store: SettingsStore) {
 
 /** One Style pack row: a miniature window in the style's backdrop and card, the name, and its summary. */
 @Composable
-private fun AppearanceStyleRow(style: AppearanceStyle, isSelected: Boolean, onClick: () -> Unit) {
+private fun AppearanceStyleRow(
+    style: AppearanceStyle,
+    backdrop: AppearanceBackdrop?,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+) {
     val colors = OpenCodeTheme.colors
     SettingsRowFrame(
         Modifier.semantics { selected = isSelected },
         onClick = onClick,
         role = Role.RadioButton,
     ) {
-        AppearanceStylePreview(style)
+        AppearanceStylePreview(style, backdrop)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(style.title, style = SettingsText.title, color = colors.text)
             Text(
@@ -251,7 +276,7 @@ private fun AppearanceStyleRow(style: AppearanceStyle, isSelected: Boolean, onCl
 
 /** A miniature window in a style pack's own backdrop, card, bubble and radii. */
 @Composable
-private fun AppearanceStylePreview(style: AppearanceStyle) {
+private fun AppearanceStylePreview(style: AppearanceStyle, backdrop: AppearanceBackdrop?) {
     val colors = OpenCodeTheme.colors
     val tokens = OpenCodeStyleTokens.resolve(style, colors)
     val frameShape = RoundedCornerShape(8.dp)
@@ -261,7 +286,7 @@ private fun AppearanceStylePreview(style: AppearanceStyle) {
     Box(
         Modifier
             .size(width = 56.dp, height = 40.dp)
-            .openCodeStyleBackdrop(style, colors, frameShape)
+            .openCodeStyleBackdrop(style, colors, frameShape, backdrop)
             .border(1.dp, colors.border, frameShape)
             .padding(horizontal = 7.dp, vertical = 7.dp)
             .clearAndSetSemantics {},
@@ -294,6 +319,143 @@ private fun AppearanceStylePreview(style: AppearanceStyle) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 Box(Modifier.width(8.dp).height(2.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.55f)))
                 Box(Modifier.width(5.dp).height(2.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.30f)))
+            }
+        }
+    }
+}
+
+/** The active style's backdrop variants: two columns on a phone, all four in a row on a wide pane. */
+@Composable
+private fun BackdropOptionGrid(
+    style: AppearanceStyle,
+    selected: AppearanceBackdrop,
+    onSelect: (AppearanceBackdrop) -> Unit,
+) {
+    val options = AppearanceBackdrop.entriesOf(style)
+    val divider = OpenCodeTheme.colors.rowDivider
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val columns = if (maxWidth >= 600.dp) options.size else 2
+        val previewHeight = if (columns > 2) 84.dp else 64.dp
+        Column(Modifier.fillMaxWidth().selectableGroup()) {
+            options.chunked(columns).forEachIndexed { rowIndex, row ->
+                if (rowIndex > 0) SettingsDivider()
+                Row(Modifier.fillMaxWidth()) {
+                    row.forEachIndexed { index, option ->
+                        BackdropOptionTile(
+                            style = style,
+                            backdrop = option,
+                            isSelected = option == selected,
+                            previewHeight = previewHeight,
+                            onClick = { onSelect(option) },
+                            modifier = Modifier
+                                .weight(1f)
+                                .drawBehind {
+                                    if (index > 0) drawRect(divider, Offset.Zero, Size(1f, size.height))
+                                },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BackdropOptionTile(
+    style: AppearanceStyle,
+    backdrop: AppearanceBackdrop,
+    isSelected: Boolean,
+    previewHeight: Dp,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = OpenCodeTheme.colors
+    Column(
+        modifier
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 10.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        BackdropPreview(style, backdrop, previewHeight)
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                MotionPresence(isOpen = !isSelected) {
+                    Box(
+                        Modifier
+                            .size(20.dp)
+                            .border(1.5.dp, colors.tertiaryText.copy(alpha = 0.65f), CircleShape),
+                    )
+                }
+                MotionPresence(isOpen = isSelected) {
+                    OpenCodeIcon(SFSymbol.CheckmarkCircleFill, contentDescription = null, size = 22.dp, tint = colors.selection)
+                }
+            }
+            Text(
+                backdrop.title,
+                style = SettingsText.title.copy(fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal),
+                color = colors.text,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+/** One backdrop variant over the style's canvas and blooms, with a small window card in the middle. */
+@Composable
+private fun BackdropPreview(style: AppearanceStyle, backdrop: AppearanceBackdrop, height: Dp) {
+    val colors = OpenCodeTheme.colors
+    val tokens = OpenCodeStyleTokens.resolve(style, colors)
+    val frameShape = RoundedCornerShape(OpenCodeRadius.fill)
+    val cardShape = RoundedCornerShape(tokens.cardCorner * 0.4f)
+    val bubbleShape = RoundedCornerShape(tokens.bubbleRadiusScale * 2.2f)
+    val barShape = RoundedCornerShape(1.dp)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(height)
+            .openCodeStyleBackdrop(style, colors, frameShape, backdrop)
+            .border(1.dp, colors.border, frameShape)
+            .clearAndSetSemantics {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier
+                .width(76.dp)
+                .clip(cardShape)
+                .background(tokens.cardFill)
+                .border(1.dp, tokens.borderBrush, cardShape)
+                .padding(horizontal = 7.dp, vertical = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.width(16.dp).height(2.5.dp).clip(barShape).background(colors.text.copy(alpha = 0.78f)))
+                Box(
+                    Modifier
+                        .width(18.dp)
+                        .height(7.dp)
+                        .clip(bubbleShape)
+                        .background(tokens.bubbleFill)
+                        .then(if (tokens.bubbleOutline) Modifier.border(0.5.dp, tokens.borderBrush, bubbleShape) else Modifier),
+                )
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                Box(Modifier.width(13.dp).height(2.5.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.55f)))
+                Box(Modifier.width(8.dp).height(2.5.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.30f)))
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                Box(Modifier.width(20.dp).height(2.5.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.42f)))
+                Box(Modifier.width(11.dp).height(2.5.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.28f)))
             }
         }
     }
@@ -725,6 +887,7 @@ private fun AppearanceTranscriptPreview(theme: AppTheme, isDark: Boolean) {
     val rows = LocalAppearanceTranscriptPreview.current
     val density = LocalDensity.current
     val style = OpenCodeTheme.style.style
+    val backdrop = OpenCodeTheme.backdrop
     val previewDescription = stringResource(R.string.settings_themes_preview_description)
     Box(
         Modifier
@@ -740,7 +903,7 @@ private fun AppearanceTranscriptPreview(theme: AppTheme, isDark: Boolean) {
                 }
             },
     ) {
-        OpenCodeTheme(theme = theme, appearance = if (isDark) AppearanceColorScheme.Dark else AppearanceColorScheme.Light, style = style) {
+        OpenCodeTheme(theme = theme, appearance = if (isDark) AppearanceColorScheme.Dark else AppearanceColorScheme.Light, style = style, backdrop = backdrop) {
             CompositionLocalProvider(LocalDensity provides Density(density.density, min(density.fontScale, PreviewMaxFontScale))) {
                 if (rows != null) rows() else ImitationTranscriptPreview(theme, isDark)
             }

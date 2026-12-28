@@ -53,10 +53,10 @@ private const val BACKDROP_FRAME_NANOS = 33_000_000L
 val LocalOpenCodeBackdropPaused = compositionLocalOf { false }
 
 /**
- * Paints the window canvas: the theme's flat canvas, the selected [AppearanceStyle]'s ambient
- * light, and on dark themes its AGSL line backdrop. Every dark backdrop drifts slowly; in light
- * themes only Aurora and Neon drift. Drift holds still when Reduce Motion is on, the motion profile
- * is Calm, the window is not in front, or [LocalOpenCodeBackdropPaused] is set.
+ * Paints the window canvas: the theme's flat canvas, the selected [AppearanceStyle]'s blooms and
+ * its [AppearanceBackdrop] shader (additive on dark themes, a multiply tint on light themes). Drift
+ * holds still when Reduce Motion is on, the motion profile is Calm, the window is not in front, or
+ * [LocalOpenCodeBackdropPaused] is set.
  *
  * The phase is read only in the draw phase, so the drift invalidates the draw phase instead of
  * recomposing the screen around it, and it steps at ~30 fps on the frame clock.
@@ -65,11 +65,12 @@ val LocalOpenCodeBackdropPaused = compositionLocalOf { false }
 fun Modifier.openCodeBackdrop(): Modifier {
     val colors = OpenCodeTheme.colors
     val style = OpenCodeTheme.style.style
+    val backdrop = OpenCodeTheme.backdrop
     val reduceMotion = rememberReduceMotion()
     val profile = rememberMotionProfile()
     val paused = LocalOpenCodeBackdropPaused.current
-    if (!style.hasBackdrop) return Modifier.drawBehind { drawRect(colors.canvas) }
-    val drift = (style.ambientDrift || colors.isDark) && !reduceMotion && profile != MotionProfile.Calm && !paused
+    if (!style.hasBackdrop || backdrop == null) return Modifier.drawBehind { drawRect(colors.canvas) }
+    val drift = !reduceMotion && profile != MotionProfile.Calm && !paused
     val phase = remember { mutableFloatStateOf(BACKDROP_REST_PHASE) }
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
@@ -90,19 +91,25 @@ fun Modifier.openCodeBackdrop(): Modifier {
         }
     }
     val cache = remember { BackdropCache() }
-    val shader = if (colors.isDark) remember(style) { BackdropShader(style) } else null
+    val shader = remember(backdrop) { BackdropShader(backdrop) }
     return Modifier.drawBehind {
         val currentPhase = phase.floatValue
         drawBackdropLayers(cache.layers(style, colors, size.width, size.height, currentPhase))
-        shader?.draw(this, style, colors, currentPhase)
+        shader.draw(this, style, colors, currentPhase)
     }
 }
 
-/** The same backdrop for a fixed [style] and palette, for style previews. */
+/** The same backdrop for a fixed [style], palette and [backdrop] variant, for previews. */
 @Composable
-fun Modifier.openCodeStyleBackdrop(style: AppearanceStyle, colors: OpenCodeColors, shape: Shape): Modifier {
+fun Modifier.openCodeStyleBackdrop(
+    style: AppearanceStyle,
+    colors: OpenCodeColors,
+    shape: Shape,
+    backdrop: AppearanceBackdrop? = null,
+): Modifier {
+    val variant = backdrop?.takeIf { it.style == style } ?: AppearanceBackdrop.defaultFor(style)
     val cache = remember { BackdropCache() }
-    val shader = if (colors.isDark && style.hasBackdrop) remember(style) { BackdropShader(style) } else null
+    val shader = if (style.hasBackdrop && variant != null) remember(variant) { BackdropShader(variant) } else null
     return clip(shape).drawBehind {
         drawBackdropLayers(cache.layers(style, colors, size.width, size.height, BACKDROP_REST_PHASE))
         shader?.draw(this, style, colors, BACKDROP_REST_PHASE)
@@ -110,12 +117,12 @@ fun Modifier.openCodeStyleBackdrop(style: AppearanceStyle, colors: OpenCodeColor
 }
 
 /**
- * One compiled AGSL line backdrop, owned by a single draw site because its uniforms are mutated
+ * One compiled AGSL backdrop, owned by a single draw site because its uniforms are mutated
  * in the draw phase. A shader the device rejects leaves the bloom layers alone.
  */
-private class BackdropShader(style: AppearanceStyle) {
+private class BackdropShader(private val backdrop: AppearanceBackdrop) {
     private val shader: RuntimeShader? = try {
-        RuntimeShader(OpenCodeBackdropShaders.source(style))
+        RuntimeShader(OpenCodeBackdropShaders.source(backdrop))
     } catch (_: RuntimeException) {
         null
     }
@@ -126,14 +133,21 @@ private class BackdropShader(style: AppearanceStyle) {
         val brush = shaderBrush ?: return
         val palette = backdropPalette(colors)
         val ink = if (style == AppearanceStyle.Terminal) colors.accent else palette.primary
-        val hot = hotColor(ink)
+        val dark = colors.isDark
+        val core = if (dark) hotColor(ink) else deepColor(ink)
         runtime.setFloatUniform("uRes", scope.size.width, scope.size.height, scope.density, phase)
         runtime.setFloatUniform("uColA", ink.red, ink.green, ink.blue, 1f)
         runtime.setFloatUniform("uColB", palette.secondary.red, palette.secondary.green, palette.secondary.blue, 1f)
         runtime.setFloatUniform("uColC", palette.tertiary.red, palette.tertiary.green, palette.tertiary.blue, 1f)
-        runtime.setFloatUniform("uColD", hot.red, hot.green, hot.blue, 1f)
-        runtime.setFloatUniform("uParams", if (colors.highContrast) 0.6f else 1f, 0f, 0f, 0f)
-        scope.drawRect(brush, blendMode = BlendMode.Plus)
+        runtime.setFloatUniform("uColD", core.red, core.green, core.blue, 1f)
+        runtime.setFloatUniform(
+            "uParams",
+            if (colors.highContrast) 0.6f else 1f,
+            if (dark) 0f else 1f,
+            backdrop.lightGain,
+            0f,
+        )
+        scope.drawRect(brush, blendMode = if (dark) BlendMode.Plus else BlendMode.Multiply)
     }
 }
 
@@ -163,6 +177,13 @@ private fun hotColor(color: Color): Color = Color(
     red = 0.72f + 0.28f * color.red,
     green = 0.72f + 0.28f * color.green,
     blue = 0.72f + 0.28f * color.blue,
+    alpha = 1f,
+)
+
+private fun deepColor(color: Color): Color = Color(
+    red = color.red * 0.78f,
+    green = color.green * 0.78f,
+    blue = color.blue * 0.78f,
     alpha = 1f,
 )
 

@@ -25,6 +25,7 @@ import ai.opencode.core.store.Reducer
 import ai.opencode.core.motion.MotionProfile
 import ai.opencode.core.motion.MotionSharedKeys
 import ai.opencode.core.ui.AppTheme
+import ai.opencode.core.ui.AppearanceBackdrop
 import ai.opencode.core.ui.AppearanceColorScheme
 import ai.opencode.core.ui.AppearanceStyle
 import ai.opencode.core.ui.ThemeSharedKeys
@@ -88,6 +89,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class AppThemeChanged(val theme: AppTheme) : Action
         data class AppearanceColorSchemeChanged(val scheme: AppearanceColorScheme) : Action
         data class AppearanceStyleChanged(val style: AppearanceStyle) : Action
+        data class AppearanceBackdropChanged(val backdrop: AppearanceBackdrop) : Action
         data class MotionProfileChanged(val profile: MotionProfile) : Action
         /** Settings › Language: null follows the system. */
         data class AppLanguageChanged(val locale: Locale?) : Action
@@ -226,6 +228,10 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
                 if (setShared(ThemeSharedKeys.appearanceColorScheme, action.scheme)) haptics.play(Haptic.selection)
             is Action.AppearanceStyleChanged ->
                 if (setShared(ThemeSharedKeys.appearanceStyle, action.style)) haptics.play(Haptic.selection)
+            is Action.AppearanceBackdropChanged -> {
+                val key = ThemeSharedKeys.appearanceBackdrop(action.backdrop.style)
+                if (key != null && setShared(key, action.backdrop)) haptics.play(Haptic.selection)
+            }
             is Action.MotionProfileChanged ->
                 if (setShared(MotionSharedKeys.motionProfile, action.profile)) haptics.play(Haptic.selection)
             is Action.AppLanguageChanged -> {

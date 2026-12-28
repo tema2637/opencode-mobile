@@ -15,4 +15,25 @@ object ThemeSharedKeys {
 
     /** The surface finish layered over the theme; [AppearanceStyle.Classic] by default. */
     val appearanceStyle = SharedKey.appStorage("appearance-style", AppearanceStyle.Classic)
+
+    /** Aurora's backdrop variant, remembered per style. */
+    val appearanceBackdropAurora = SharedKey.appStorage("appearance-backdrop-aurora", AppearanceBackdrop.Ribbons)
+
+    /** Glass's backdrop variant, remembered per style. */
+    val appearanceBackdropGlass = SharedKey.appStorage("appearance-backdrop-glass", AppearanceBackdrop.Caustics)
+
+    /** Terminal's backdrop variant, remembered per style. */
+    val appearanceBackdropTerminal = SharedKey.appStorage("appearance-backdrop-terminal", AppearanceBackdrop.Trace)
+
+    /** Neon's backdrop variant, remembered per style. */
+    val appearanceBackdropNeon = SharedKey.appStorage("appearance-backdrop-neon", AppearanceBackdrop.Fibers)
+
+    /** The backdrop variant key for [style]; null for [AppearanceStyle.Classic], which is flat. */
+    fun appearanceBackdrop(style: AppearanceStyle): SharedKey<AppearanceBackdrop>? = when (style) {
+        AppearanceStyle.Classic -> null
+        AppearanceStyle.Aurora -> appearanceBackdropAurora
+        AppearanceStyle.Glass -> appearanceBackdropGlass
+        AppearanceStyle.Terminal -> appearanceBackdropTerminal
+        AppearanceStyle.Neon -> appearanceBackdropNeon
+    }
 }
