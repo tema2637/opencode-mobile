@@ -19,6 +19,25 @@ python -m http.server 8000
 # http://localhost:8000/landing/index.html
 ```
 
+## Deployment
+
+Live at <https://tema2637.github.io/opencode-mobile/>: GitHub Pages, `gh-pages` branch, root, HTTPS enforced. The branch is a flat export of this folder — `index.html`, `styles.css`, `app.js`, `assets/` and an empty `.nojekyll`. `README.md` and the rest of the repo are not published.
+
+GitHub Actions on this fork are paused, so the export is pushed by hand after landing changes land on `visual/premium` (Git Bash):
+
+```sh
+tmp=$(mktemp -d) && idx=$(mktemp -u)
+cp -r landing/index.html landing/styles.css landing/app.js landing/assets "$tmp"/ && : > "$tmp/.nojekyll"
+GIT_INDEX_FILE=$idx git -c core.sparseCheckout=false --work-tree="$tmp" add -A -f
+tree=$(GIT_INDEX_FILE=$idx git write-tree)
+git fetch origin gh-pages:gh-pages && git merge-base --is-ancestor gh-pages origin/gh-pages
+commit=$(git commit-tree "$tree" -p gh-pages -m "Publish Kaleido landing to GitHub Pages")
+git update-ref refs/heads/gh-pages "$commit" && git push origin gh-pages
+rm -rf "$tmp" "$idx"
+```
+
+Pages sends `Cache-Control: max-age=600`, so allow a few minutes for the CDN to show a new publish.
+
 ## Localization
 
 - Language order: `?lang=ru|en` → `localStorage["oc-landing-lang"]` → `navigator.language` (`ru*` → Russian, anything else → English).
