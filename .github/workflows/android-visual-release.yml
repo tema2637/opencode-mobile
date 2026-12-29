@@ -107,7 +107,7 @@ jobs:
         run: |
           SHORT="${OC_VERSION_SUFFIX}"
           cp "opencode-visual-${SHORT}.apk" opencode-visual.apk
-          title="OpenCode Visual — ${SHORT}"
+          title="Kaleido Visual — ${SHORT}"
           notes="Visual build of ${GITHUB_REF_NAME} at ${GITHUB_SHA} (version 0.1.0-${SHORT}, code ${GITHUB_RUN_NUMBER}). R8-optimized, not debuggable: installs over older visual builds keeping data (package ai.opencode.mobilecode.debug). Builds from the fixed-key one on (2026-12-26 10:30 UTC) share a signing key, so newer ones install straight over older ones; earlier ones need one uninstall first."
           if gh release view visual/latest > /dev/null 2>&1; then
             gh release edit visual/latest --title "$title" --notes "$notes" --prerelease
