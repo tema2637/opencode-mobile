@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Kaleido — Visual Edition</title>
+  <meta name="description" content="Kaleido — Visual Edition. Sixteen real-time AGSL backdrops, four hand-tuned styles and colours that follow every theme. The rolling visual pre-release for Android." data-i18n-attr="content:meta.description">
+  <meta name="theme-color" content="#08080a">
+  <script>
+    /* Resolve the language before first paint: ?lang= → localStorage → browser language. */
+    (function () {
+      var root = document.documentElement;
+      var lang = 'en';
+      function clean(value) {
+        var parts = String(value || '').toLowerCase().replace(/^\s+|\s+$/g, '').split(/[-_]/);
+        return parts[0] === 'ru' || parts[0] === 'en' ? parts[0] : '';
+      }
+      try {
+        var query = new URLSearchParams(window.location.search).get('lang');
+        lang = clean(query);
+        if (!lang) {
+          try { lang = clean(window.localStorage.getItem('oc-landing-lang')); } catch (err) {}
+        }
+        if (!lang) {
+          var nav = String(navigator.language || '').toLowerCase();
+          lang = nav.indexOf('ru') === 0 ? 'ru' : 'en';
+        }
+      } catch (err) {
+        try { lang = String(navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en'; } catch (err2) { lang = 'en'; }
+      }
+      root.setAttribute('lang', lang);
+      root.setAttribute('data-lang', lang);
+      if (lang === 'ru') {
+        root.classList.add('i18n-boot');
+        window.__ocLangBootTimer = window.setTimeout(function () { root.classList.remove('i18n-boot'); }, 2600);
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/palettes.js" defer></script>
+  <script src="assets/backdrops.glsl.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="Kaleido — Visual Edition, back to top" data-i18n-attr="aria-label:brand.home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 108 108" focusable="false"><defs><radialGradient id="kmBg" cx="38%" cy="30%" r="85%"><stop offset="0" stop-color="#181a2c"/><stop offset=".55" stop-color="#0c0c15"/><stop offset="1" stop-color="#060609"/></radialGradient><radialGradient id="kmA" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#57e6ff" stop-opacity=".34"/><stop offset="1" stop-color="#57e6ff" stop-opacity="0"/></radialGradient><radialGradient id="kmB" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5fd2" stop-opacity=".3"/><stop offset="1" stop-color="#ff5fd2" stop-opacity="0"/></radialGradient><linearGradient id="kmS" x1="37.8" y1="31" x2="37.8" y2="77" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3d7f4"/></linearGradient><linearGradient id="kmU" x1="71" y1="32" x2="38" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ff3ff"/><stop offset=".5" stop-color="#8e8cff"/><stop offset="1" stop-color="#ff7ad9"/></linearGradient><linearGradient id="kmL" x1="38.8" y1="54.6" x2="72" y2="76.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff7ad9"/><stop offset=".5" stop-color="#ffb86b"/><stop offset="1" stop-color="#c8ff7a"/></linearGradient><clipPath id="kmC"><rect width="108" height="108" rx="30"/></clipPath></defs><g clip-path="url(#kmC)"><rect width="108" height="108" fill="url(#kmBg)"/><circle cx="34" cy="30" r="46" fill="url(#kmA)"/><circle cx="78" cy="80" r="42" fill="url(#kmB)"/><line x1="37.8" y1="33" x2="37.8" y2="75" stroke-width="9.4" stroke-linecap="round" stroke="url(#kmS)"/><line x1="38.8" y1="55.2" x2="71" y2="32.2" stroke-width="8.6" stroke-linecap="round" stroke="url(#kmU)"/><line x1="38.8" y1="54.6" x2="71.8" y2="75.8" stroke-width="8.6" stroke-linecap="round" stroke="url(#kmL)"/></g></svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Kaleido</span>
+          <span class="brand__tag">Visual Edition</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
+        <a href="#lab" data-i18n="nav.backdrops">Backdrops</a>
+        <a href="#styles" data-i18n="nav.styles">Styles</a>
+        <a href="#screens" data-i18n="nav.screens">Screens</a>
+        <a href="#notes" data-i18n="nav.notes">Field notes</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <div class="lang-switch lang-switch--header" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.group">
+          <button class="lang-switch__btn" type="button" data-lang-set="en" lang="en" aria-pressed="true" aria-label="English" data-i18n-attr="aria-label:lang.en">EN</button>
+          <button class="lang-switch__btn" type="button" data-lang-set="ru" lang="ru" aria-pressed="false" aria-label="Russian" data-i18n-attr="aria-label:lang.ru">RU</button>
+        </div>
+        <a class="pill" href="https://github.com/tema2637/opencode-mobile" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-i18n-attr="aria-label:menu.open">
+          <span class="menu-toggle__label" data-i18n="menu.label">Menu</span>
+          <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="mobile-menu__nav" aria-label="Mobile" data-i18n-attr="aria-label:nav.mobile">
+        <a href="#lab"><span class="mobile-menu__idx">01</span><span class="mobile-menu__name" data-i18n="nav.backdrops">Backdrops</span><span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+        <a href="#styles"><span class="mobile-menu__idx">02</span><span class="mobile-menu__name" data-i18n="nav.styles">Styles</span><span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+        <a href="#screens"><span class="mobile-menu__idx">03</span><span class="mobile-menu__name" data-i18n="nav.screens">Screens</span><span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+        <a href="#notes"><span class="mobile-menu__idx">04</span><span class="mobile-menu__name" data-i18n="nav.notes">Field notes</span><span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+        <a href="#download"><span class="mobile-menu__idx">05</span><span class="mobile-menu__name" data-i18n="nav.download">Download</span><span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="mobile-menu__foot">
+        <div class="mobile-menu__lang">
+          <span class="mobile-menu__lang-label" data-i18n="lang.label">Language</span>
+          <div class="lang-switch lang-switch--menu" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.group">
+            <button class="lang-switch__btn" type="button" data-lang-set="en" lang="en" aria-pressed="true" aria-label="English" data-i18n-attr="aria-label:lang.en">EN</button>
+            <button class="lang-switch__btn" type="button" data-lang-set="ru" lang="ru" aria-pressed="false" aria-label="Russian" data-i18n-attr="aria-label:lang.ru">RU</button>
+          </div>
+        </div>
+        <a class="pill pill--menu" href="https://github.com/tema2637/opencode-mobile" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 00 · Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__gl gl-wrap" data-live="hero" aria-hidden="true">
+        <canvas class="gl-canvas" id="hero-canvas" width="1600" height="900"></canvas>
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Kaleido — Visual Edition</p>
+          <h1 class="hero__title" id="hero-title" data-i18n-html="hero.title">
+            <span class="hero__title-sans"><span class="hero__line">The terminal</span><span class="hero__line">never looked</span></span>
+            <span class="hero__title-serif">this alive.</span>
+          </h1>
+          <p class="hero__sub" data-i18n="hero.sub">Kaleido puts the full coding agent in your pocket. This visual build adds sixteen real-time AGSL backdrops, four hand-tuned styles and colours that follow every theme — light, dark or high contrast.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/tema2637/opencode-mobile/releases/download/visual/latest/opencode-visual.apk" download>
+              <span data-i18n="hero.cta.download">Download APK</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></svg>
+            </a>
+            <a class="text-link text-link--line text-link--down" href="#lab">
+              <span data-i18n="hero.cta.play">Play with the backdrops</span><span class="text-link__arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <ul class="hero__meta" aria-label="Build details" data-i18n-attr="aria-label:hero.meta.label">
+            <li data-manifest="versionTag">v0.1.0-a41d3c4</li>
+            <li data-i18n="hero.meta.android">Android 13+</li>
+            <li data-i18n="hero.meta.size" data-manifest="sizeShort">54.9 MB</li>
+            <li data-i18n="hero.meta.build">signed visual build</li>
+          </ul>
+        </div>
+
+        <div class="hero__phones">
+          <div class="phone phone--back">
+            <div class="phone__frame">
+              <img src="assets/shots/hero-dark.webp" width="720" height="1600" alt="Kaleido session in dark mode with the Aurora · Ribbons backdrop" data-i18n-attr="alt:hero.alt.dark" fetchpriority="high" decoding="async">
+            </div>
+          </div>
+          <div class="phone phone--front">
+            <div class="phone__frame">
+              <img src="assets/shots/hero-light.webp" width="720" height="1600" alt="Kaleido session in light mode with the Aurora · Veil backdrop" data-i18n-attr="alt:hero.alt.light" decoding="async">
+            </div>
+          </div>
+          <span class="chip chip--light" aria-hidden="true"><i class="chip__dot"></i><span data-i18n="hero.chip.light">Aurora · Veil — light</span></span>
+          <span class="chip chip--loop" aria-hidden="true" data-i18n-html="hero.chip.loop"><span class="chip__key">22 s</span> drift loop</span>
+          <span class="chip chip--pipe" aria-hidden="true">AGSL <span class="chip__arrow">→</span> RuntimeShader</span>
+        </div>
+      </div>
+
+      <div class="hero__foot">
+        <a class="scroll-cue" href="#lab" aria-label="Scroll to the Backdrop Lab" data-i18n-attr="aria-label:hero.scroll.aria">
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+          <span data-i18n="hero.scroll.label">Scroll</span>
+        </a>
+        <span class="hero__coords" aria-hidden="true" data-i18n="hero.coords">FIG. 01 — SIGNAL NOCTURNE / SIXTEEN SHADERS</span>
+      </div>
+    </section>
+
+    <!-- Kinetic ticker -->
+    <section class="ticker" aria-label="All sixteen backdrops" data-i18n-attr="aria-label:ticker.aria">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span class="ticker__item"><span class="ticker__style">Aurora</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Ribbons</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Aurora</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Veil</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Aurora</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Ripples</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Aurora</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Halo</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Glass</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Caustics</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Glass</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Prism</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Glass</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Bokeh</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Glass</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Facets</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Terminal</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Trace</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Terminal</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Rain</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Terminal</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Circuit</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Terminal</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Radar</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Neon</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Fibers</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Neon</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Grid</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Neon</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Tunnel</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Neon</span><span class="ticker__dash" aria-hidden="true">—</span><span class="ticker__variant">Bolt</span><span class="ticker__star" aria-hidden="true">✦</span></span>
+        </div>
+        <div class="ticker__group" aria-hidden="true">
+          <span class="ticker__item"><span class="ticker__style">Aurora</span><span class="ticker__dash">—</span><span class="ticker__variant">Ribbons</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Aurora</span><span class="ticker__dash">—</span><span class="ticker__variant">Veil</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Aurora</span><span class="ticker__dash">—</span><span class="ticker__variant">Ripples</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Aurora</span><span class="ticker__dash">—</span><span class="ticker__variant">Halo</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Glass</span><span class="ticker__dash">—</span><span class="ticker__variant">Caustics</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Glass</span><span class="ticker__dash">—</span><span class="ticker__variant">Prism</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Glass</span><span class="ticker__dash">—</span><span class="ticker__variant">Bokeh</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Glass</span><span class="ticker__dash">—</span><span class="ticker__variant">Facets</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Terminal</span><span class="ticker__dash">—</span><span class="ticker__variant">Trace</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Terminal</span><span class="ticker__dash">—</span><span class="ticker__variant">Rain</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Terminal</span><span class="ticker__dash">—</span><span class="ticker__variant">Circuit</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Terminal</span><span class="ticker__dash">—</span><span class="ticker__variant">Radar</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Neon</span><span class="ticker__dash">—</span><span class="ticker__variant">Fibers</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Neon</span><span class="ticker__dash">—</span><span class="ticker__variant">Grid</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Neon</span><span class="ticker__dash">—</span><span class="ticker__variant">Tunnel</span><span class="ticker__star">✦</span></span>
+          <span class="ticker__item"><span class="ticker__style">Neon</span><span class="ticker__dash">—</span><span class="ticker__variant">Bolt</span><span class="ticker__star">✦</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · Backdrop Lab -->
+    <section class="lab section" id="lab" data-near="lab" aria-labelledby="lab-title">
+      <div class="wrap">
+        <header class="section-head section-head--split" data-reveal>
+          <div class="section-head__lead">
+            <p class="overline"><span class="overline__idx">01</span><span class="overline__sep" aria-hidden="true">/</span> <span data-i18n="lab.overline">Backdrop Lab</span></p>
+            <h2 class="display" id="lab-title" data-i18n-html="lab.title">Sixteen backdrops. <em>One canvas.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lede" data-i18n="lab.lede">Every tile below is the real shader from the app, compiled in your browser as WebGL2. Pick a style, a variant, a mood and a theme — the whole lab repaints itself in the theme’s own colours.</p>
+            <p class="head-meta" data-i18n-html="lab.meta">Live WebGL2 <span aria-hidden="true">·</span> rest phase 0.125 <span aria-hidden="true">·</span> 22 s loop</p>
+          </div>
+        </header>
+
+        <div class="stage-shell" data-reveal>
+          <div class="stage" id="stage" data-mode="dark">
+            <div class="stage__gl gl-wrap" data-live="lab" aria-hidden="true">
+              <canvas class="gl-canvas" id="lab-canvas" width="1600" height="1000"></canvas>
+            </div>
+            <div class="stage__vignette" aria-hidden="true"></div>
+
+            <div class="stage__hud stage__hud--left" aria-hidden="true">
+              <span class="hud-chip hud-chip--live"><i class="live-dot"></i>LIVE · AGSL→WEBGL2</span>
+            </div>
+            <div class="stage__hud stage__hud--right" aria-hidden="true">
+              <span class="hud-chip"><span data-stage-theme>OpenCode</span><span class="hud-sep">/</span><span data-i18n="lab.hud.phase">PHASE</span> <span data-stage-phase>0.125</span></span>
+            </div>
+
+            <div class="stage__title">
+              <p class="stage__kicker"><span data-stage-style>Aurora</span> <span aria-hidden="true">·</span> <span data-stage-index>01/04</span></p>
+              <p class="stage__name" data-stage-title>Ribbons</p>
+              <p class="stage__desc" data-stage-desc data-i18n="desc.aurora.ribbons">Flow of silk ribbons</p>
+              <div class="stage__swatches" aria-hidden="true">
+                <i data-swatch="a"></i><i data-swatch="b"></i><i data-swatch="c"></i>
+                <span class="stage__swatch-label" data-i18n="lab.corePalette">Core palette</span>
+              </div>
+            </div>
+
+            <aside class="legibility" aria-label="Legibility check with a sample transcript" data-i18n-attr="aria-label:lab.legibility.aria">
+              <div class="legibility__top">
+                <span class="legibility__label" data-i18n="lab.legibility.label">Legibility check</span>
+                <span class="legibility__mode" data-legibility-mode data-i18n="mode.dark">Dark</span>
+              </div>
+              <div class="legibility__body">
+                <p class="bubble bubble--user" data-i18n="lab.legibility.user">Refactor the parser and keep the diff small.</p>
+                <p class="legibility__reply" data-i18n="lab.legibility.reply">Done — split the tokenizer from the cursor and left the public API alone.</p>
+                <p class="legibility__meta"><span data-i18n="lab.legibility.thought">Thought · collapsed</span><span data-i18n="lab.legibility.activity">3 files edited · 12 commands</span></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="console" data-reveal>
+          <div class="console__row console__row--top">
+            <div class="control" role="group" aria-label="Colour mode" data-i18n-attr="aria-label:lab.group.mode.aria">
+              <span class="control__label" data-i18n="lab.label.mode">Mode</span>
+              <div class="segmented" id="mode-control">
+                <button class="seg is-active" type="button" data-mode="dark" aria-pressed="true" data-i18n="mode.dark">Dark</button>
+                <button class="seg" type="button" data-mode="light" aria-pressed="false" data-i18n="mode.light">Light</button>
+              </div>
+            </div>
+
+            <div class="control control--grow" role="group" aria-label="Theme" data-i18n-attr="aria-label:lab.group.theme.aria">
+              <span class="control__label" data-i18n="lab.label.theme">Theme</span>
+              <div class="chips" id="theme-chips">
+                <button class="theme-chip is-active" type="button" data-theme="opencode" aria-pressed="true"><span>OpenCode</span><span class="theme-chip__dots" aria-hidden="true"><i style="background:#161616"></i><i style="background:#f799c6"></i><i style="background:#a2bcff"></i></span></button>
+                <button class="theme-chip" type="button" data-theme="tokyonight" aria-pressed="false"><span>Tokyo Night</span><span class="theme-chip__dots" aria-hidden="true"><i style="background:#0d0e17"></i><i style="background:#7aa2f7"></i><i style="background:#d0dffe"></i></span></button>
+                <button class="theme-chip" type="button" data-theme="rosepine" aria-pressed="false"><span>Rosé Pine</span><span class="theme-chip__dots" aria-hidden="true"><i style="background:#0c0a16"></i><i style="background:#9ccfd8"></i><i style="background:#9ccfd8"></i></span></button>
+                <button class="theme-chip" type="button" data-theme="gruvbox" aria-pressed="false"><span>Gruvbox</span><span class="theme-chip__dots" aria-hidden="true"><i style="background:#181818"></i><i style="background:#ff523c"></i><i style="background:#a2f3d6"></i></span></button>
+                <button class="theme-chip" type="button" data-theme="catppuccin" aria-pressed="false"><span>Catppuccin</span><span class="theme-chip__dots" aria-hidden="true"><i style="background:#0f0f1d"></i><i style="background:#b4befe"></i><i style="background:#d7dcfc"></i></span></button>
+                <button class="theme-chip" type="button" data-theme="dracula" aria-pressed="false"><span>Dracula</span><span class="theme-chip__dots" aria-hidden="true"><i style="background:#0f1019"></i><i style="background:#bd93f9"></i><i style="background:#e4d7fc"></i></span></button>
+                <button class="theme-chip" type="button" data-theme="matrix" aria-pressed="false"><span>Matrix</span><span class="theme-chip__dots" aria-hidden="true"><i style="background:#040704"></i><i style="background:#2eff6a"></i><i style="background:#30b3ff"></i></span></button>
+                <button class="theme-chip" type="button" data-theme="github" aria-pressed="false"><span>GitHub</span><span class="theme-chip__dots" aria-hidden="true"><i style="background:#05080e"></i><i style="background:#58a6ff"></i><i style="background:#58a6ff"></i></span></button>
+              </div>
+            </div>
+
+            <div class="control control--shuffle">
+              <span class="control__label" aria-hidden="true" data-i18n="lab.label.wildcard">Wildcard</span>
+              <button class="btn-shuffle" type="button" id="shuffle">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.4c4.2 0 5.2 10 9.4 10H21m0 0-3-3m3 3-3 3M3 17h3.4c1.3 0 2.3-.9 3.2-2.1M21 7h-5.2c-1.3 0-2.3.9-3.2 2.1M21 7l-3-3m3 3-3 3"/></svg>
+                <span data-i18n="lab.shuffle">Shuffle</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="console__row console__row--bottom">
+            <div class="control" role="group" aria-label="Style" data-i18n-attr="aria-label:lab.group.style.aria">
+              <span class="control__label" data-i18n="lab.label.style">Style</span>
+              <div class="style-tabs" id="style-tabs">
+                <button class="style-tab is-active" type="button" data-style="Aurora" aria-pressed="true"><span class="style-tab__idx">01</span>Aurora</button>
+                <button class="style-tab" type="button" data-style="Glass" aria-pressed="false"><span class="style-tab__idx">02</span>Glass</button>
+                <button class="style-tab" type="button" data-style="Terminal" aria-pressed="false"><span class="style-tab__idx">03</span>Terminal</button>
+                <button class="style-tab" type="button" data-style="Neon" aria-pressed="false"><span class="style-tab__idx">04</span>Neon</button>
+              </div>
+            </div>
+            <p class="console__hint"><span class="console__hint-label" data-i18n="lab.hint.label">One memory per style</span><span data-memory>Aurora → Ribbons · Glass → Caustics · Terminal → Trace · Neon → Fibers</span></p>
+          </div>
+        </div>
+
+        <div class="style-groups">
+          <section class="style-group is-active" data-group="Aurora" aria-labelledby="group-aurora">
+            <header class="style-group__head">
+              <span class="style-group__idx" aria-hidden="true">01</span>
+              <div class="style-group__title">
+                <h3 id="group-aurora">Aurora</h3>
+                <p data-i18n="lab.group.aurora.desc">Soft colour blooms behind the canvas, rounder cards and a gentle drift.</p>
+              </div>
+              <span class="style-group__state"><i class="dot" aria-hidden="true"></i><span data-group-state data-i18n="lab.group.aurora.state">On stage · Ribbons</span></span>
+            </header>
+            <div class="tiles" role="group" aria-label="Aurora backdrops" data-i18n-attr="aria-label:aria.backdrops.aurora">
+              <button class="tile is-active" type="button" data-key="aurora/ribbons" data-style="Aurora" data-variant="Ribbons" aria-pressed="true">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">01</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Ribbons</span><span class="tile__slug">aurora/ribbons</span></span>
+              </button>
+              <button class="tile" type="button" data-key="aurora/veil" data-style="Aurora" data-variant="Veil" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">02</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Veil</span><span class="tile__slug">aurora/veil</span></span>
+              </button>
+              <button class="tile" type="button" data-key="aurora/ripples" data-style="Aurora" data-variant="Ripples" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">03</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Ripples</span><span class="tile__slug">aurora/ripples</span></span>
+              </button>
+              <button class="tile" type="button" data-key="aurora/halo" data-style="Aurora" data-variant="Halo" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">04</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Halo</span><span class="tile__slug">aurora/halo</span></span>
+              </button>
+            </div>
+          </section>
+
+          <section class="style-group" data-group="Glass" aria-labelledby="group-glass">
+            <header class="style-group__head">
+              <span class="style-group__idx" aria-hidden="true">02</span>
+              <div class="style-group__title">
+                <h3 id="group-glass">Glass</h3>
+                <p data-i18n="lab.group.glass.desc">Translucent cards with a lit edge and airy corners.</p>
+              </div>
+              <span class="style-group__state"><i class="dot" aria-hidden="true"></i><span data-group-state data-i18n="lab.group.glass.state">Remembers Caustics</span></span>
+            </header>
+            <div class="tiles" role="group" aria-label="Glass backdrops" data-i18n-attr="aria-label:aria.backdrops.glass">
+              <button class="tile" type="button" data-key="glass/caustics" data-style="Glass" data-variant="Caustics" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">01</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Caustics</span><span class="tile__slug">glass/caustics</span></span>
+              </button>
+              <button class="tile" type="button" data-key="glass/prism" data-style="Glass" data-variant="Prism" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">02</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Prism</span><span class="tile__slug">glass/prism</span></span>
+              </button>
+              <button class="tile" type="button" data-key="glass/bokeh" data-style="Glass" data-variant="Bokeh" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">03</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Bokeh</span><span class="tile__slug">glass/bokeh</span></span>
+              </button>
+              <button class="tile" type="button" data-key="glass/facets" data-style="Glass" data-variant="Facets" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">04</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Facets</span><span class="tile__slug">glass/facets</span></span>
+              </button>
+            </div>
+          </section>
+
+          <section class="style-group" data-group="Terminal" aria-labelledby="group-terminal">
+            <header class="style-group__head">
+              <span class="style-group__idx" aria-hidden="true">03</span>
+              <div class="style-group__title">
+                <h3 id="group-terminal">Terminal</h3>
+                <p data-i18n="lab.group.terminal.desc">Sharp corners and a quiet monochrome frame.</p>
+              </div>
+              <span class="style-group__state"><i class="dot" aria-hidden="true"></i><span data-group-state data-i18n="lab.group.terminal.state">Remembers Trace</span></span>
+            </header>
+            <div class="tiles" role="group" aria-label="Terminal backdrops" data-i18n-attr="aria-label:aria.backdrops.terminal">
+              <button class="tile" type="button" data-key="terminal/trace" data-style="Terminal" data-variant="Trace" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">01</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Trace</span><span class="tile__slug">terminal/trace</span></span>
+              </button>
+              <button class="tile" type="button" data-key="terminal/rain" data-style="Terminal" data-variant="Rain" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">02</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Rain</span><span class="tile__slug">terminal/rain</span></span>
+              </button>
+              <button class="tile" type="button" data-key="terminal/circuit" data-style="Terminal" data-variant="Circuit" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">03</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Circuit</span><span class="tile__slug">terminal/circuit</span></span>
+              </button>
+              <button class="tile" type="button" data-key="terminal/radar" data-style="Terminal" data-variant="Radar" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">04</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Radar</span><span class="tile__slug">terminal/radar</span></span>
+              </button>
+            </div>
+          </section>
+
+          <section class="style-group" data-group="Neon" aria-labelledby="group-neon">
+            <header class="style-group__head">
+              <span class="style-group__idx" aria-hidden="true">04</span>
+              <div class="style-group__title">
+                <h3 id="group-neon">Neon</h3>
+                <p data-i18n="lab.group.neon.desc">Accent glow over deep surfaces with crisp light edges.</p>
+              </div>
+              <span class="style-group__state"><i class="dot" aria-hidden="true"></i><span data-group-state data-i18n="lab.group.neon.state">Remembers Fibers</span></span>
+            </header>
+            <div class="tiles" role="group" aria-label="Neon backdrops" data-i18n-attr="aria-label:aria.backdrops.neon">
+              <button class="tile" type="button" data-key="neon/fibers" data-style="Neon" data-variant="Fibers" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">01</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Fibers</span><span class="tile__slug">neon/fibers</span></span>
+              </button>
+              <button class="tile" type="button" data-key="neon/grid" data-style="Neon" data-variant="Grid" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">02</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Grid</span><span class="tile__slug">neon/grid</span></span>
+              </button>
+              <button class="tile" type="button" data-key="neon/tunnel" data-style="Neon" data-variant="Tunnel" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">03</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Tunnel</span><span class="tile__slug">neon/tunnel</span></span>
+              </button>
+              <button class="tile" type="button" data-key="neon/bolt" data-style="Neon" data-variant="Bolt" aria-pressed="false">
+                <span class="tile__frame"><canvas class="tile__canvas" width="480" height="300" aria-hidden="true"></canvas><span class="tile__index" aria-hidden="true">04</span><span class="tile__radio" aria-hidden="true"></span></span>
+                <span class="tile__meta"><span class="tile__name">Bolt</span><span class="tile__slug">neon/bolt</span></span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <p class="lab-note" data-reveal data-i18n="lab.note">Static previews sit at the app’s rest phase, 0.125. In the app the drift runs on a 22-second loop and settles when Reduce Motion is on.</p>
+      </div>
+    </section>
+
+    <!-- 02 · Four skins -->
+    <section class="styles section" id="styles" data-near="styles" aria-labelledby="styles-title">
+      <div class="wrap">
+        <header class="section-head section-head--split" data-reveal>
+          <div class="section-head__lead">
+            <p class="overline"><span class="overline__idx">02</span><span class="overline__sep" aria-hidden="true">/</span> <span data-i18n="styles.overline">Four skins</span></p>
+            <h2 class="display" id="styles-title" data-i18n-html="styles.title">Four moods. <em>Zero half-measures.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lede" data-i18n="styles.lede">Four hand-tuned skins share one canvas. Each bends the same shader into its own material — soft bloom, lit glass, a monochrome signal or raw neon — with four backdrops apiece.</p>
+            <p class="head-meta">Aurora <span aria-hidden="true">·</span> Glass <span aria-hidden="true">·</span> Terminal <span aria-hidden="true">·</span> Neon</p>
+          </div>
+        </header>
+
+        <div class="skins">
+          <article class="skin" data-skin="Aurora" data-default-key="aurora/ribbons" data-mode="dark" data-reveal>
+            <div class="skin__media">
+              <div class="skin__frame">
+                <canvas class="skin__canvas" width="960" height="600" aria-hidden="true"></canvas>
+                <span class="skin__tag" aria-hidden="true" data-i18n="styles.aurora.tag">Aurora · Ribbons — still 0.125 / dark</span>
+              </div>
+            </div>
+            <div class="skin__copy">
+              <p class="skin__index"><span>A / 01</span><i class="skin__rule" aria-hidden="true"></i><span data-i18n="mode.dark">Dark</span></p>
+              <h3 class="skin__name">Aurora</h3>
+              <p class="skin__tagline" data-i18n="styles.aurora.tagline">Light as a material.</p>
+              <p class="skin__desc" data-i18n="lab.group.aurora.desc">Soft colour blooms behind the canvas, rounder cards and a gentle drift.</p>
+              <ul class="skin__variants" aria-label="Aurora backdrops" data-i18n-attr="aria-label:aria.backdrops.aurora">
+                <li>Ribbons</li><li>Veil</li><li>Ripples</li><li>Halo</li>
+              </ul>
+              <button class="text-link skin__open" type="button" data-open-style="Aurora"><span data-i18n="styles.open">Open in the lab</span><span class="text-link__arrow" aria-hidden="true">↑</span></button>
+            </div>
+          </article>
+
+          <article class="skin" data-skin="Glass" data-default-key="glass/caustics" data-mode="light" data-reveal>
+            <div class="skin__media">
+              <div class="skin__frame">
+                <canvas class="skin__canvas" width="960" height="600" aria-hidden="true"></canvas>
+                <span class="skin__tag" aria-hidden="true" data-i18n="styles.glass.tag">Glass · Caustics — still 0.125 / light</span>
+              </div>
+            </div>
+            <div class="skin__copy">
+              <p class="skin__index"><span>A / 02</span><i class="skin__rule" aria-hidden="true"></i><span data-i18n="mode.light">Light</span></p>
+              <h3 class="skin__name">Glass</h3>
+              <p class="skin__tagline" data-i18n="styles.glass.tagline">Refraction, not decoration.</p>
+              <p class="skin__desc" data-i18n="lab.group.glass.desc">Translucent cards with a lit edge and airy corners.</p>
+              <ul class="skin__variants" aria-label="Glass backdrops" data-i18n-attr="aria-label:aria.backdrops.glass">
+                <li>Caustics</li><li>Prism</li><li>Bokeh</li><li>Facets</li>
+              </ul>
+              <button class="text-link skin__open" type="button" data-open-style="Glass"><span data-i18n="styles.open">Open in the lab</span><span class="text-link__arrow" aria-hidden="true">↑</span></button>
+            </div>
+          </article>
+
+          <article class="skin" data-skin="Terminal" data-default-key="terminal/trace" data-mode="dark" data-reveal>
+            <div class="skin__media">
+              <div class="skin__frame">
+                <canvas class="skin__canvas" width="960" height="600" aria-hidden="true"></canvas>
+                <span class="skin__tag" aria-hidden="true" data-i18n="styles.terminal.tag">Terminal · Trace — still 0.125 / dark</span>
+              </div>
+            </div>
+            <div class="skin__copy">
+              <p class="skin__index"><span>A / 03</span><i class="skin__rule" aria-hidden="true"></i><span data-i18n="mode.dark">Dark</span></p>
+              <h3 class="skin__name">Terminal</h3>
+              <p class="skin__tagline" data-i18n="styles.terminal.tagline">Signal in the noise.</p>
+              <p class="skin__desc" data-i18n="lab.group.terminal.desc">Sharp corners and a quiet monochrome frame.</p>
+              <ul class="skin__variants" aria-label="Terminal backdrops" data-i18n-attr="aria-label:aria.backdrops.terminal">
+                <li>Trace</li><li>Rain</li><li>Circuit</li><li>Radar</li>
+              </ul>
+              <button class="text-link skin__open" type="button" data-open-style="Terminal"><span data-i18n="styles.open">Open in the lab</span><span class="text-link__arrow" aria-hidden="true">↑</span></button>
+            </div>
+          </article>
+
+          <article class="skin" data-skin="Neon" data-default-key="neon/fibers" data-mode="dark" data-reveal>
+            <div class="skin__media">
+              <div class="skin__frame">
+                <canvas class="skin__canvas" width="960" height="600" aria-hidden="true"></canvas>
+                <span class="skin__tag" aria-hidden="true" data-i18n="styles.neon.tag">Neon · Fibers — still 0.125 / dark</span>
+              </div>
+            </div>
+            <div class="skin__copy">
+              <p class="skin__index"><span>A / 04</span><i class="skin__rule" aria-hidden="true"></i><span data-i18n="mode.dark">Dark</span></p>
+              <h3 class="skin__name">Neon</h3>
+              <p class="skin__tagline" data-i18n="styles.neon.tagline">High voltage, low effort.</p>
+              <p class="skin__desc" data-i18n="lab.group.neon.desc">Accent glow over deep surfaces with crisp light edges.</p>
+              <ul class="skin__variants" aria-label="Neon backdrops" data-i18n-attr="aria-label:aria.backdrops.neon">
+                <li>Fibers</li><li>Grid</li><li>Tunnel</li><li>Bolt</li>
+              </ul>
+              <button class="text-link skin__open" type="button" data-open-style="Neon"><span data-i18n="styles.open">Open in the lab</span><span class="text-link__arrow" aria-hidden="true">↑</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Real screens (paper) -->
+    <section class="screens section" id="screens" data-near="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <header class="section-head section-head--split" data-reveal>
+          <div class="section-head__lead">
+            <p class="overline"><span class="overline__idx">03</span><span class="overline__sep" aria-hidden="true">/</span> <span data-i18n="screens.overline">Shot on device</span></p>
+            <h2 class="display" id="screens-title" data-i18n-html="screens.title">Not renders. <em>Real screens.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lede" data-i18n="screens.lede">Captured on the Android emulator from the signed visual build. Phone at 1080 × 2400; tablet at 1280 × 800 dp in landscape.</p>
+            <p class="head-meta head-meta--paper" data-i18n="screens.meta">Click any frame to open it full size</p>
+          </div>
+        </header>
+
+        <div class="bento">
+          <button class="shot shot--lead" type="button" data-shot data-i18n-shot="shots.veilLight" data-shape="phone" data-full="assets/shots/hero-light.webp" data-title="Aurora · Veil — light" data-caption="A deep multiply tint keeps dark text crisp on a pale canvas." data-tag="Phone · 1080 × 2400" data-reveal>
+            <span class="phone-frame phone-frame--lg">
+              <img src="assets/shots/hero-light.webp" width="720" height="1600" alt="Aurora · Veil — light: a light session with a pale multiply-tinted backdrop." data-i18n-attr="alt:shots.veilLight.alt" loading="lazy" decoding="async">
+            </span>
+            <span class="shot__cap">
+              <span class="shot__idx"><span>A / 01</span><span class="shot__tag" data-i18n="shots.veilLight.tag">Phone · 1080 × 2400</span></span>
+              <span class="shot__title-row"><span class="shot__title" data-i18n="shots.veilLight.title">Aurora · Veil — light</span><span class="shot__arrow" aria-hidden="true">↗</span></span>
+              <span class="shot__text" data-i18n="shots.veilLight.caption">A deep multiply tint keeps dark text crisp on a pale canvas.</span>
+            </span>
+          </button>
+
+          <button class="shot shot--lead" type="button" data-shot data-i18n-shot="shots.ribbonsDark" data-shape="phone" data-full="assets/shots/hero-dark.webp" data-title="Aurora · Ribbons — dark" data-caption="Hot-core emission in the theme palette, nothing between you and the code." data-tag="Phone · 1080 × 2400" data-reveal>
+            <span class="phone-frame phone-frame--lg">
+              <img src="assets/shots/hero-dark.webp" width="720" height="1600" alt="Aurora · Ribbons — dark: a dark session with bright silk ribbons behind the interface." data-i18n-attr="alt:shots.ribbonsDark.alt" loading="lazy" decoding="async">
+            </span>
+            <span class="shot__cap">
+              <span class="shot__idx"><span>B / 02</span><span class="shot__tag" data-i18n="shots.ribbonsDark.tag">Phone · 1080 × 2400</span></span>
+              <span class="shot__title-row"><span class="shot__title" data-i18n="shots.ribbonsDark.title">Aurora · Ribbons — dark</span><span class="shot__arrow" aria-hidden="true">↗</span></span>
+              <span class="shot__text" data-i18n="shots.ribbonsDark.caption">Hot-core emission in the theme palette, nothing between you and the code.</span>
+            </span>
+          </button>
+
+          <aside class="bento__note" data-reveal>
+            <div class="bento__note-top"><span data-i18n="screens.note.fig">FIG. 01 — 06</span><span data-i18n="screens.note.kicker">Emulator capture</span></div>
+            <p class="bento__note-quote" data-i18n-html="screens.note.quote">Real pixels, <em>zero retouching.</em></p>
+            <p class="bento__note-body" data-i18n="screens.note.body">Tap any frame to open it full size. Screenshots come straight from the signed build running on the Android emulator — status bar, motion and all.</p>
+            <div class="bento__note-foot"><span>v0.1.0-a41d3c4</span><span data-i18n="screens.note.build">Signed visual build</span></div>
+          </aside>
+
+          <button class="shot shot--small" type="button" data-shot data-i18n-shot="shots.pickerLight" data-shape="phone" data-full="assets/shots/appearance-light-aurora.webp" data-title="The picker, light" data-caption="Four Aurora backdrops, live previews, remembered per style." data-tag="Phone · 1080 × 2400" data-reveal>
+            <span class="phone-frame">
+              <img src="assets/shots/appearance-light-aurora.webp" width="720" height="1600" alt="The Appearance picker in light mode showing four Aurora backdrop previews." data-i18n-attr="alt:shots.pickerLight.alt" loading="lazy" decoding="async">
+            </span>
+            <span class="shot__cap">
+              <span class="shot__idx"><span>C / 03</span><span class="shot__tag" data-i18n="shots.pickerLight.tag">Phone · 1080 × 2400</span></span>
+              <span class="shot__title-row"><span class="shot__title" data-i18n="shots.pickerLight.title">The picker, light</span><span class="shot__arrow" aria-hidden="true">↗</span></span>
+              <span class="shot__text" data-i18n="shots.pickerLight.caption">Four Aurora backdrops, live previews, remembered per style.</span>
+            </span>
+          </button>
+
+          <button class="shot shot--small" type="button" data-shot data-i18n-shot="shots.pickerDark" data-shape="phone" data-full="assets/shots/appearance-dark-aurora.webp" data-title="The picker, dark" data-caption="Aurora · Veil selected — the whole app repaints." data-tag="Phone · 1080 × 2400" data-reveal>
+            <span class="phone-frame">
+              <img src="assets/shots/appearance-dark-aurora.webp" width="720" height="1600" alt="The Appearance picker in dark mode with Aurora · Veil selected." data-i18n-attr="alt:shots.pickerDark.alt" loading="lazy" decoding="async">
+            </span>
+            <span class="shot__cap">
+              <span class="shot__idx"><span>D / 04</span><span class="shot__tag" data-i18n="shots.pickerDark.tag">Phone · 1080 × 2400</span></span>
+              <span class="shot__title-row"><span class="shot__title" data-i18n="shots.pickerDark.title">The picker, dark</span><span class="shot__arrow" aria-hidden="true">↗</span></span>
+              <span class="shot__text" data-i18n="shots.pickerDark.caption">Aurora · Veil selected — the whole app repaints.</span>
+            </span>
+          </button>
+
+          <button class="shot shot--small" type="button" data-shot data-i18n-shot="shots.thoughts" data-shape="phone" data-full="assets/shots/session-dark-tools.webp" data-title="Thoughts, collapsed" data-caption="Thoughts fold into one line; tap to open, tap to fold back." data-tag="Phone · 1080 × 2400" data-reveal>
+            <span class="phone-frame">
+              <img src="assets/shots/session-dark-tools.webp" width="720" height="1600" alt="A dark session screen showing collapsed thoughts above the tool activity." data-i18n-attr="alt:shots.thoughts.alt" loading="lazy" decoding="async">
+            </span>
+            <span class="shot__cap">
+              <span class="shot__idx"><span>E / 05</span><span class="shot__tag" data-i18n="shots.thoughts.tag">Phone · 1080 × 2400</span></span>
+              <span class="shot__title-row"><span class="shot__title" data-i18n="shots.thoughts.title">Thoughts, collapsed</span><span class="shot__arrow" aria-hidden="true">↗</span></span>
+              <span class="shot__text" data-i18n="shots.thoughts.caption">Thoughts fold into one line; tap to open, tap to fold back.</span>
+            </span>
+          </button>
+
+          <button class="shot shot--small" type="button" data-shot data-i18n-shot="shots.classicFlat" data-shape="phone" data-full="assets/shots/appearance-classic.webp" data-title="Classic stays flat" data-caption="No backdrop section, no shader, no drift." data-tag="Phone · 1080 × 2400" data-reveal>
+            <span class="phone-frame">
+              <img src="assets/shots/appearance-classic.webp" width="720" height="1600" alt="The Appearance picker in Classic style: flat surfaces with no backdrop section." data-i18n-attr="alt:shots.classicFlat.alt" loading="lazy" decoding="async">
+            </span>
+            <span class="shot__cap">
+              <span class="shot__idx"><span>F / 06</span><span class="shot__tag" data-i18n="shots.classicFlat.tag">Phone · 1080 × 2400</span></span>
+              <span class="shot__title-row"><span class="shot__title" data-i18n="shots.classicFlat.title">Classic stays flat</span><span class="shot__arrow" aria-hidden="true">↗</span></span>
+              <span class="shot__text" data-i18n="shots.classicFlat.caption">No backdrop section, no shader, no drift.</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Tablet feature -->
+        <div class="tablet-feature">
+          <header class="tablet-feature__head" data-reveal>
+            <div>
+              <p class="overline"><span class="overline__idx">03b</span><span class="overline__sep" aria-hidden="true">/</span> <span data-i18n="screens.tablet.overline">Large screens</span></p>
+              <h3 class="tablet-feature__title" data-i18n-html="screens.tablet.title">1280 × 800&nbsp;dp, <em>no phone tricks.</em></h3>
+            </div>
+            <div class="tablet-feature__aside">
+              <p data-i18n="screens.tablet.body">The Backdrop picker steps from two columns to four across the width, and the same live shader runs edge to edge behind the session.</p>
+              <ul class="tablet-specs" aria-label="Tablet details" data-i18n-attr="aria-label:screens.tablet.specsAria">
+                <li data-i18n="screens.tablet.spec1">16:10 landscape</li>
+                <li data-i18n="screens.tablet.spec2">Two-pane session</li>
+                <li data-i18n="screens.tablet.spec3">Four tiles across</li>
+              </ul>
+            </div>
+          </header>
+
+          <div class="tablet-stack">
+            <button class="tablet-shot" type="button" data-shot data-i18n-shot="shots.tabletLight" data-shape="wide" data-full="assets/shots/tablet-light-session.webp" data-title="Glass · Facets — light on tablet" data-caption="Two panes, one live shader running edge to edge behind the session." data-tag="Tablet · 1280 × 800 dp" data-reveal>
+              <span class="tablet-frame">
+                <img src="assets/shots/tablet-light-session.webp" width="1600" height="935" alt="Tablet landscape screenshot of a light session in Glass · Facets styling with the sidebar, transcript and right pane." data-i18n-attr="alt:shots.tabletLight.alt" loading="lazy" decoding="async">
+              </span>
+              <span class="tablet-shot__cap">
+                <span class="tablet-shot__cap-main">
+                  <span class="tablet-shot__title"><span data-i18n="shots.tabletLight.shortTitle">Glass · Facets, light</span> <span class="shot__arrow" aria-hidden="true">↗</span></span>
+                  <span class="tablet-shot__text" data-i18n="shots.tabletLight.caption">Two panes, one live shader running edge to edge behind the session.</span>
+                </span>
+                <span class="tablet-shot__tag" data-i18n="shots.tabletLight.tag">Tablet · 1280 × 800 dp</span>
+              </span>
+            </button>
+
+            <button class="tablet-shot tablet-shot--offset" type="button" data-shot data-i18n-shot="shots.tabletDark" data-shape="wide" data-full="assets/shots/tablet-dark-appearance.webp" data-title="Four across, dark" data-caption="The Backdrop picker steps up to four tiles in a row on tablet." data-tag="Tablet · 1280 × 800 dp" data-reveal>
+              <span class="tablet-frame">
+                <img src="assets/shots/tablet-dark-appearance.webp" width="1600" height="935" alt="Tablet landscape screenshot of the dark Appearance picker with four backdrop tiles across the width." data-i18n-attr="alt:shots.tabletDark.alt" loading="lazy" decoding="async">
+              </span>
+              <span class="tablet-shot__cap">
+                <span class="tablet-shot__cap-main">
+                  <span class="tablet-shot__title"><span data-i18n="shots.tabletDark.shortTitle">Four across, dark</span> <span class="shot__arrow" aria-hidden="true">↗</span></span>
+                  <span class="tablet-shot__text" data-i18n="shots.tabletDark.caption">The Backdrop picker steps up to four tiles in a row on tablet.</span>
+                </span>
+                <span class="tablet-shot__tag" data-i18n="shots.tabletDark.tag">Tablet · 1280 × 800 dp</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Theme strip -->
+        <div class="palettes">
+          <header class="palettes__head" data-reveal>
+            <h3 class="palettes__title" data-i18n="screens.palettes.title">Same shader, eight palettes.</h3>
+            <p class="palettes__note" data-i18n="screens.palettes.note">Six dark frames, six light frames. The backdrop repaints with every theme’s own tokens — hover to hold a row.</p>
+          </header>
+          <div class="palettes__rows" data-reveal>
+            <div class="palette-marquee" role="group" aria-label="Dark theme screenshots" data-i18n-attr="aria-label:screens.palettes.darkAria">
+              <div class="palette-track">
+                <div class="palette-group">
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-matrix.webp" width="720" height="1600" decoding="async" alt="Matrix theme in dark mode with the Neon · Grid backdrop" data-i18n-attr="alt:palette.dark.matrix"></span><figcaption>Matrix · Neon / Grid</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-gruvbox.webp" width="720" height="1600" decoding="async" alt="Gruvbox theme in dark mode with the Aurora · Halo backdrop" data-i18n-attr="alt:palette.dark.gruvbox"></span><figcaption>Gruvbox · Aurora / Halo</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-rosepine.webp" width="720" height="1600" decoding="async" alt="Rosé Pine theme in dark mode with the Glass · Prism backdrop" data-i18n-attr="alt:palette.dark.rosepine"></span><figcaption>Rosé Pine · Glass / Prism</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-tokyonight.webp" width="720" height="1600" decoding="async" alt="Tokyo Night theme in dark mode with the Terminal · Rain backdrop" data-i18n-attr="alt:palette.dark.tokyonight"></span><figcaption>Tokyo Night · Terminal / Rain</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-catppuccin.webp" width="720" height="1600" decoding="async" alt="Catppuccin theme in dark mode with the Glass · Caustics backdrop" data-i18n-attr="alt:palette.dark.catppuccin"></span><figcaption>Catppuccin · Glass / Caustics</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-dracula.webp" width="720" height="1600" decoding="async" alt="Dracula theme in dark mode with the Terminal · Radar backdrop" data-i18n-attr="alt:palette.dark.dracula"></span><figcaption>Dracula · Terminal / Radar</figcaption></figure>
+                </div>
+                <div class="palette-group" aria-hidden="true">
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-matrix.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>Matrix · Neon / Grid</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-gruvbox.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>Gruvbox · Aurora / Halo</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-rosepine.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>Rosé Pine · Glass / Prism</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-tokyonight.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>Tokyo Night · Terminal / Rain</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-catppuccin.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>Catppuccin · Glass / Caustics</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-dark-dracula.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>Dracula · Terminal / Radar</figcaption></figure>
+                </div>
+              </div>
+            </div>
+
+            <div class="palette-marquee palette-marquee--reverse" role="group" aria-label="Light theme screenshots" data-i18n-attr="aria-label:screens.palettes.lightAria">
+              <div class="palette-track">
+                <div class="palette-group">
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-tokyonight.webp" width="720" height="1600" decoding="async" alt="Tokyo Night theme in light mode with the Aurora · Halo backdrop" data-i18n-attr="alt:palette.light.tokyonight"></span><figcaption>Tokyo Night · Aurora / Halo</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-gruvbox.webp" width="720" height="1600" decoding="async" alt="Gruvbox theme in light mode with the Glass · Bokeh backdrop" data-i18n-attr="alt:palette.light.gruvbox"></span><figcaption>Gruvbox · Glass / Bokeh</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-rosepine.webp" width="720" height="1600" decoding="async" alt="Rosé Pine theme in light mode with the Neon · Tunnel backdrop" data-i18n-attr="alt:palette.light.rosepine"></span><figcaption>Rosé Pine · Neon / Tunnel</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-github.webp" width="720" height="1600" decoding="async" alt="GitHub theme in light mode with the Terminal · Trace backdrop" data-i18n-attr="alt:palette.light.github"></span><figcaption>GitHub · Terminal / Trace</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-catppuccin.webp" width="720" height="1600" decoding="async" alt="Catppuccin theme in light mode with the Aurora · Ripples backdrop" data-i18n-attr="alt:palette.light.catppuccin"></span><figcaption>Catppuccin · Aurora / Ripples</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-dracula.webp" width="720" height="1600" decoding="async" alt="Dracula theme in light mode with the Neon · Bolt backdrop" data-i18n-attr="alt:palette.light.dracula"></span><figcaption>Dracula · Neon / Bolt</figcaption></figure>
+                </div>
+                <div class="palette-group" aria-hidden="true">
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-tokyonight.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>Tokyo Night · Aurora / Halo</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-gruvbox.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>Gruvbox · Glass / Bokeh</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-rosepine.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>Rosé Pine · Neon / Tunnel</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-github.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>GitHub · Terminal / Trace</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-catppuccin.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>Catppuccin · Aurora / Ripples</figcaption></figure>
+                  <figure class="palette-card"><span class="phone-frame"><img src="assets/shots/theme-light-dracula.webp" width="720" height="1600" decoding="async" alt=""></span><figcaption>Dracula · Neon / Bolt</figcaption></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Field notes -->
+    <section class="notes section" id="notes" aria-labelledby="notes-title">
+      <div class="wrap">
+        <header class="section-head section-head--split" data-reveal>
+          <div class="section-head__lead">
+            <p class="overline"><span class="overline__idx">04</span><span class="overline__sep" aria-hidden="true">/</span> <span data-i18n="notes.overline">Field notes</span></p>
+            <h2 class="display" id="notes-title" data-i18n-html="notes.title">Engineered to sit <em>behind</em> the work.</h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lede" data-i18n="notes.lede">Eight decisions that keep the motion on the canvas and the interface out of your way.</p>
+          </div>
+        </header>
+
+        <div class="notes__quote" data-reveal>
+          <blockquote>
+            <p data-i18n-html="notes.quote">A backdrop should never win a fight with <em>your code.</em></p>
+          </blockquote>
+          <div class="notes__quote-copy">
+            <p data-i18n="notes.quoteBody">It is the one rule every shader, token and animation in the app answers to. Hot cores stay behind cards, light mode multiplies a deep tint into the canvas, and motion settles whenever it stops being useful — out of the foreground, under Reduce Motion or in Calm.</p>
+          </div>
+        </div>
+
+        <ol class="note-grid">
+          <li class="note" data-reveal>
+            <span class="note__num" aria-hidden="true">01</span>
+            <div><h3 data-i18n="notes.1.title">Real shaders, not gradients</h3><p data-i18n="notes.1.body">Sixteen AGSL programs draw every frame on the GPU; this page runs the same sources as WebGL2.</p></div>
+          </li>
+          <li class="note" data-reveal>
+            <span class="note__num" aria-hidden="true">02</span>
+            <div><h3 data-i18n="notes.2.title">Theme-true colour</h3><p data-i18n="notes.2.body">Hot cores, deep tints and all three accents come from the active theme’s palette tokens, in light and dark.</p></div>
+          </li>
+          <li class="note" data-reveal>
+            <span class="note__num" aria-hidden="true">03</span>
+            <div><h3 data-i18n="notes.3.title">One memory per style</h3><p data-i18n="notes.3.body">Aurora can keep Veil while Glass keeps Facets; every choice persists in app storage.</p></div>
+          </li>
+          <li class="note" data-reveal>
+            <span class="note__num" aria-hidden="true">04</span>
+            <div><h3 data-i18n="notes.4.title">Light is not an afterthought</h3><p data-i18n="notes.4.body">Light mode multiplies a deep tint onto the theme canvas, with a per-variant gain so every backdrop stays subtle and legible.</p></div>
+          </li>
+          <li class="note" data-reveal>
+            <span class="note__num" aria-hidden="true">05</span>
+            <div><h3 data-i18n="notes.5.title">Motion that knows when to stop</h3><p data-i18n="notes.5.body">The drift pauses when the app is not in front; Reduce Motion or Calm holds the rest frame.</p></div>
+          </li>
+          <li class="note" data-reveal>
+            <span class="note__num" aria-hidden="true">06</span>
+            <div><h3 data-i18n="notes.6.title">High contrast, handled</h3><p data-i18n="notes.6.body">Shader strength drops to 60% so the canvas never competes with text.</p></div>
+          </li>
+          <li class="note" data-reveal>
+            <span class="note__num" aria-hidden="true">07</span>
+            <div><h3 data-i18n="notes.7.title">Classic stays flat</h3><p data-i18n="notes.7.body">No backdrop section, no shader, no drift; the flat style is untouched.</p></div>
+          </li>
+          <li class="note" data-reveal>
+            <span class="note__num" aria-hidden="true">08</span>
+            <div><h3 data-i18n="notes.8.title">Quiet interface details</h3><p data-i18n="notes.8.body">Thoughts start collapsed; backdrop tiles are 48 dp touch targets; the grid is two across on a phone and four on a tablet.</p></div>
+          </li>
+        </ol>
+
+        <ul class="spec-ribbon" aria-label="At a glance" data-i18n-attr="aria-label:notes.spec.aria" data-reveal>
+          <li data-i18n-html="notes.spec.1"><strong>16</strong> AGSL shaders</li>
+          <li data-i18n-html="notes.spec.2"><strong>4</strong> styles</li>
+          <li data-i18n-html="notes.spec.3"><strong>8</strong> palettes shown</li>
+          <li data-i18n="notes.spec.4">Dark + Light</li>
+          <li data-i18n-html="notes.spec.5"><strong>60%</strong> high-contrast strength</li>
+          <li data-i18n-html="notes.spec.6"><strong>22 s</strong> drift loop</li>
+          <li data-i18n-html="notes.spec.7"><strong>48 dp</strong> touch targets</li>
+          <li data-i18n="notes.spec.8">Android 13+</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 · Download -->
+    <section class="cta section" id="download" data-near="download" aria-labelledby="download-title">
+      <div class="cta__bg" aria-hidden="true">
+        <div class="cta__halo-wrap" data-still-halo>
+          <canvas class="cta__halo-canvas" id="halo-canvas" width="1600" height="1000"></canvas>
+        </div>
+        <div class="cta__scrim"></div>
+        <span class="cta__ghost">Voltage</span>
+      </div>
+
+      <div class="wrap cta__inner">
+        <div class="cta__main">
+          <header data-reveal>
+            <p class="overline"><span class="overline__idx">05</span><span class="overline__sep" aria-hidden="true">/</span> <span data-i18n="cta.overline">Download</span></p>
+            <h2 class="cta__title" id="download-title" data-i18n-html="cta.title">Put a little <em>voltage</em> in your pocket.</h2>
+            <p class="cta__copy" data-i18n="cta.copy">The rolling visual pre-release for Android. Signed with the fork’s fixed visual key, so each new build installs straight over the last one and keeps your data.</p>
+          </header>
+
+          <div class="cta__actions" data-reveal>
+            <a class="btn btn--primary" href="https://github.com/tema2637/opencode-mobile/releases/download/visual/latest/opencode-visual.apk" download>
+              <span data-i18n="hero.cta.download">Download APK</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/tema2637/opencode-mobile/releases/tag/visual/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="cta.release">Release page</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link cta__source" href="https://github.com/tema2637/opencode-mobile" target="_blank" rel="noopener noreferrer"><span data-i18n="cta.source">Source</span><span class="text-link__arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="cta__panels">
+          <article class="panel spec-card" data-reveal>
+            <header class="panel__head">
+              <h3 data-i18n="cta.manifest.title">Build manifest</h3>
+              <span class="panel__badge" data-i18n="cta.manifest.badge">Signed · Visual</span>
+            </header>
+            <dl class="spec-list">
+              <div><dt data-i18n="cta.manifest.version">Version</dt><dd data-manifest="version">0.1.0-a41d3c4</dd></div>
+              <div><dt data-i18n="cta.manifest.versionCode">Version code</dt><dd data-manifest="code">32</dd></div>
+              <div><dt data-i18n="cta.manifest.size">Size</dt><dd data-i18n-html="cta.manifest.sizeValue" data-manifest="sizeValue">54.9 MB <span>(54,889,960 bytes)</span></dd></div>
+              <div><dt data-i18n="cta.manifest.android">Android</dt><dd data-i18n-html="cta.manifest.androidValue">13+ <span>(minSdk 33)</span></dd></div>
+            </dl>
+            <div class="hash-row">
+              <div class="hash-row__text">
+                <span class="hash-row__label" id="sha-label">SHA-256</span>
+                <code data-manifest="sha">bdbb0a649eb41adac578e704a0f7ffa2ce603a48f5134abbc7062315252f2551</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy="bdbb0a649eb41adac578e704a0f7ffa2ce603a48f5134abbc7062315252f2551" data-manifest-copy="sha" data-copy-status-key="copy.status.hash" aria-label="Copy SHA-256" data-i18n-attr="aria-label:copy.aria.hash"><span data-copy-label data-i18n="copy.action">Copy</span></button>
+            </div>
+          </article>
+
+          <article class="panel term-card" data-reveal>
+            <header class="panel__head">
+              <h3 data-i18n="cta.term.title">Install from the terminal</h3>
+              <span class="panel__badge panel__badge--mono">adb</span>
+            </header>
+            <div class="term">
+              <pre><code><span class="term__prompt">$</span> adb install -r opencode-visual.apk</code></pre>
+              <button class="copy-btn copy-btn--term" type="button" data-copy="adb install -r opencode-visual.apk" data-copy-status-key="copy.status.adb" aria-label="Copy ADB install command" data-i18n-attr="aria-label:copy.aria.adb"><span data-copy-label data-i18n="copy.action">Copy</span></button>
+            </div>
+            <p class="term__result" data-i18n-html="cta.term.result"><span class="term__ok">Success</span> — data preserved</p>
+            <p class="term__note" data-i18n="cta.term.note">Installs over earlier visual builds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__ghost" aria-hidden="true">Visual Edition</span>
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#top" aria-label="Kaleido — Visual Edition, back to top" data-i18n-attr="aria-label:brand.home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 108 108" focusable="false"><defs><radialGradient id="kfBg" cx="38%" cy="30%" r="85%"><stop offset="0" stop-color="#181a2c"/><stop offset=".55" stop-color="#0c0c15"/><stop offset="1" stop-color="#060609"/></radialGradient><radialGradient id="kfA" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#57e6ff" stop-opacity=".34"/><stop offset="1" stop-color="#57e6ff" stop-opacity="0"/></radialGradient><radialGradient id="kfB" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5fd2" stop-opacity=".3"/><stop offset="1" stop-color="#ff5fd2" stop-opacity="0"/></radialGradient><linearGradient id="kfS" x1="37.8" y1="31" x2="37.8" y2="77" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3d7f4"/></linearGradient><linearGradient id="kfU" x1="71" y1="32" x2="38" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ff3ff"/><stop offset=".5" stop-color="#8e8cff"/><stop offset="1" stop-color="#ff7ad9"/></linearGradient><linearGradient id="kfL" x1="38.8" y1="54.6" x2="72" y2="76.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff7ad9"/><stop offset=".5" stop-color="#ffb86b"/><stop offset="1" stop-color="#c8ff7a"/></linearGradient><clipPath id="kfC"><rect width="108" height="108" rx="30"/></clipPath></defs><g clip-path="url(#kfC)"><rect width="108" height="108" fill="url(#kfBg)"/><circle cx="34" cy="30" r="46" fill="url(#kfA)"/><circle cx="78" cy="80" r="42" fill="url(#kfB)"/><line x1="37.8" y1="33" x2="37.8" y2="75" stroke-width="9.4" stroke-linecap="round" stroke="url(#kfS)"/><line x1="38.8" y1="55.2" x2="71" y2="32.2" stroke-width="8.6" stroke-linecap="round" stroke="url(#kfU)"/><line x1="38.8" y1="54.6" x2="71.8" y2="75.8" stroke-width="8.6" stroke-linecap="round" stroke="url(#kfL)"/></g></svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Kaleido</span>
+            <span class="brand__dot" aria-hidden="true">·</span>
+            <span class="brand__plain">Visual Edition</span>
+          </span>
+        </a>
+        <p class="footer__line" data-i18n-html="footer.fork">Fork of <a href="https://github.com/anomalyco/opencode-mobile" target="_blank" rel="noopener noreferrer">anomalyco/opencode-mobile</a> · branch <code>visual/premium</code> · commit <code data-manifest="commit">a41d3c4</code></p>
+      </div>
+      <nav class="footer__links" aria-label="Footer" data-i18n-attr="aria-label:footer.nav.aria">
+        <a href="https://github.com/tema2637/opencode-mobile" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/tema2637/opencode-mobile/releases/tag/visual/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.release">Release</span> <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/anomalyco/opencode-mobile" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.upstream">Upstream</span> <span aria-hidden="true">↗</span></a>
+        <a href="#top"><span data-i18n="footer.top">Back to top</span> <span aria-hidden="true">↑</span></a>
+      </nav>
+    </div>
+    <div class="wrap footer__base">
+      <p data-i18n="footer.base">No cookies. No analytics. No CDN fonts. Three files and sixteen shaders.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox__panel">
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close preview" data-i18n-attr="aria-label:lightbox.closeAria"><span data-i18n="lightbox.close">Close</span> <span aria-hidden="true">✕</span></button>
+      <div class="lightbox__media">
+        <img id="lightbox-img" width="720" height="1600" alt="">
+      </div>
+      <div class="lightbox__copy">
+        <p class="lightbox__tag" id="lightbox-tag"></p>
+        <p class="lightbox__title" id="lightbox-title"></p>
+        <p class="lightbox__caption" id="lightbox-caption"></p>
+        <p class="lightbox__hint" data-i18n="lightbox.hint">Click outside or press Esc to close</p>
+      </div>
+    </div>
+  </dialog>
+
+  <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+  <p class="sr-only" id="lab-status" role="status" aria-live="polite"></p>
+</body>
+</html>
