@@ -47,13 +47,13 @@
       'menu.close': 'Close menu',
       'menu.label': 'Menu',
       'nav.mobile': 'Mobile',
-      'hero.title': '<span class="hero__title-sans"><span class="hero__line">The terminal</span><span class="hero__line">never looked</span></span> <span class="hero__title-serif">this alive.</span>',
+      'hero.title': '<span class="hero__title-sans"><span class="hero__line">The terminal</span> <span class="hero__line">never looked</span></span> <span class="hero__title-serif">this alive.</span>',
       'hero.sub': 'Kaleido puts the full coding agent in your pocket. This visual build adds sixteen real-time AGSL backdrops, four hand-tuned styles and colours that follow every theme — light, dark or high contrast.',
       'hero.cta.download': 'Download APK',
       'hero.cta.play': 'Play with the backdrops',
       'hero.meta.label': 'Build details',
       'hero.meta.android': 'Android 13+',
-      'hero.meta.size': '54.7 MB',
+      'hero.meta.size': '54.8 MB',
       'hero.meta.build': 'signed visual build',
       'hero.alt.dark': 'Kaleido session in dark mode with the Aurora · Ribbons backdrop',
       'hero.alt.light': 'Kaleido session in light mode with the Aurora · Veil backdrop',
@@ -99,6 +99,11 @@
       'lab.label.theme': 'Theme',
       'lab.label.wildcard': 'Wildcard',
       'lab.shuffle': 'Shuffle',
+      'lab.pause': 'Pause',
+      'lab.play': 'Play',
+      'lab.pause.aria': 'Pause backdrop drift',
+      'lab.resume.aria': 'Resume backdrop drift',
+      'lab.keys': '<span class="console__keys-label">Shortcuts</span><span class="key-hint"><kbd>1</kbd>–<kbd>4</kbd> style</span><span class="key-hint"><kbd>←</kbd><kbd>→</kbd> variant</span><span class="key-hint"><kbd>M</kbd> dark / light</span><span class="key-hint"><kbd>T</kbd> theme</span><span class="key-hint"><kbd>S</kbd> shuffle</span><span class="key-hint"><kbd>P</kbd> pause drift</span><span class="key-hint"><kbd>K</kbd> kaleido</span>',
       'lab.group.style.aria': 'Style',
       'lab.label.style': 'Style',
       'lab.hint.label': 'One memory per style',
@@ -225,7 +230,7 @@
       'notes.spec.8': 'Android 13+',
       'cta.overline': 'Download',
       'cta.title': 'Put a little <em>voltage</em> in your pocket.',
-      'cta.copy': 'The rolling visual pre-release for Android. Builds signed with the fork’s visual key install straight over the previous one and keep your data. This build was signed locally while GitHub Actions are paused, so it needs one uninstall over a CI-signed build.',
+      'cta.copy': 'The rolling visual pre-release for Android. Every build is signed by CI with the fork’s fixed visual key, so each new one installs straight over the last and keeps your data.',
       'cta.release': 'Release page',
       'cta.source': 'Source',
       'cta.manifest.title': 'Build manifest',
@@ -233,13 +238,13 @@
       'cta.manifest.version': 'Version',
       'cta.manifest.versionCode': 'Version code',
       'cta.manifest.size': 'Size',
-      'cta.manifest.sizeValue': '54.7 MB <span>(54,693,033 bytes)</span>',
+      'cta.manifest.sizeValue': '54.8 MB <span>(54,808,436 bytes)</span>',
       'cta.manifest.android': 'Android',
       'cta.manifest.androidValue': '13+ <span>(minSdk 33)</span>',
       'cta.term.title': 'Install from the terminal',
       'cta.term.result': '<span class="term__ok">Success</span> — data preserved',
-      'cta.term.note': 'Installs over builds signed with the same key; a CI-signed build needs one uninstall first.',
-      'footer.fork': 'Fork of <a href="https://github.com/anomalyco/opencode-mobile" target="_blank" rel="noopener noreferrer">anomalyco/opencode-mobile</a>&nbsp;· branch <code>visual/premium</code>&nbsp;· commit <code data-manifest="commit">e3b20aa</code>',
+      'cta.term.note': 'Installs over any earlier build signed with the same visual key.',
+      'footer.fork': 'Fork of <a href="https://github.com/anomalyco/opencode-mobile" target="_blank" rel="noopener noreferrer">anomalyco/opencode-mobile</a>&nbsp;· branch <code>visual/premium</code>&nbsp;· commit <code data-manifest="commit">9bf01f9</code>',
       'footer.nav.aria': 'Footer',
       'footer.release': 'Release',
       'footer.upstream': 'Upstream',
@@ -247,7 +252,9 @@
       'footer.base': 'No cookies. No analytics. No CDN fonts. Three files and sixteen shaders.',
       'lightbox.closeAria': 'Close preview',
       'lightbox.close': 'Close',
-      'lightbox.hint': 'Click outside or press Esc to close',
+      'lightbox.prevAria': 'Previous screenshot',
+      'lightbox.nextAria': 'Next screenshot',
+      'lightbox.hint': 'Click outside or press Esc to close · ← → to browse',
       'lightbox.fallbackTitle': 'Screenshot',
       'group.onStage': 'On stage · {variant}',
       'group.remembers': 'Remembers {variant}',
@@ -258,6 +265,10 @@
       'status.palette': '{palette} palette.',
       'status.shuffled': 'Shuffled to {style} · {variant}.',
       'status.styleOpen': 'Style {style} open in the lab.',
+      'status.driftPaused': 'Backdrop drift paused at phase {phase}.',
+      'status.driftResumed': 'Backdrop drift resumed.',
+      'status.kaleido': 'Kaleido burst — spectrum spun 360°.',
+      'toTop.aria': 'Back to top',
       'copy.action': 'Copy',
       'copy.copied': 'Copied',
       'copy.manual': 'Press Ctrl+C',
@@ -286,13 +297,13 @@
       'menu.close': 'Закрыть меню',
       'menu.label': 'Меню',
       'nav.mobile': 'Мобильная навигация',
-      'hero.title': '<span class="hero__title-sans"><span class="hero__line">Терминал</span><span class="hero__line">ещё никогда</span><span class="hero__line">не выглядел</span></span> <span class="hero__title-serif">так живо.</span>',
+      'hero.title': '<span class="hero__title-sans"><span class="hero__line">Терминал</span> <span class="hero__line">ещё никогда</span> <span class="hero__line">не выглядел</span></span> <span class="hero__title-serif">так живо.</span>',
       'hero.sub': 'Kaleido кладёт полноценного агента-программиста прямо в карман. Визуальная сборка добавляет шестнадцать AGSL-фонов, работающих в реальном времени, четыре выверенных стиля и цвета, которые следуют за выбранной темой — светлой, тёмной или контрастной.',
       'hero.cta.download': 'Скачать APK',
       'hero.cta.play': 'Поиграть с фонами',
       'hero.meta.label': 'Детали сборки',
       'hero.meta.android': 'Android 13+',
-      'hero.meta.size': '54,7\u00a0МБ',
+      'hero.meta.size': '54,8\u00a0МБ',
       'hero.meta.build': 'подписанная визуальная сборка',
       'hero.alt.dark': 'Сессия Kaleido в тёмной теме с фоном Aurora · Ribbons',
       'hero.alt.light': 'Сессия Kaleido в светлой теме с фоном Aurora · Veil',
@@ -338,6 +349,11 @@
       'lab.label.theme': 'Тема',
       'lab.label.wildcard': 'Рулетка',
       'lab.shuffle': 'Перемешать',
+      'lab.pause': 'Пауза',
+      'lab.play': 'Продолжить',
+      'lab.pause.aria': 'Поставить дрейф фона на паузу',
+      'lab.resume.aria': 'Возобновить дрейф фона',
+      'lab.keys': '<span class="console__keys-label">Горячие клавиши</span><span class="key-hint"><kbd>1</kbd>–<kbd>4</kbd> стиль</span><span class="key-hint"><kbd>←</kbd><kbd>→</kbd> вариант</span><span class="key-hint"><kbd>M</kbd> тёмный / светлый</span><span class="key-hint"><kbd>T</kbd> тема</span><span class="key-hint"><kbd>S</kbd> перемешать</span><span class="key-hint"><kbd>P</kbd> пауза дрейфа</span><span class="key-hint"><kbd>K</kbd> калейдо</span>',
       'lab.group.style.aria': 'Стиль',
       'lab.label.style': 'Стиль',
       'lab.hint.label': 'У каждого стиля — своя память',
@@ -464,7 +480,7 @@
       'notes.spec.8': 'Android 13+',
       'cta.overline': 'Скачать',
       'cta.title': 'Немного <em>вольтажа</em> в кармане.',
-      'cta.copy': 'Постоянно обновляемый визуальный предрелиз для Android. Сборки, подписанные визуальным ключом форка, ставятся поверх предыдущей и сохраняют данные. Эта собрана локально, пока GitHub Actions на паузе, поэтому поверх CI-сборки её ставят после одного удаления.',
+      'cta.copy': 'Постоянно обновляемый визуальный предрелиз для Android. Каждая сборка подписывается в CI фиксированным визуальным ключом форка, поэтому новая версия ставится поверх предыдущей и сохраняет данные.',
       'cta.release': 'Страница релиза',
       'cta.source': 'Исходники',
       'cta.manifest.title': 'Манифест сборки',
@@ -472,13 +488,13 @@
       'cta.manifest.version': 'Версия',
       'cta.manifest.versionCode': 'Код версии',
       'cta.manifest.size': 'Размер',
-      'cta.manifest.sizeValue': '54,7&nbsp;МБ <span>(54&nbsp;693&nbsp;033 байт)</span>',
+      'cta.manifest.sizeValue': '54,8&nbsp;МБ <span>(54&nbsp;808&nbsp;436 байт)</span>',
       'cta.manifest.android': 'Android',
       'cta.manifest.androidValue': '13+ <span>(minSdk 33)</span>',
       'cta.term.title': 'Установка из терминала',
       'cta.term.result': '<span class="term__ok">Готово</span> — данные сохранены',
-      'cta.term.note': 'Ставится поверх сборок с тем же ключом подписи; поверх CI-сборки — сначала одно удаление.',
-      'footer.fork': 'Форк <a href="https://github.com/anomalyco/opencode-mobile" target="_blank" rel="noopener noreferrer">anomalyco/opencode-mobile</a>&nbsp;· ветка <code>visual/premium</code>&nbsp;· коммит <code data-manifest="commit">e3b20aa</code>',
+      'cta.term.note': 'Ставится поверх любой предыдущей сборки с тем же визуальным ключом.',
+      'footer.fork': 'Форк <a href="https://github.com/anomalyco/opencode-mobile" target="_blank" rel="noopener noreferrer">anomalyco/opencode-mobile</a>&nbsp;· ветка <code>visual/premium</code>&nbsp;· коммит <code data-manifest="commit">9bf01f9</code>',
       'footer.nav.aria': 'Навигация в подвале',
       'footer.release': 'Релиз',
       'footer.upstream': 'Апстрим',
@@ -486,7 +502,9 @@
       'footer.base': 'Ни cookie, ни аналитики, ни шрифтов с CDN. Три файла и шестнадцать шейдеров.',
       'lightbox.closeAria': 'Закрыть просмотр',
       'lightbox.close': 'Закрыть',
-      'lightbox.hint': 'Клик вне окна или Esc — закрыть',
+      'lightbox.prevAria': 'Предыдущий скриншот',
+      'lightbox.nextAria': 'Следующий скриншот',
+      'lightbox.hint': 'Клик вне окна или Esc — закрыть · ← → — листать',
       'lightbox.fallbackTitle': 'Скриншот',
       'group.onStage': 'На сцене · {variant}',
       'group.remembers': 'Помнит {variant}',
@@ -497,6 +515,10 @@
       'status.palette': 'Палитра {palette}.',
       'status.shuffled': 'Перемешано: {style} · {variant}.',
       'status.styleOpen': 'Стиль {style} открыт в лаборатории.',
+      'status.driftPaused': 'Дрейф фона на паузе, фаза {phase}.',
+      'status.driftResumed': 'Дрейф фона продолжен.',
+      'status.kaleido': 'Вспышка Kaleido — спектр прокручен на 360°.',
+      'toTop.aria': 'Наверх',
       'copy.action': 'Копировать',
       'copy.copied': 'Скопировано',
       'copy.manual': 'Нажмите Ctrl+C',
@@ -875,6 +897,15 @@
     var themeChips = $$('.theme-chip');
     var skinEls = $$('.skin');
     var haloCanvas = $('#halo-canvas');
+    var scrollBar = $('#scroll-progress');
+    var toTopBtn = $('#to-top');
+    var toTopBar = $('#to-top-bar');
+    var navLinks = $$('.nav a[href^="#"]');
+    var heroEl = $('.hero');
+    var spySections = ['lab', 'styles', 'screens', 'notes', 'download']
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+    var driftToggle = $('#drift-toggle');
 
     /* ---------- state ---------- */
     var memory = {};
@@ -894,6 +925,7 @@
     };
     if (STYLES.indexOf(state.style) === -1) STYLES.push(state.style);
     memory[state.style] = state.variant;
+    var driftPaused = false;
 
     function currentEntry() {
       return entries.get(state.style.toLowerCase() + '/' + state.variant.toLowerCase()) || backdrops[0];
@@ -986,6 +1018,7 @@
       var any = false;
       lives.forEach(function (live) {
         if (!live.visible || live.failed) return;
+        if (live.kind === 'lab' && driftPaused) return;
         live.elapsed += dt;
         var phase = phaseOf(live);
         if (renderLive(live, phase)) any = true;
@@ -1138,6 +1171,74 @@
       }
     }
 
+    /* ---------- drift pause, kaleido burst & counters ---------- */
+    function syncDrift() {
+      if (stage) stage.classList.toggle('is-paused', driftPaused);
+      if (!driftToggle) return;
+      driftToggle.classList.toggle('is-paused', driftPaused);
+      driftToggle.setAttribute('aria-pressed', String(driftPaused));
+      var label = $('.hud-toggle__label', driftToggle);
+      if (label) label.textContent = t(driftPaused ? 'lab.play' : 'lab.pause');
+      var hint = t(driftPaused ? 'lab.resume.aria' : 'lab.pause.aria');
+      driftToggle.setAttribute('aria-label', hint);
+      driftToggle.setAttribute('title', hint);
+    }
+    function setDriftPaused(paused, announce) {
+      driftPaused = !!paused;
+      syncDrift();
+      if (!driftPaused) kick();
+      if (announce) {
+        var phase = labLive ? phaseOf(labLive) : REST_PHASE;
+        lastStatus = driftPaused
+          ? { key: 'status.driftPaused', vars: { phase: phase.toFixed(3) } }
+          : { key: 'status.driftResumed' };
+        if (labStatus) labStatus.textContent = t(lastStatus.key, lastStatus.vars);
+      }
+    }
+    var kaleidoTimer = 0;
+    function triggerKaleido() {
+      var shell = $('.stage-shell');
+      if (!shell) return;
+      shell.classList.remove('is-kaleido');
+      void shell.offsetWidth;
+      shell.classList.add('is-kaleido');
+      if (kaleidoTimer) window.clearTimeout(kaleidoTimer);
+      kaleidoTimer = window.setTimeout(function () {
+        kaleidoTimer = 0;
+        shell.classList.remove('is-kaleido');
+      }, 1650);
+      lastStatus = { key: 'status.kaleido' };
+      if (labStatus) labStatus.textContent = t('status.kaleido');
+    }
+    function animateCounts(scope) {
+      if (!scope || reduced) return;
+      $$('strong', scope).forEach(function (el) {
+        if (el.dataset.counted === '1') return;
+        var match = String(el.textContent || '').match(/^(\d+)(.*)$/);
+        if (!match) return;
+        var target = parseInt(match[1], 10);
+        var suffix = match[2] || '';
+        if (!target || target > 1000) return;
+        el.dataset.counted = '1';
+        var started = 0;
+        var duration = 900;
+        el.textContent = '0' + suffix;
+        function step(ts) {
+          if (reduced) {
+            el.textContent = String(target) + suffix;
+            return;
+          }
+          if (!started) started = ts;
+          var k = Math.min(1, (ts - started) / duration);
+          var eased = 1 - Math.pow(1 - k, 3);
+          el.textContent = String(Math.round(target * eased)) + suffix;
+          if (k < 1) window.requestAnimationFrame(step);
+          else el.textContent = String(target) + suffix;
+        }
+        window.requestAnimationFrame(step);
+      });
+    }
+
     /* ---------- lab controls ---------- */
     styleTabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
@@ -1199,6 +1300,56 @@
         if (lab) lab.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
       });
     });
+    if (driftToggle) {
+      driftToggle.addEventListener('click', function () {
+        setDriftPaused(!driftPaused, true);
+      });
+    }
+
+    /* ---------- lab keyboard shortcuts ---------- */
+    var labActive = false;
+    document.addEventListener('keydown', function (e) {
+      if (!labActive || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      var target = e.target;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return;
+      if (dialog && dialog.open) return;
+      if (menu && menu.hidden === false) return;
+      var code = e.code || '';
+      var handled = true;
+      if (code === 'Digit1' || code === 'Numpad1' || code === 'Digit2' || code === 'Numpad2' ||
+          code === 'Digit3' || code === 'Numpad3' || code === 'Digit4' || code === 'Numpad4') {
+        var tabIdx = Number(code.slice(-1)) - 1;
+        var tab = styleTabs[tabIdx];
+        if (tab) tab.click();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        var styleTiles = tileEls.filter(function (tile) { return tile.dataset.style === state.style; });
+        if (!styleTiles.length) return;
+        var curKey = currentEntry().key;
+        var curIdx = -1;
+        styleTiles.forEach(function (tile, i) { if (tile.dataset.key === curKey) curIdx = i; });
+        var stepDir = e.key === 'ArrowRight' ? 1 : -1;
+        var nextTile = styleTiles[(curIdx + stepDir + styleTiles.length) % styleTiles.length];
+        if (nextTile) nextTile.click();
+      } else if (code === 'KeyM') {
+        var otherMode = modeBtns.find ? modeBtns.find(function (b) { return b.dataset.mode !== state.mode; }) : null;
+        if (otherMode) otherMode.click();
+      } else if (code === 'KeyT') {
+        if (!themeChips.length) return;
+        var tIdx = -1;
+        themeChips.forEach(function (chip, i) { if (chip.dataset.theme === state.theme) tIdx = i; });
+        var nextChip = themeChips[(tIdx + 1) % themeChips.length];
+        if (nextChip) nextChip.click();
+      } else if (code === 'KeyS') {
+        if (shuffleBtn) shuffleBtn.click();
+      } else if (code === 'KeyP') {
+        setDriftPaused(!driftPaused, true);
+      } else if (code === 'KeyK') {
+        triggerKaleido();
+      } else {
+        handled = false;
+      }
+      if (handled) e.preventDefault();
+    });
 
     /* ---------- observers ---------- */
     function onNear(name) {
@@ -1213,6 +1364,13 @@
         });
       }, { rootMargin: '700px 0px' });
       $$('[data-near]').forEach(function (el) { nearIO.observe(el); });
+
+      if (stage) {
+        var labIO = new IntersectionObserver(function (list) {
+          list.forEach(function (item) { labActive = item.isIntersecting; });
+        }, { threshold: 0.12 });
+        labIO.observe(stage);
+      }
 
       var liveIO = new IntersectionObserver(function (list) {
         list.forEach(function (item) {
@@ -1231,6 +1389,7 @@
     } else {
       ['lab', 'styles', 'download'].forEach(onNear);
       lives.forEach(function (live) { live.visible = true; });
+      labActive = true;
       kick();
     }
 
@@ -1243,6 +1402,7 @@
           if (!item.isIntersecting) return;
           item.target.style.setProperty('--reveal-delay', Math.min(order * 55, 220) + 'ms');
           item.target.classList.add('is-in');
+          if (item.target.classList.contains('spec-ribbon')) animateCounts(item.target);
           obs.unobserve(item.target);
           order += 1;
         });
@@ -1262,9 +1422,15 @@
         }
         drawRestFrames();
         revealEls.forEach(function (el) { el.classList.add('is-in'); });
+        if (marqueeRaf) {
+          window.cancelAnimationFrame(marqueeRaf);
+          marqueeRaf = 0;
+        }
+        applyMarqueeRate(1);
       } else {
         kick();
       }
+      onScroll();
     }
     if (motionQuery) {
       if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
@@ -1288,15 +1454,103 @@
         resizeRaf = 0;
         if (reduced) drawRestFrames();
         else lives.forEach(function (live) { if (!live.failed) renderLive(live, phaseOf(live)); });
+        onScroll();
       });
     }, { passive: true });
 
-    /* ---------- header & mobile menu ---------- */
+    /* ---------- scroll chrome: progress, back-to-top, scrollspy, hero depth ---------- */
+    var marqueeAnims = [];
+    var marqueeRate = 1;
+    var marqueeRaf = 0;
+    function collectMarqueeAnims() {
+      if (marqueeAnims.length || reduced) return;
+      $$('.ticker__track, .palette-track').forEach(function (el) {
+        if (typeof el.getAnimations !== 'function') return;
+        try { marqueeAnims = marqueeAnims.concat(el.getAnimations()); } catch (err) {}
+      });
+    }
+    function applyMarqueeRate(rate) {
+      marqueeRate = rate;
+      marqueeAnims.forEach(function (anim) {
+        try { anim.playbackRate = rate; } catch (err) {}
+      });
+    }
+    function marqueeDecay() {
+      marqueeRaf = 0;
+      if (reduced) {
+        applyMarqueeRate(1);
+        return;
+      }
+      var next = 1 + (marqueeRate - 1) * 0.9;
+      if (next < 1.015) {
+        applyMarqueeRate(1);
+        return;
+      }
+      applyMarqueeRate(next);
+      marqueeRaf = window.requestAnimationFrame(marqueeDecay);
+    }
+    function bumpMarquee(amount) {
+      if (reduced || !amount) return;
+      collectMarqueeAnims();
+      if (!marqueeAnims.length) return;
+      var target = Math.min(3.4, 1 + amount / 28);
+      if (target > marqueeRate) {
+        applyMarqueeRate(target);
+        if (!marqueeRaf) marqueeRaf = window.requestAnimationFrame(marqueeDecay);
+      }
+    }
+    var lastScrollY = window.scrollY || 0;
+    var scrollRaf = 0;
+    function updateScrollUI() {
+      scrollRaf = 0;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var docEl = document.documentElement;
+      var max = Math.max(1, docEl.scrollHeight - window.innerHeight);
+      var p = Math.min(1, Math.max(0, y / max));
+      if (scrollBar) scrollBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      if (header) header.classList.toggle('is-scrolled', y > 24);
+      if (toTopBtn) {
+        toTopBtn.classList.toggle('is-visible', y > window.innerHeight * 0.72);
+        if (toTopBar) toTopBar.style.strokeDashoffset = (100 - p * 100).toFixed(2);
+      }
+      if (heroEl) {
+        var hh = heroEl.offsetHeight || window.innerHeight || 1;
+        var shift = reduced ? 0 : Math.min(1, Math.max(0, y / Math.max(1, hh)));
+        heroEl.style.setProperty('--hero-shift', shift.toFixed(3));
+      }
+      var probe = (header ? header.offsetHeight : 70) + window.innerHeight * 0.32;
+      var currentId = '';
+      spySections.forEach(function (sec) {
+        if (sec.getBoundingClientRect().top <= probe) currentId = sec.id;
+      });
+      if (spySections.length && window.innerHeight + y >= docEl.scrollHeight - 4) {
+        currentId = spySections[spySections.length - 1].id;
+      }
+      navLinks.forEach(function (link) {
+        var on = link.getAttribute('href') === '#' + currentId;
+        link.classList.toggle('is-active', on);
+        if (on) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      var dy = y - lastScrollY;
+      lastScrollY = y;
+      bumpMarquee(Math.abs(dy));
+    }
     function onScroll() {
-      if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(updateScrollUI);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
+    if (toTopBtn) {
+      toTopBtn.addEventListener('click', function () {
+        try { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); }
+        catch (err) { window.scrollTo(0, 0); }
+      });
+    }
+    collectMarqueeAnims();
     onScroll();
+
+    /* ---------- header & mobile menu ---------- */
 
     function setMenu(open) {
       if (!menu || !menuBtn) return;
@@ -1345,21 +1599,50 @@
       var parRaf = 0;
       var parX = 0;
       var parY = 0;
+      var spotX = 0;
+      var spotY = 0;
       hero.addEventListener('pointermove', function (e) {
         if (reduced) return;
         var r = hero.getBoundingClientRect();
-        parX = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        parY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        spotX = e.clientX - r.left;
+        spotY = e.clientY - r.top;
+        parX = (spotX / r.width - 0.5) * 2;
+        parY = (spotY / r.height - 0.5) * 2;
         if (parRaf) return;
         parRaf = window.requestAnimationFrame(function () {
           parRaf = 0;
           hero.style.setProperty('--par-x', (-parX * 10).toFixed(2) + 'px');
           hero.style.setProperty('--par-y', (-parY * 8).toFixed(2) + 'px');
+          hero.style.setProperty('--hero-x', spotX.toFixed(0) + 'px');
+          hero.style.setProperty('--hero-y', spotY.toFixed(0) + 'px');
         });
       }, { passive: true });
       hero.addEventListener('pointerleave', function () {
         hero.style.setProperty('--par-x', '0px');
         hero.style.setProperty('--par-y', '0px');
+      });
+    }
+
+    /* ---------- pointer spotlight & glare ---------- */
+    if (finePointer) {
+      var glowTargets = $$('.panel, .console, .skin, .shot, .tablet-shot, .palette-card, .tile');
+      glowTargets.forEach(function (el) {
+        var gRaf = 0;
+        var gx = 0;
+        var gy = 0;
+        el.addEventListener('pointermove', function (e) {
+          if (reduced) return;
+          var frame = $('.phone-frame, .tablet-frame, .skin__frame, .tile__frame', el) || el;
+          var r = frame.getBoundingClientRect();
+          gx = Math.round(e.clientX - r.left);
+          gy = Math.round(e.clientY - r.top);
+          if (gRaf) return;
+          gRaf = window.requestAnimationFrame(function () {
+            gRaf = 0;
+            el.style.setProperty('--mx', gx + 'px');
+            el.style.setProperty('--my', gy + 'px');
+          });
+        }, { passive: true });
       });
     }
 
@@ -1369,14 +1652,17 @@
     var lbTitle = $('#lightbox-title');
     var lbCap = $('#lightbox-caption');
     var lbTag = $('#lightbox-tag');
+    var lbCount = $('#lightbox-count');
+    var shots = $$('[data-shot]');
     var lastShot = null;
+    var shotIndex = -1;
     function closeLightbox() {
       if (dialog && dialog.open) {
         try { dialog.close(); } catch (err) {}
         document.body.classList.remove('modal-open');
       }
     }
-    function fillLightbox(shot) {
+    function fillLightbox(shot, dir) {
       if (!shot || !lbImg) return;
       var base = shot.getAttribute('data-i18n-shot');
       function text(suffix, fallback) {
@@ -1399,25 +1685,67 @@
       if (lbTag) lbTag.textContent = tag;
       if (lbTitle) lbTitle.textContent = title;
       if (lbCap) lbCap.textContent = caption;
+      var idx = shots.indexOf(shot);
+      if (lbCount) {
+        lbCount.textContent = idx >= 0 && shots.length
+          ? String(idx + 1).padStart(2, '0') + ' / ' + String(shots.length).padStart(2, '0')
+          : '';
+      }
+      if (dir) {
+        lbImg.classList.remove('is-swap-next', 'is-swap-prev');
+        void lbImg.offsetWidth;
+        lbImg.classList.add(dir > 0 ? 'is-swap-next' : 'is-swap-prev');
+      } else {
+        lbImg.classList.remove('is-swap-next', 'is-swap-prev');
+      }
+    }
+    function stepLightbox(dir) {
+      if (!dialog || !dialog.open || !shots.length) return;
+      var idx = shotIndex >= 0 ? shotIndex : 0;
+      var next = (idx + dir + shots.length) % shots.length;
+      lastShot = shots[next];
+      shotIndex = next;
+      fillLightbox(lastShot, dir);
+    }
+    function openLightbox(shot) {
+      if (!shot || !dialog || typeof dialog.showModal !== 'function') return;
+      lastShot = shot;
+      shotIndex = shots.indexOf(shot);
+      fillLightbox(shot, 0);
+      try {
+        dialog.showModal();
+        document.body.classList.add('modal-open');
+      } catch (err) {
+        lastShot = null;
+        shotIndex = -1;
+        return;
+      }
+      var closeBtn = $('[data-lightbox-close]', dialog);
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
     }
     if (dialog && lbImg) {
       document.addEventListener('click', function (e) {
         var shot = e.target.closest ? e.target.closest('[data-shot]') : null;
-        if (!shot || typeof dialog.showModal !== 'function') return;
-        lastShot = shot;
-        fillLightbox(shot);
-        try {
-          dialog.showModal();
-          document.body.classList.add('modal-open');
-        } catch (err) {
-          lastShot = null;
-          return;
-        }
-        var closeBtn = $('[data-lightbox-close]', dialog);
-        if (closeBtn) closeBtn.focus({ preventScroll: true });
+        if (!shot) return;
+        openLightbox(shot);
       });
       var closeBtn = $('[data-lightbox-close]', dialog);
       if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+      $$('[data-lightbox-step]', dialog).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var step = Number(btn.getAttribute('data-lightbox-step')) || 0;
+          if (step) stepLightbox(step);
+        });
+      });
+      dialog.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepLightbox(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepLightbox(-1);
+        }
+      });
       dialog.addEventListener('cancel', function () {
         document.body.classList.remove('modal-open');
       });
@@ -1431,8 +1759,10 @@
       });
       dialog.addEventListener('close', function () {
         document.body.classList.remove('modal-open');
+        lbImg.classList.remove('is-swap-next', 'is-swap-prev');
         if (lastShot && typeof lastShot.focus === 'function') lastShot.focus({ preventScroll: true });
         lastShot = null;
+        shotIndex = -1;
       });
     }
 
@@ -1516,9 +1846,33 @@
     });
 
     /* ---------- language sync & initial paint ---------- */
+    function prepHeroTitle() {
+      var title = $('#hero-title');
+      if (!title) return;
+      var parts = $$('.hero__line, .hero__title-serif', title);
+      var index = 0;
+      parts.forEach(function (part) {
+        var text = String(part.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+        if (!text) return;
+        var frag = document.createDocumentFragment();
+        text.split(' ').forEach(function (word, i) {
+          if (i) frag.appendChild(document.createTextNode(' '));
+          var span = document.createElement('span');
+          span.className = 'hero__word';
+          span.style.setProperty('--w', String(index));
+          span.textContent = word;
+          frag.appendChild(span);
+          index += 1;
+        });
+        part.textContent = '';
+        part.appendChild(frag);
+      });
+    }
     function syncLanguage() {
+      prepHeroTitle();
       syncChrome();
       syncCopyLanguage();
+      syncDrift();
       if (lastStatus && labStatus) labStatus.textContent = t(lastStatus.key, lastStatus.vars);
       if (menuBtn && menu) {
         var menuOpen = menuBtn.getAttribute('aria-expanded') === 'true';

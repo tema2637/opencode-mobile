@@ -45,6 +45,7 @@
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar" id="scroll-progress"></span></div>
 
   <header class="site-header" id="site-header">
     <div class="site-header__inner">
@@ -107,12 +108,13 @@
         <canvas class="gl-canvas" id="hero-canvas" width="1600" height="900"></canvas>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__spot" aria-hidden="true"></div>
 
       <div class="hero__inner">
         <div class="hero__copy">
           <p class="eyebrow">Kaleido — Visual Edition</p>
           <h1 class="hero__title" id="hero-title" data-i18n-html="hero.title">
-            <span class="hero__title-sans"><span class="hero__line">The terminal</span><span class="hero__line">never looked</span></span>
+            <span class="hero__title-sans"><span class="hero__line">The terminal</span> <span class="hero__line">never looked</span></span>
             <span class="hero__title-serif">this alive.</span>
           </h1>
           <p class="hero__sub" data-i18n="hero.sub">Kaleido puts the full coding agent in your pocket. This visual build adds sixteen real-time AGSL backdrops, four hand-tuned styles and colours that follow every theme — light, dark or high contrast.</p>
@@ -128,9 +130,9 @@
           </div>
 
           <ul class="hero__meta" aria-label="Build details" data-i18n-attr="aria-label:hero.meta.label">
-            <li data-manifest="versionTag">v0.1.0-e3b20aa</li>
+            <li data-manifest="versionTag">v0.1.0-9bf01f9</li>
             <li data-i18n="hero.meta.android">Android 13+</li>
-            <li data-i18n="hero.meta.size" data-manifest="sizeShort">54.7 MB</li>
+            <li data-i18n="hero.meta.size" data-manifest="sizeShort">54.8 MB</li>
             <li data-i18n="hero.meta.build">signed visual build</li>
           </ul>
         </div>
@@ -227,8 +229,13 @@
             <div class="stage__hud stage__hud--left" aria-hidden="true">
               <span class="hud-chip hud-chip--live"><i class="live-dot"></i>LIVE · AGSL→WEBGL2</span>
             </div>
-            <div class="stage__hud stage__hud--right" aria-hidden="true">
-              <span class="hud-chip"><span data-stage-theme>OpenCode</span><span class="hud-sep">/</span><span data-i18n="lab.hud.phase">PHASE</span> <span data-stage-phase>0.125</span></span>
+            <div class="stage__hud stage__hud--right">
+              <button class="hud-chip hud-toggle" type="button" id="drift-toggle" aria-pressed="false" aria-label="Pause backdrop drift" data-i18n-attr="aria-label:lab.pause.aria">
+                <svg class="hud-toggle__icon hud-toggle__icon--pause" viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+                <svg class="hud-toggle__icon hud-toggle__icon--play" viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg>
+                <span class="hud-toggle__label" data-i18n="lab.pause">Pause</span>
+              </button>
+              <span class="hud-chip" aria-hidden="true"><span data-stage-theme>OpenCode</span><span class="hud-sep">/</span><span data-i18n="lab.hud.phase">PHASE</span> <span data-stage-phase>0.125</span></span>
             </div>
 
             <div class="stage__title">
@@ -300,6 +307,8 @@
             </div>
             <p class="console__hint"><span class="console__hint-label" data-i18n="lab.hint.label">One memory per style</span><span data-memory>Aurora → Ribbons · Glass → Caustics · Terminal → Trace · Neon → Fibers</span></p>
           </div>
+
+          <div class="console__keys" data-i18n-html="lab.keys"><span class="console__keys-label">Shortcuts</span><span class="key-hint"><kbd>1</kbd>–<kbd>4</kbd> style</span><span class="key-hint"><kbd>←</kbd><kbd>→</kbd> variant</span><span class="key-hint"><kbd>M</kbd> dark / light</span><span class="key-hint"><kbd>T</kbd> theme</span><span class="key-hint"><kbd>S</kbd> shuffle</span><span class="key-hint"><kbd>P</kbd> pause drift</span><span class="key-hint"><kbd>K</kbd> kaleido</span></div>
         </div>
 
         <div class="style-groups">
@@ -439,7 +448,7 @@
         </header>
 
         <div class="skins">
-          <article class="skin" data-skin="Aurora" data-default-key="aurora/ribbons" data-mode="dark" data-reveal>
+          <article class="skin" data-skin="Aurora" data-default-key="aurora/ribbons" data-mode="dark" data-reveal="scale">
             <div class="skin__media">
               <div class="skin__frame">
                 <canvas class="skin__canvas" width="960" height="600" aria-hidden="true"></canvas>
@@ -458,7 +467,7 @@
             </div>
           </article>
 
-          <article class="skin" data-skin="Glass" data-default-key="glass/caustics" data-mode="light" data-reveal>
+          <article class="skin" data-skin="Glass" data-default-key="glass/caustics" data-mode="light" data-reveal="scale">
             <div class="skin__media">
               <div class="skin__frame">
                 <canvas class="skin__canvas" width="960" height="600" aria-hidden="true"></canvas>
@@ -477,7 +486,7 @@
             </div>
           </article>
 
-          <article class="skin" data-skin="Terminal" data-default-key="terminal/trace" data-mode="dark" data-reveal>
+          <article class="skin" data-skin="Terminal" data-default-key="terminal/trace" data-mode="dark" data-reveal="scale">
             <div class="skin__media">
               <div class="skin__frame">
                 <canvas class="skin__canvas" width="960" height="600" aria-hidden="true"></canvas>
@@ -496,7 +505,7 @@
             </div>
           </article>
 
-          <article class="skin" data-skin="Neon" data-default-key="neon/fibers" data-mode="dark" data-reveal>
+          <article class="skin" data-skin="Neon" data-default-key="neon/fibers" data-mode="dark" data-reveal="scale">
             <div class="skin__media">
               <div class="skin__frame">
                 <canvas class="skin__canvas" width="960" height="600" aria-hidden="true"></canvas>
@@ -555,11 +564,11 @@
             </span>
           </button>
 
-          <aside class="bento__note" data-reveal>
+          <aside class="bento__note" data-reveal="scale">
             <div class="bento__note-top"><span data-i18n="screens.note.fig">FIG. 01 — 06</span><span data-i18n="screens.note.kicker">Emulator capture</span></div>
             <p class="bento__note-quote" data-i18n-html="screens.note.quote">Real pixels, <em>zero retouching.</em></p>
             <p class="bento__note-body" data-i18n="screens.note.body">Tap any frame to open it full size. Screenshots come straight from the signed build running on the Android emulator — status bar, motion and all.</p>
-            <div class="bento__note-foot"><span>v0.1.0-e3b20aa</span><span data-i18n="screens.note.build">Signed visual build</span></div>
+            <div class="bento__note-foot"><span>v0.1.0-9bf01f9</span><span data-i18n="screens.note.build">Signed visual build</span></div>
           </aside>
 
           <button class="shot shot--small" type="button" data-shot data-i18n-shot="shots.pickerLight" data-shape="phone" data-full="assets/shots/appearance-light-aurora.webp" data-title="The picker, light" data-caption="Four Aurora backdrops, live previews, remembered per style." data-tag="Phone · 1080 × 2400" data-reveal>
@@ -805,27 +814,27 @@
         </div>
 
         <div class="cta__panels">
-          <article class="panel spec-card" data-reveal>
+          <article class="panel spec-card" data-reveal="scale">
             <header class="panel__head">
               <h3 data-i18n="cta.manifest.title">Build manifest</h3>
               <span class="panel__badge" data-i18n="cta.manifest.badge">Signed · Visual</span>
             </header>
             <dl class="spec-list">
-              <div><dt data-i18n="cta.manifest.version">Version</dt><dd data-manifest="version">0.1.0-e3b20aa</dd></div>
+              <div><dt data-i18n="cta.manifest.version">Version</dt><dd data-manifest="version">0.1.0-9bf01f9</dd></div>
               <div><dt data-i18n="cta.manifest.versionCode">Version code</dt><dd data-manifest="code">33</dd></div>
-              <div><dt data-i18n="cta.manifest.size">Size</dt><dd data-i18n-html="cta.manifest.sizeValue" data-manifest="sizeValue">54.7 MB <span>(54,693,033 bytes)</span></dd></div>
+              <div><dt data-i18n="cta.manifest.size">Size</dt><dd data-i18n-html="cta.manifest.sizeValue" data-manifest="sizeValue">54.8 MB <span>(54,808,436 bytes)</span></dd></div>
               <div><dt data-i18n="cta.manifest.android">Android</dt><dd data-i18n-html="cta.manifest.androidValue">13+ <span>(minSdk 33)</span></dd></div>
             </dl>
             <div class="hash-row">
               <div class="hash-row__text">
                 <span class="hash-row__label" id="sha-label">SHA-256</span>
-                <code data-manifest="sha">a3c86742911e2926bb3cc0c982421b439783373265f977a2d80631e615f42586</code>
+                <code data-manifest="sha">0aff06d05a3dc3143bc219618d492b60e3aaf0b03886f2a12059ac497da944b0</code>
               </div>
-              <button class="copy-btn" type="button" data-copy="a3c86742911e2926bb3cc0c982421b439783373265f977a2d80631e615f42586" data-manifest-copy="sha" data-copy-status-key="copy.status.hash" aria-label="Copy SHA-256" data-i18n-attr="aria-label:copy.aria.hash"><span data-copy-label data-i18n="copy.action">Copy</span></button>
+              <button class="copy-btn" type="button" data-copy="0aff06d05a3dc3143bc219618d492b60e3aaf0b03886f2a12059ac497da944b0" data-manifest-copy="sha" data-copy-status-key="copy.status.hash" aria-label="Copy SHA-256" data-i18n-attr="aria-label:copy.aria.hash"><span data-copy-label data-i18n="copy.action">Copy</span></button>
             </div>
           </article>
 
-          <article class="panel term-card" data-reveal>
+          <article class="panel term-card" data-reveal="scale">
             <header class="panel__head">
               <h3 data-i18n="cta.term.title">Install from the terminal</h3>
               <span class="panel__badge panel__badge--mono">adb</span>
@@ -856,7 +865,7 @@
             <span class="brand__plain">Visual Edition</span>
           </span>
         </a>
-        <p class="footer__line" data-i18n-html="footer.fork">Fork of <a href="https://github.com/anomalyco/opencode-mobile" target="_blank" rel="noopener noreferrer">anomalyco/opencode-mobile</a> · branch <code>visual/premium</code> · commit <code data-manifest="commit">e3b20aa</code></p>
+        <p class="footer__line" data-i18n-html="footer.fork">Fork of <a href="https://github.com/anomalyco/opencode-mobile" target="_blank" rel="noopener noreferrer">anomalyco/opencode-mobile</a> · branch <code>visual/premium</code> · commit <code data-manifest="commit">9bf01f9</code></p>
       </div>
       <nav class="footer__links" aria-label="Footer" data-i18n-attr="aria-label:footer.nav.aria">
         <a href="https://github.com/tema2637/opencode-mobile" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -876,15 +885,25 @@
       <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close preview" data-i18n-attr="aria-label:lightbox.closeAria"><span data-i18n="lightbox.close">Close</span> <span aria-hidden="true">✕</span></button>
       <div class="lightbox__media">
         <img id="lightbox-img" width="720" height="1600" alt="">
+        <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-step="-1" aria-label="Previous screenshot" data-i18n-attr="aria-label:lightbox.prevAria"><span aria-hidden="true">←</span></button>
+        <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-step="1" aria-label="Next screenshot" data-i18n-attr="aria-label:lightbox.nextAria"><span aria-hidden="true">→</span></button>
       </div>
       <div class="lightbox__copy">
-        <p class="lightbox__tag" id="lightbox-tag"></p>
+        <div class="lightbox__meta">
+          <p class="lightbox__tag" id="lightbox-tag"></p>
+          <p class="lightbox__count" id="lightbox-count" aria-hidden="true">01 / 08</p>
+        </div>
         <p class="lightbox__title" id="lightbox-title"></p>
         <p class="lightbox__caption" id="lightbox-caption"></p>
-        <p class="lightbox__hint" data-i18n="lightbox.hint">Click outside or press Esc to close</p>
+        <p class="lightbox__hint" data-i18n="lightbox.hint">Click outside or press Esc to close · ← → to browse</p>
       </div>
     </div>
   </dialog>
+
+  <button class="to-top" type="button" id="to-top" aria-label="Back to top" data-i18n-attr="aria-label:toTop.aria">
+    <svg class="to-top__ring" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle class="to-top__track" cx="22" cy="22" r="19" fill="none" stroke-width="1.5"/><circle class="to-top__bar" id="to-top-bar" cx="22" cy="22" r="19" fill="none" stroke-width="1.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+    <span class="to-top__arrow" aria-hidden="true">↑</span>
+  </button>
 
   <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
   <p class="sr-only" id="lab-status" role="status" aria-live="polite"></p>
