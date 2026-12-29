@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Ählisi</string>
     <string name="settings_notifications_level_attention">Diňe ünsüm gerek bolanda</string>
     <string name="settings_notifications_off_footer">Sessiýa tamamlananda, sorag berende ýa-da rugsat gerek bolanda bildiriş alyň.</string>
-    <string name="settings_notifications_blocked_footer">Android sazlamalarynda OpenCode üçin bildirişler öçürilen.</string>
+    <string name="settings_notifications_blocked_footer">Android sazlamalarynda Kaleido üçin bildirişler öçürilen.</string>
     <string name="settings_notifications_unsupported_footer">Bu serwer bildirişleri goldamaýar. Kompýuteriňizde OpenCode-y täzeläň.</string>
     <string name="settings_notifications_open_android_settings">Android sazlamalaryny açyň</string>
 

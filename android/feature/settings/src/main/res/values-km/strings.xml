@@ -55,7 +55,7 @@
     <string name="settings_notifications_level_all">អ្វីគ្រប់យ៉ាង</string>
     <string name="settings_notifications_level_attention">តែពេលត្រូវការខ្ញុំ</string>
     <string name="settings_notifications_off_footer">ទទួលការជូនដំណឹងនៅពេលសម័យបញ្ចប់ សួរសំណួរ ឬត្រូវការការអនុញ្ញាត។</string>
-    <string name="settings_notifications_blocked_footer">ការជូនដំណឹងត្រូវបានបិទសម្រាប់ OpenCode នៅក្នុងការកំណត់ Android។</string>
+    <string name="settings_notifications_blocked_footer">ការជូនដំណឹងត្រូវបានបិទសម្រាប់ Kaleido នៅក្នុងការកំណត់ Android។</string>
     <string name="settings_notifications_unsupported_footer">ម៉ាស៊ីនមេនេះមិនគាំទ្រការជូនដំណឹងទេ។ ធ្វើបច្ចុប្បន្នភាព OpenCode នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
     <string name="settings_notifications_open_android_settings">បើកការកំណត់ Android</string>
 

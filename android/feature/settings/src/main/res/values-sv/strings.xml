@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Allt</string>
     <string name="settings_notifications_level_attention">Endast när jag behövs</string>
     <string name="settings_notifications_off_footer">Få en avisering när en session blir klar, ställer en fråga eller behöver behörighet.</string>
-    <string name="settings_notifications_blocked_footer">Aviseringar är avstängda för OpenCode i Androids inställningar.</string>
+    <string name="settings_notifications_blocked_footer">Aviseringar är avstängda för Kaleido i Androids inställningar.</string>
     <string name="settings_notifications_unsupported_footer">Den här servern stöder inte aviseringar. Uppdatera OpenCode på din dator.</string>
     <string name="settings_notifications_open_android_settings">Öppna Android-inställningar</string>
 

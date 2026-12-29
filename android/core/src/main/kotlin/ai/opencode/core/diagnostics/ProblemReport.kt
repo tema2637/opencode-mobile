@@ -127,7 +127,7 @@ object ProblemReportBuilder {
     fun summary(report: ProblemReport, hasScreenshot: Boolean): String {
         val device = report.device
         val context = report.context
-        val lines = mutableListOf("## OpenCode Android: ${report.title}", "")
+        val lines = mutableListOf("## Kaleido Android: ${report.title}", "")
         val note = report.note.trim()
         if (note.isNotEmpty()) {
             lines += note.split("\n").map { "> $it" }
@@ -172,8 +172,8 @@ object ProblemReportBuilder {
         val hasScreenshot = bundle.files[ProblemReportBundle.File.SCREENSHOT] != null
         val traceLine = traceURL?.let { "Trace (timeline, app log${if (hasScreenshot) ", screenshot" else ""}): $it" } ?: failedFallback
         return listOf(
-            "[problem report ${report.shortID} · ${device.model} · OpenCode Android ${device.appVersion} (${device.build})]",
-            "Sent from Report a Problem in the OpenCode Android app (Developer Mode). Report ID: ${report.id.toString().uppercase(Locale.ROOT)}",
+            "[problem report ${report.shortID} · ${device.model} · Kaleido Android ${device.appVersion} (${device.build})]",
+            "Sent from Report a Problem in the Kaleido Android app (Developer Mode). Report ID: ${report.id.toString().uppercase(Locale.ROOT)}",
             traceLine,
         )
     }

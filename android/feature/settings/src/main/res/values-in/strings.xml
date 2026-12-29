@@ -55,7 +55,7 @@
     <string name="settings_notifications_level_all">Semuanya</string>
     <string name="settings_notifications_level_attention">Hanya saat memerlukan saya</string>
     <string name="settings_notifications_off_footer">Dapatkan notifikasi saat sesi selesai, mengajukan pertanyaan, atau memerlukan izin.</string>
-    <string name="settings_notifications_blocked_footer">Notifikasi untuk OpenCode dinonaktifkan di pengaturan Android.</string>
+    <string name="settings_notifications_blocked_footer">Notifikasi untuk Kaleido dinonaktifkan di pengaturan Android.</string>
     <string name="settings_notifications_unsupported_footer">Server ini tidak mendukung notifikasi. Perbarui OpenCode di komputer Anda.</string>
     <string name="settings_notifications_open_android_settings">Buka pengaturan Android</string>
 

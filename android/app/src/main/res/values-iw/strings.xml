@@ -60,10 +60,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">לבצע צימוד עם %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode ינסה את %1$s ויעבור לכתובת הראשונה שתגיב.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode יבצע צימוד עם %1$s ויעבור אליו.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode ינסה את %1$s ואת %2$s ויעבור לכתובת הראשונה שתגיב.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode ינסה את %1$s ואת %2$s ויעבור לכתובת הראשונה שתגיב.</string>
+    <string name="app_pairing_confirm_try_one">Kaleido ינסה את %1$s ויעבור לכתובת הראשונה שתגיב.</string>
+    <string name="app_pairing_confirm_pair_one">Kaleido יבצע צימוד עם %1$s ויעבור אליו.</string>
+    <string name="app_pairing_confirm_try_two">Kaleido ינסה את %1$s ואת %2$s ויעבור לכתובת הראשונה שתגיב.</string>
+    <string name="app_pairing_confirm_try_many">Kaleido ינסה את %1$s ואת %2$s ויעבור לכתובת הראשונה שתגיב.</string>
     <string name="app_pairing_confirm_replaces">%1$s ייתכן שפרטי ההתחברות השמורים עבור %2$s יוחלפו.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->

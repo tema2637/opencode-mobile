@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Kõik</string>
     <string name="settings_notifications_level_attention">Ainult siis, kui mind on vaja</string>
     <string name="settings_notifications_off_footer">Saad teavituse, kui seanss lõpeb, esitab küsimuse või vajab luba.</string>
-    <string name="settings_notifications_blocked_footer">OpenCode\'i teavitused on Androidi seadetes välja lülitatud.</string>
+    <string name="settings_notifications_blocked_footer">Kaleido\'i teavitused on Androidi seadetes välja lülitatud.</string>
     <string name="settings_notifications_unsupported_footer">See server ei toeta teavitusi. Uuenda OpenCode\'i oma arvutis.</string>
     <string name="settings_notifications_open_android_settings">Ava Androidi seaded</string>
 

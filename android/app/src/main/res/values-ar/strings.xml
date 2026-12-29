@@ -60,10 +60,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">الإقران بـ %1$s؟</string>
-    <string name="app_pairing_confirm_try_one">سيجرّب OpenCode %1$s وينتقل إلى أول عنوان يستجيب.</string>
-    <string name="app_pairing_confirm_pair_one">سيقترن OpenCode بـ %1$s وينتقل إليه.</string>
-    <string name="app_pairing_confirm_try_two">سيجرّب OpenCode %1$s و%2$s وينتقل إلى أول عنوان يستجيب.</string>
-    <string name="app_pairing_confirm_try_many">سيجرّب OpenCode %1$s و%2$s وينتقل إلى أول عنوان يستجيب.</string>
+    <string name="app_pairing_confirm_try_one">سيجرّب Kaleido %1$s وينتقل إلى أول عنوان يستجيب.</string>
+    <string name="app_pairing_confirm_pair_one">سيقترن Kaleido بـ %1$s وينتقل إليه.</string>
+    <string name="app_pairing_confirm_try_two">سيجرّب Kaleido %1$s و%2$s وينتقل إلى أول عنوان يستجيب.</string>
+    <string name="app_pairing_confirm_try_many">سيجرّب Kaleido %1$s و%2$s وينتقل إلى أول عنوان يستجيب.</string>
     <string name="app_pairing_confirm_replaces">%1$s قد يتم استبدال بيانات الاعتماد المحفوظة لـ %2$s.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->

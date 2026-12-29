@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">සියල්ල</string>
     <string name="settings_notifications_level_attention">මගේ අවධානය අවශ්‍ය විට පමණි</string>
     <string name="settings_notifications_off_footer">සැසියක් අවසන් වූ විට, ප්‍රශ්නයක් ඇසූ විට හෝ අවසරය අවශ්‍ය වූ විට දැනුම්දීමක් ලබාගන්න.</string>
-    <string name="settings_notifications_blocked_footer">Android සැකසීම් තුළ OpenCode සඳහා දැනුම්දීම් අක්‍රිය කර ඇත.</string>
+    <string name="settings_notifications_blocked_footer">Android සැකසීම් තුළ Kaleido සඳහා දැනුම්දීම් අක්‍රිය කර ඇත.</string>
     <string name="settings_notifications_unsupported_footer">මෙම සේවාදායකය දැනුම්දීම්වලට සහය නොදක්වයි. ඔබේ පරිගණකයේ OpenCode යාවත්කාලීන කරන්න.</string>
     <string name="settings_notifications_open_android_settings">Android සැකසුම් විවෘත කරන්න</string>
 

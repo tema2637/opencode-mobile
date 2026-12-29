@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Alles</string>
     <string name="settings_notifications_level_attention">Nur wenn ich gebraucht werde</string>
     <string name="settings_notifications_off_footer">Erhalte eine Benachrichtigung, wenn eine Sitzung abgeschlossen ist, eine Frage stellt oder eine Berechtigung benötigt.</string>
-    <string name="settings_notifications_blocked_footer">Benachrichtigungen für OpenCode sind in den Android-Einstellungen ausgeschaltet.</string>
+    <string name="settings_notifications_blocked_footer">Benachrichtigungen für Kaleido sind in den Android-Einstellungen ausgeschaltet.</string>
     <string name="settings_notifications_unsupported_footer">Dieser Server unterstützt keine Benachrichtigungen. Aktualisiere OpenCode auf deinem Computer.</string>
     <string name="settings_notifications_open_android_settings">Android-Einstellungen öffnen</string>
 

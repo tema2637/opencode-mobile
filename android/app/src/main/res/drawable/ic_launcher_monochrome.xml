@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Themed-icon layer: the same mark and geometry as ic_launcher_foreground. Launchers tint only
-    the alpha, so the grey block keeps its place as a faint fill (iOS's #5A5858 on white, ~0.35)
-    instead of merging into the frame.
--->
+<!-- Kaleido themed-icon layer: the same K silhouette. The stem is opaque and the arms sit at
+     0.82 alpha so launcher tinting keeps the junction readable as a folded ribbon. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="786.7"
-    android:viewportHeight="786.7">
-    <group android:translateX="137.35" android:translateY="137.35">
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.35"
-            android:pathData="M320,224V352H192V224H320Z" />
-        <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
-            android:pathData="M384,416H128V96H384V416ZM320,160H192V352H320V160Z" />
-    </group>
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M33.1,33 L33.1,75 A4.7,4.7 0 0 0 42.5,75 L42.5,33 A4.7,4.7 0 0 0 33.1,33 Z"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M41.3,58.7 L73.5,35.7 A4.3,4.3 0 0 0 68.5,28.7 L36.3,51.7 A4.3,4.3 0 0 0 41.3,58.7 Z"
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.82" />
+    <path
+        android:pathData="M36.48,58.22 L69.48,79.42 A4.3,4.3 0 0 0 74.12,72.18 L41.12,50.98 A4.3,4.3 0 0 0 36.48,58.22 Z"
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.82" />
 </vector>

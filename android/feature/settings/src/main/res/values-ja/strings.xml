@@ -55,7 +55,7 @@
     <string name="settings_notifications_level_all">すべて</string>
     <string name="settings_notifications_level_attention">対応が必要なときのみ</string>
     <string name="settings_notifications_off_footer">セッションが完了したときや、質問・許可が必要なときに通知を受け取ります。</string>
-    <string name="settings_notifications_blocked_footer">Androidの設定でOpenCodeの通知がオフになっています。</string>
+    <string name="settings_notifications_blocked_footer">Androidの設定でKaleidoの通知がオフになっています。</string>
     <string name="settings_notifications_unsupported_footer">このサーバーは通知に対応していません。コンピューターのOpenCodeを更新してください。</string>
     <string name="settings_notifications_open_android_settings">Androidの設定を開く</string>
 

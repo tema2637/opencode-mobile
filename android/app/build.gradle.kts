@@ -52,7 +52,8 @@ android {
         // The fork's OTA channel: the debug package (`ai.opencode.mobilecode.debug`, so the
         // updater and the fixed signing key keep working) but a release-shaped binary — R8 and
         // resource shrinking, not debuggable — so the phone runs AOT-optimized code and the APK
-        // is a fraction of the debug size. Keeps the Dev name and icon via `src/visual/res`.
+        // is a fraction of the debug size. Ships the release name (Kaleido) and icon; only the
+        // app label differs from debug (`Kaleido Dev`).
         create("visual") {
             initWith(getByName("debug"))
             applicationIdSuffix = ".debug"

@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Allt</string>
     <string name="settings_notifications_level_attention">Aðeins þegar mín er þörf</string>
     <string name="settings_notifications_off_footer">Fáðu tilkynningu þegar setu lýkur, hún spyr spurningar eða þarf heimild.</string>
-    <string name="settings_notifications_blocked_footer">Slökkt er á tilkynningum fyrir OpenCode í stillingum Android.</string>
+    <string name="settings_notifications_blocked_footer">Slökkt er á tilkynningum fyrir Kaleido í stillingum Android.</string>
     <string name="settings_notifications_unsupported_footer">Þessi netþjónn styður ekki tilkynningar. Uppfærðu OpenCode á tölvunni þinni.</string>
     <string name="settings_notifications_open_android_settings">Opna Android-stillingar</string>
 

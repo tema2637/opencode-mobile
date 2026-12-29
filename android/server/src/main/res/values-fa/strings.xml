@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">این سرور از آرشیو کردن پشتیبانی نمی‌کند. OpenCode را روی رایانه خود به‌روزرسانی کنید.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode اجازه دسترسی به دستگاه‌های شبکه محلی شما را ندارد. در تنظیمات، گزینه «دستگاه‌های نزدیک» را برای OpenCode روشن کنید و دوباره تلاش کنید.</string>
+    <string name="server_local_network_denied">Kaleido اجازه دسترسی به دستگاه‌های شبکه محلی شما را ندارد. در تنظیمات، گزینه «دستگاه‌های نزدیک» را برای Kaleido روشن کنید و دوباره تلاش کنید.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">جلسه بدون عنوان</string>

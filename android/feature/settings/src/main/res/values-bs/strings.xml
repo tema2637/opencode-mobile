@@ -57,7 +57,7 @@
     <string name="settings_notifications_level_all">Sve</string>
     <string name="settings_notifications_level_attention">Samo kad zahtijeva pažnju</string>
     <string name="settings_notifications_off_footer">Primaj obavještenja kad sesija završi, postavi pitanje ili zatraži dozvolu.</string>
-    <string name="settings_notifications_blocked_footer">Obavještenja za OpenCode su isključena u postavkama Androida.</string>
+    <string name="settings_notifications_blocked_footer">Obavještenja za Kaleido su isključena u postavkama Androida.</string>
     <string name="settings_notifications_unsupported_footer">Ovaj server ne podržava obavještenja. Ažuriraj OpenCode na svom računaru.</string>
     <string name="settings_notifications_open_android_settings">Otvori Android postavke</string>
 

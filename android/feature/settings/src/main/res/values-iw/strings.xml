@@ -57,7 +57,7 @@
     <string name="settings_notifications_level_all">הכול</string>
     <string name="settings_notifications_level_attention">רק כשצריך אותי</string>
     <string name="settings_notifications_off_footer">קבל התראה כשהפעלה מסתיימת, שואלת שאלה או דורשת הרשאה.</string>
-    <string name="settings_notifications_blocked_footer">התראות עבור OpenCode כבויות בהגדרות Android.</string>
+    <string name="settings_notifications_blocked_footer">התראות עבור Kaleido כבויות בהגדרות Android.</string>
     <string name="settings_notifications_unsupported_footer">השרת הזה לא תומך בהתראות. עדכן את OpenCode במחשב שלך.</string>
     <string name="settings_notifications_open_android_settings">פתח את הגדרות Android</string>
 

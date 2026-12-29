@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">ایہہ سرور آرکائیو کرن نوں سپورٹ نئیں کردا۔ اپنے کمپیوٹر تے OpenCode اپ ڈیٹ کرو۔</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode نوں تہاڈے لوکل نیٹ ورک تے ڈیوائساں تک پہنچ دی اجازت نئیں۔ ترتیبات وچ OpenCode لئی قریبی ڈیوائساں چالو کرو، تے فیر کوشش کرو۔</string>
+    <string name="server_local_network_denied">Kaleido نوں تہاڈے لوکل نیٹ ورک تے ڈیوائساں تک پہنچ دی اجازت نئیں۔ ترتیبات وچ Kaleido لئی قریبی ڈیوائساں چالو کرو، تے فیر کوشش کرو۔</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">بغیر ناں دا سیشن</string>

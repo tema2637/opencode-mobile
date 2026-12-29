@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Бүх зүйл</string>
     <string name="settings_notifications_level_attention">Зөвхөн миний оролцоо хэрэгтэй үед</string>
     <string name="settings_notifications_off_footer">Сесс дуусах, асуулт асуух эсвэл зөвшөөрөл хэрэгтэй үед мэдэгдэл авна.</string>
-    <string name="settings_notifications_blocked_footer">Android-ын тохиргоонд OpenCode-ийн мэдэгдэл унтраалттай байна.</string>
+    <string name="settings_notifications_blocked_footer">Android-ын тохиргоонд Kaleido-ийн мэдэгдэл унтраалттай байна.</string>
     <string name="settings_notifications_unsupported_footer">Энэ сервер мэдэгдэл дэмждэггүй. Компьютер дээрээ OpenCode-ийг шинэчилнэ үү.</string>
     <string name="settings_notifications_open_android_settings">Android тохиргоог нээх</string>
 

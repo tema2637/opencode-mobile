@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">یہ سرور آرکائیو کرنے کو سپورٹ نہیں کرتا۔ اپنے کمپیوٹر پر OpenCode کو اپ ڈیٹ کریں۔</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode کو آپ کے لوکل نیٹ ورک پر موجود آلات تک رسائی کی اجازت نہیں ہے۔ ترتیبات میں OpenCode کے لیے قریبی آلات آن کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="server_local_network_denied">Kaleido کو آپ کے لوکل نیٹ ورک پر موجود آلات تک رسائی کی اجازت نہیں ہے۔ ترتیبات میں Kaleido کے لیے قریبی آلات آن کریں، پھر دوبارہ کوشش کریں۔</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">بلا عنوان سیشن</string>

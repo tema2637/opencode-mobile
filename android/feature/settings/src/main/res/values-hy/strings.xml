@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Ամեն ինչ</string>
     <string name="settings_notifications_level_attention">Միայն երբ իմ կարիքն ունի</string>
     <string name="settings_notifications_off_footer">Ստացեք ծանուցում, երբ նիստն ավարտվում է, հարց է տալիս կամ թույլտվություն է պահանջում։</string>
-    <string name="settings_notifications_blocked_footer">Android-ի կարգավորումներում OpenCode-ի ծանուցումներն անջատված են։</string>
+    <string name="settings_notifications_blocked_footer">Android-ի կարգավորումներում Kaleido-ի ծանուցումներն անջատված են։</string>
     <string name="settings_notifications_unsupported_footer">Այս սերվերը չի աջակցում ծանուցումներին։ Թարմացրեք OpenCode-ը ձեր համակարգչում։</string>
     <string name="settings_notifications_open_android_settings">Բացել Android-ի կարգավորումները</string>
 

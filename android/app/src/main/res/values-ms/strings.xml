@@ -60,10 +60,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Berpasangan dengan %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode akan mencuba %1$s dan beralih ke alamat pertama yang memberi respons.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode akan berpasangan dengan %1$s dan beralih kepadanya.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode akan mencuba %1$s dan %2$s dan beralih ke alamat pertama yang memberi respons.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode akan mencuba %1$s, dan %2$s dan beralih ke alamat pertama yang memberi respons.</string>
+    <string name="app_pairing_confirm_try_one">Kaleido akan mencuba %1$s dan beralih ke alamat pertama yang memberi respons.</string>
+    <string name="app_pairing_confirm_pair_one">Kaleido akan berpasangan dengan %1$s dan beralih kepadanya.</string>
+    <string name="app_pairing_confirm_try_two">Kaleido akan mencuba %1$s dan %2$s dan beralih ke alamat pertama yang memberi respons.</string>
+    <string name="app_pairing_confirm_try_many">Kaleido akan mencuba %1$s, dan %2$s dan beralih ke alamat pertama yang memberi respons.</string>
     <string name="app_pairing_confirm_replaces">%1$s Maklumat log masuk yang disimpan untuk %2$s mungkin diganti.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->

@@ -55,7 +55,7 @@
     <string name="settings_notifications_level_all">ທຸກຢ່າງ</string>
     <string name="settings_notifications_level_attention">ສະເພາະເມື່ອຕ້ອງການຂ້ອຍ</string>
     <string name="settings_notifications_off_footer">ຮັບການແຈ້ງເຕືອນເມື່ອເຊດຊັນສຳເລັດ, ຖາມຄຳຖາມ ຫຼື ຕ້ອງການການອະນຸຍາດ.</string>
-    <string name="settings_notifications_blocked_footer">ການແຈ້ງເຕືອນສຳລັບ OpenCode ຖືກປິດໄວ້ໃນການຕັ້ງຄ່າ Android.</string>
+    <string name="settings_notifications_blocked_footer">ການແຈ້ງເຕືອນສຳລັບ Kaleido ຖືກປິດໄວ້ໃນການຕັ້ງຄ່າ Android.</string>
     <string name="settings_notifications_unsupported_footer">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການແຈ້ງເຕືອນ. ອັບເດດ OpenCode ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
     <string name="settings_notifications_open_android_settings">ເປີດການຕັ້ງຄ່າ Android</string>
 

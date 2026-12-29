@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">Dieser Server unterstützt kein Archivieren. Aktualisiere OpenCode auf deinem Computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode darf nicht auf Geräte in deinem lokalen Netzwerk zugreifen. Aktiviere in den Einstellungen „Geräte in der Nähe“ für OpenCode und versuche es erneut.</string>
+    <string name="server_local_network_denied">Kaleido darf nicht auf Geräte in deinem lokalen Netzwerk zugreifen. Aktiviere in den Einstellungen „Geräte in der Nähe“ für Kaleido und versuche es erneut.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Unbenannte Sitzung</string>

@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">މި ސަރވަރއިން އާކައިވްކުރުމަށް ސަޕޯޓެއް ނުކުރޭ. ކޮމްޕިއުޓަރުގައިވާ OpenCode އަޕްޑޭޓްކުރައްވާ.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">ތިބާގެ ލޯކަލް ނެޓްވޯކުގައިވާ ޑިވައިސްތަކާ ގުޅުމުގެ ހުއްދަ OpenCode އަކަށް ނެތް. ސެޓިންގްސްއިން OpenCode އަށް ކައިރީގައިވާ ޑިވައިސްތައް އޮންކުރުމަށްފަހު، އަލުން ޖައްސަވާ.</string>
+    <string name="server_local_network_denied">ތިބާގެ ލޯކަލް ނެޓްވޯކުގައިވާ ޑިވައިސްތަކާ ގުޅުމުގެ ހުއްދަ Kaleido އަކަށް ނެތް. ސެޓިންގްސްއިން Kaleido އަށް ކައިރީގައިވާ ޑިވައިސްތައް އޮންކުރުމަށްފަހު، އަލުން ޖައްސަވާ.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">ސުރުޚީއެއް ނެތް ސެޝަން</string>

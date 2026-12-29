@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">همه‌چیز</string>
     <string name="settings_notifications_level_attention">فقط وقتی به من نیاز دارد</string>
     <string name="settings_notifications_off_footer">وقتی جلسه‌ای تمام می‌شود، سؤالی می‌پرسد یا به مجوز نیاز دارد، اعلان دریافت کنید.</string>
-    <string name="settings_notifications_blocked_footer">اعلان‌های OpenCode در تنظیمات اندروید خاموش است.</string>
+    <string name="settings_notifications_blocked_footer">اعلان‌های Kaleido در تنظیمات اندروید خاموش است.</string>
     <string name="settings_notifications_unsupported_footer">این سرور از اعلان‌ها پشتیبانی نمی‌کند. OpenCode را در رایانه خود به‌روزرسانی کنید.</string>
     <string name="settings_notifications_open_android_settings">باز کردن تنظیمات اندروید</string>
 

@@ -58,7 +58,7 @@
     <string name="settings_notifications_level_all">Viskas</string>
     <string name="settings_notifications_level_attention">Tik kai manęs reikia</string>
     <string name="settings_notifications_off_footer">Gaukite pranešimą, kai seansas baigia darbą, užduoda klausimą arba jam reikia leidimo.</string>
-    <string name="settings_notifications_blocked_footer">OpenCode pranešimai išjungti Android nustatymuose.</string>
+    <string name="settings_notifications_blocked_footer">Kaleido pranešimai išjungti Android nustatymuose.</string>
     <string name="settings_notifications_unsupported_footer">Šis serveris nepalaiko pranešimų. Atnaujinkite OpenCode savo kompiuteryje.</string>
     <string name="settings_notifications_open_android_settings">Atidaryti Android nustatymus</string>
 

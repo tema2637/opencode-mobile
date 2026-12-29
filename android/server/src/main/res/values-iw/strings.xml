@@ -74,7 +74,7 @@
     <string name="server_error_archiving_unsupported">השרת הזה לא תומך בהעברה לארכיון. עדכן את OpenCode במחשב שלך.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">ל-OpenCode אין הרשאה להגיע למכשירים ברשת המקומית שלך. הפעל את ״מכשירים בקרבת מקום״ עבור OpenCode בהגדרות, ונסה שוב.</string>
+    <string name="server_local_network_denied">ל-Kaleido אין הרשאה להגיע למכשירים ברשת המקומית שלך. הפעל את ״מכשירים בקרבת מקום״ עבור Kaleido בהגדרות, ונסה שוב.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">הפעלה ללא כותרת</string>

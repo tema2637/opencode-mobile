@@ -57,7 +57,7 @@
     <string name="settings_notifications_level_all">Tudo</string>
     <string name="settings_notifications_level_attention">Só quando precisar de mim</string>
     <string name="settings_notifications_off_footer">Receba uma notificação quando uma sessão terminar, fizer uma pergunta ou precisar de permissão.</string>
-    <string name="settings_notifications_blocked_footer">As notificações do OpenCode estão desativadas nas configurações do Android.</string>
+    <string name="settings_notifications_blocked_footer">As notificações do Kaleido estão desativadas nas configurações do Android.</string>
     <string name="settings_notifications_unsupported_footer">Este servidor não tem suporte a notificações. Atualize o OpenCode no seu computador.</string>
     <string name="settings_notifications_open_android_settings">Abrir configurações do Android</string>
 

@@ -60,7 +60,7 @@
     <string name="settings_notifications_level_all">كل شيء</string>
     <string name="settings_notifications_level_attention">عند الحاجة إليّ فقط</string>
     <string name="settings_notifications_off_footer">احصل على إشعار عندما تنتهي جلسة أو تطرح سؤالًا أو تحتاج إلى إذن.</string>
-    <string name="settings_notifications_blocked_footer">تم إيقاف الإشعارات لتطبيق OpenCode في إعدادات Android.</string>
+    <string name="settings_notifications_blocked_footer">تم إيقاف الإشعارات لتطبيق Kaleido في إعدادات Android.</string>
     <string name="settings_notifications_unsupported_footer">لا يدعم هذا الخادم الإشعارات. حدّث OpenCode على حاسوبك.</string>
     <string name="settings_notifications_open_android_settings">فتح إعدادات Android</string>
 

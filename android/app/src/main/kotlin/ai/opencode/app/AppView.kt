@@ -331,9 +331,9 @@ private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) 
                     val intro: @Composable () -> Unit = {
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             Image(
-                                painter = painterResource(R.drawable.opencode_wordmark),
-                                contentDescription = "OpenCode",
-                                modifier = Modifier.size(width = 200.dp, height = 36.dp),
+                                painter = painterResource(R.drawable.kaleido_wordmark),
+                                contentDescription = "Kaleido",
+                                modifier = Modifier.size(width = 200.dp, height = 50.dp),
                                 alignment = Alignment.CenterStart,
                             )
                             Text(
@@ -586,7 +586,7 @@ private fun ConnectionErrorCard(store: StoreOf<AppFeature.State, AppFeature.Acti
                             Text(stringResource(R.string.app_error_server, it.serverLabel), style = OpenCodeTextStyles.footnote, color = secondary)
                             Text(stringResource(R.string.app_error_attempt, it.attempt), style = OpenCodeTextStyles.footnote, color = secondary)
                         }
-                        Text("OpenCode ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", style = OpenCodeTextStyles.footnote, color = secondary)
+                        Text("Kaleido ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", style = OpenCodeTextStyles.footnote, color = secondary)
                     }
                 }
             }

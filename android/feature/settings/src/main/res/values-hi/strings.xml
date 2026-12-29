@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">सब कुछ</string>
     <string name="settings_notifications_level_attention">केवल जब मेरी ज़रूरत हो</string>
     <string name="settings_notifications_off_footer">जब कोई सेशन पूरा हो, प्रश्न पूछे या अनुमति चाहिए हो, तो सूचना पाएँ।</string>
-    <string name="settings_notifications_blocked_footer">Android सेटिंग्स में OpenCode के लिए सूचनाएँ बंद हैं।</string>
+    <string name="settings_notifications_blocked_footer">Android सेटिंग्स में Kaleido के लिए सूचनाएँ बंद हैं।</string>
     <string name="settings_notifications_unsupported_footer">यह सर्वर सूचनाओं का समर्थन नहीं करता। अपने कंप्यूटर पर OpenCode अपडेट करें।</string>
     <string name="settings_notifications_open_android_settings">Android सेटिंग्स खोलें</string>
 

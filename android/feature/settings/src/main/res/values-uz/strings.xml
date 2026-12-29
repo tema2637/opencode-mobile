@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Hammasi</string>
     <string name="settings_notifications_level_attention">Faqat e’tiborim kerak bo‘lganda</string>
     <string name="settings_notifications_off_footer">Sessiya yakunlanganda, savol berganda yoki ruxsat kerak bo‘lganda bildirishnoma oling.</string>
-    <string name="settings_notifications_blocked_footer">Android sozlamalarida OpenCode uchun bildirishnomalar o‘chirilgan.</string>
+    <string name="settings_notifications_blocked_footer">Android sozlamalarida Kaleido uchun bildirishnomalar o‘chirilgan.</string>
     <string name="settings_notifications_unsupported_footer">Bu server bildirishnomalarni qo‘llab-quvvatlamaydi. Kompyuteringizda OpenCode’ni yangilang.</string>
     <string name="settings_notifications_open_android_settings">Android sozlamalarini ochish</string>
 

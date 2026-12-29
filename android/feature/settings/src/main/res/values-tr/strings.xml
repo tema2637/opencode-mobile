@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Her şey</string>
     <string name="settings_notifications_level_attention">Yalnızca beni beklediğinde</string>
     <string name="settings_notifications_off_footer">Bir oturum tamamlandığında, soru sorduğunda veya izin gerektiğinde bildirim alın.</string>
-    <string name="settings_notifications_blocked_footer">Android ayarlarında OpenCode için bildirimler kapalı.</string>
+    <string name="settings_notifications_blocked_footer">Android ayarlarında Kaleido için bildirimler kapalı.</string>
     <string name="settings_notifications_unsupported_footer">Bu sunucu bildirimleri desteklemiyor. Bilgisayarınızdaki OpenCode\'u güncelleyin.</string>
     <string name="settings_notifications_open_android_settings">Android ayarlarını aç</string>
 

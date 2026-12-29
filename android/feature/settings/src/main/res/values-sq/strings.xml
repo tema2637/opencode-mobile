@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Gjithçka</string>
     <string name="settings_notifications_level_attention">Vetëm kur ka nevojë për mua</string>
     <string name="settings_notifications_off_footer">Merr një njoftim kur një sesion përfundon, bën një pyetje ose kërkon leje.</string>
-    <string name="settings_notifications_blocked_footer">Njoftimet janë çaktivizuar për OpenCode në cilësimet e Android.</string>
+    <string name="settings_notifications_blocked_footer">Njoftimet janë çaktivizuar për Kaleido në cilësimet e Android.</string>
     <string name="settings_notifications_unsupported_footer">Ky server nuk mbështet njoftime. Përditëso OpenCode në kompjuterin tënd.</string>
     <string name="settings_notifications_open_android_settings">Hap cilësimet e Android</string>
 

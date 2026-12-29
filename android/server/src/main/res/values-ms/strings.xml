@@ -62,7 +62,7 @@
     <string name="server_error_archiving_unsupported">Pelayan ini tidak menyokong pengarkiban. Kemas kini OpenCode pada komputer anda.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode tidak dibenarkan mengakses peranti pada rangkaian setempat anda. Hidupkan Peranti berdekatan untuk OpenCode dalam Tetapan, kemudian cuba lagi.</string>
+    <string name="server_local_network_denied">Kaleido tidak dibenarkan mengakses peranti pada rangkaian setempat anda. Hidupkan Peranti berdekatan untuk Kaleido dalam Tetapan, kemudian cuba lagi.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesi tanpa tajuk</string>

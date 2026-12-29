@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kaleido adaptive-icon background: an ink night canvas with a cyan bloom top-left and a
+     magenta bloom bottom-right, echoing the app's dark backdrops. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="41"
+                android:centerY="32"
+                android:gradientRadius="92">
+                <item android:color="#FF181A2C" android:offset="0" />
+                <item android:color="#FF0C0C15" android:offset="0.55" />
+                <item android:color="#FF060609" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M-12,30 A46,46 0 1,0 80,30 A46,46 0 1,0 -12,30 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="34"
+                android:centerY="30"
+                android:gradientRadius="46">
+                <item android:color="#5757E6FF" android:offset="0" />
+                <item android:color="#0057E6FF" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M36,80 A42,42 0 1,0 120,80 A42,42 0 1,0 36,80 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="78"
+                android:centerY="80"
+                android:gradientRadius="42">
+                <item android:color="#4DFF5FD2" android:offset="0" />
+                <item android:color="#00FF5FD2" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

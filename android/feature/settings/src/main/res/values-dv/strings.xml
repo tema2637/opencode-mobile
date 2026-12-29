@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">ހުރިހާ އެއްޗެއް</string>
     <string name="settings_notifications_level_attention">ހަމައެކަނި ސަމާލުކަން ބޭނުންވާއިރު</string>
     <string name="settings_notifications_off_footer">ސެޝަނެއް ނިމުމުން، ސުވާލެއް ކުރުމުން ނުވަތަ ހުއްދައެއް ބޭނުންވުމުން ނޮޓިފިކޭޝަނެއް ލިބޭނެ.</string>
-    <string name="settings_notifications_blocked_footer">Android ސެޓިންގްސްގައި OpenCode ގެ ނޮޓިފިކޭޝަންތައް ވަނީ އޮފްކޮށްފައި.</string>
+    <string name="settings_notifications_blocked_footer">Android ސެޓިންގްސްގައި Kaleido ގެ ނޮޓިފިކޭޝަންތައް ވަނީ އޮފްކޮށްފައި.</string>
     <string name="settings_notifications_unsupported_footer">މި ސަރވަރގައި ނޮޓިފިކޭޝަން ސަޕޯޓެއް ނުކުރޭ. ކޮމްޕިއުޓަރުގައި OpenCode އަޕްޑޭޓް ކުރާ.</string>
     <string name="settings_notifications_open_android_settings">Android ސެޓިންގްސް ހުޅުވާ</string>
 

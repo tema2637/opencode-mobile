@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Mindenről</string>
     <string name="settings_notifications_level_attention">Csak ha rám van szükség</string>
     <string name="settings_notifications_off_footer">Értesítést kap, ha egy munkamenet befejeződik, kérdést tesz fel vagy engedélyt kér.</string>
-    <string name="settings_notifications_blocked_footer">Az OpenCode értesítései ki vannak kapcsolva az Android beállításaiban.</string>
+    <string name="settings_notifications_blocked_footer">Az Kaleido értesítései ki vannak kapcsolva az Android beállításaiban.</string>
     <string name="settings_notifications_unsupported_footer">Ez a kiszolgáló nem támogatja az értesítéseket. Frissítse az OpenCode-ot a számítógépén.</string>
     <string name="settings_notifications_open_android_settings">Android-beállítások megnyitása</string>
 
