@@ -398,6 +398,11 @@ fun SessionView(
                         }
                     }
                 }
+                KaleidoDraftHero(
+                    host = composerHost,
+                    headerHeightDp = headerHeight,
+                    modifier = Modifier.matchParentSize(),
+                )
                 SessionHeaderBackdrop(
                     backdrop = resolvedHeader.backdrop,
                     appBlur = resolvedHeader.appBlur,

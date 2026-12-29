@@ -21,52 +21,52 @@ enum class AppearanceBackdrop(
     val lightGain: Float,
 ) {
     @SerialName("ribbons")
-    Ribbons("ribbons", AppearanceStyle.Aurora, R.string.core_backdrop_ribbons, 1.45f),
+    Ribbons("ribbons", AppearanceStyle.Aurora, R.string.core_backdrop_ribbons, 0.85f),
 
     @SerialName("veil")
-    Veil("veil", AppearanceStyle.Aurora, R.string.core_backdrop_veil, 2.4f),
+    Veil("veil", AppearanceStyle.Aurora, R.string.core_backdrop_veil, 1.45f),
 
     @SerialName("ripples")
-    Ripples("ripples", AppearanceStyle.Aurora, R.string.core_backdrop_ripples, 0.8f),
+    Ripples("ripples", AppearanceStyle.Aurora, R.string.core_backdrop_ripples, 0.55f),
 
     @SerialName("halo")
-    Halo("halo", AppearanceStyle.Aurora, R.string.core_backdrop_halo, 1.6f),
+    Halo("halo", AppearanceStyle.Aurora, R.string.core_backdrop_halo, 1.0f),
 
     @SerialName("caustics")
-    Caustics("caustics", AppearanceStyle.Glass, R.string.core_backdrop_caustics, 0.95f),
+    Caustics("caustics", AppearanceStyle.Glass, R.string.core_backdrop_caustics, 0.75f),
 
     @SerialName("prism")
-    Prism("prism", AppearanceStyle.Glass, R.string.core_backdrop_prism, 1.3f),
+    Prism("prism", AppearanceStyle.Glass, R.string.core_backdrop_prism, 0.9f),
 
     @SerialName("bokeh")
-    Bokeh("bokeh", AppearanceStyle.Glass, R.string.core_backdrop_bokeh, 1.25f),
+    Bokeh("bokeh", AppearanceStyle.Glass, R.string.core_backdrop_bokeh, 0.9f),
 
     @SerialName("facets")
-    Facets("facets", AppearanceStyle.Glass, R.string.core_backdrop_facets, 1.5f),
+    Facets("facets", AppearanceStyle.Glass, R.string.core_backdrop_facets, 1.0f),
 
     @SerialName("trace")
-    Trace("trace", AppearanceStyle.Terminal, R.string.core_backdrop_trace, 3.2f),
+    Trace("trace", AppearanceStyle.Terminal, R.string.core_backdrop_trace, 1.8f),
 
     @SerialName("rain")
-    Rain("rain", AppearanceStyle.Terminal, R.string.core_backdrop_rain, 4.2f),
+    Rain("rain", AppearanceStyle.Terminal, R.string.core_backdrop_rain, 2.2f),
 
     @SerialName("circuit")
-    Circuit("circuit", AppearanceStyle.Terminal, R.string.core_backdrop_circuit, 4.0f),
+    Circuit("circuit", AppearanceStyle.Terminal, R.string.core_backdrop_circuit, 2.0f),
 
     @SerialName("radar")
-    Radar("radar", AppearanceStyle.Terminal, R.string.core_backdrop_radar, 3.2f),
+    Radar("radar", AppearanceStyle.Terminal, R.string.core_backdrop_radar, 1.8f),
 
     @SerialName("fibers")
-    Fibers("fibers", AppearanceStyle.Neon, R.string.core_backdrop_fibers, 1.2f),
+    Fibers("fibers", AppearanceStyle.Neon, R.string.core_backdrop_fibers, 0.85f),
 
     @SerialName("grid")
-    Grid("grid", AppearanceStyle.Neon, R.string.core_backdrop_grid, 0.5f),
+    Grid("grid", AppearanceStyle.Neon, R.string.core_backdrop_grid, 0.35f),
 
     @SerialName("tunnel")
-    Tunnel("tunnel", AppearanceStyle.Neon, R.string.core_backdrop_tunnel, 2.2f),
+    Tunnel("tunnel", AppearanceStyle.Neon, R.string.core_backdrop_tunnel, 1.2f),
 
     @SerialName("bolt")
-    Bolt("bolt", AppearanceStyle.Neon, R.string.core_backdrop_bolt, 1.4f),
+    Bolt("bolt", AppearanceStyle.Neon, R.string.core_backdrop_bolt, 0.9f),
     ;
 
     val title: String get() = localized(titleRes)

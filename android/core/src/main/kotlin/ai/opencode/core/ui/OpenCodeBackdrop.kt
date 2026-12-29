@@ -342,4 +342,4 @@ private fun buildBackdropLayers(
     return layers
 }
 
-private fun Color.chroma(): Float = maxOf(red, green, blue) - minOf(red, green, blue)
+internal fun Color.chroma(): Float = maxOf(red, green, blue) - minOf(red, green, blue)

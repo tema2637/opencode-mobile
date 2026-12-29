@@ -73,6 +73,11 @@ class OpenCodeStyleTokens(
     val controlShape: RoundedCornerShape,
     val panelShape: RoundedCornerShape,
     val sheetShape: RoundedCornerShape,
+    /**
+     * The style's hue: the theme accent when it carries colour, else the palette's link blue (or
+     * its syntax keyword when the link is grey). Classic and Terminal keep the plain theme accent.
+     */
+    val accentTint: Color,
     /** Cards and grouped rows: opaque on Classic and Terminal, tinted or translucent on the rest. */
     val cardFill: Color,
     /** The cards' hairline: a solid border or a lit gradient. */
@@ -94,6 +99,7 @@ class OpenCodeStyleTokens(
         fun resolve(style: AppearanceStyle, colors: OpenCodeColors): OpenCodeStyleTokens {
             val dark = colors.isDark
             val accent = colors.accent
+            val hue = styleAccent(colors)
             val border = colors.border
             val lit = if (dark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.80f)
             return when (style) {
@@ -106,6 +112,7 @@ class OpenCodeStyleTokens(
                     controlShape = RoundedCornerShape(OpenCodeRadius.control),
                     panelShape = RoundedCornerShape(OpenCodeRadius.panel),
                     sheetShape = RoundedCornerShape(OpenCodeRadius.sheet),
+                    accentTint = accent,
                     cardFill = colors.groupedCard,
                     borderBrush = Brush.linearGradient(listOf(border, border)),
                     glow = Color.Transparent,
@@ -123,17 +130,18 @@ class OpenCodeStyleTokens(
                     controlShape = RoundedCornerShape(12.dp),
                     panelShape = RoundedCornerShape(16.dp),
                     sheetShape = RoundedCornerShape(20.dp),
-                    cardFill = lerp(colors.groupedCard, accent, if (dark) 0.055f else 0.035f),
+                    accentTint = hue,
+                    cardFill = lerp(colors.groupedCard, hue, if (dark) 0.06f else 0.04f),
                     borderBrush = Brush.linearGradient(
                         listOf(
-                            accent.copy(alpha = if (dark) 0.42f else 0.32f),
+                            hue.copy(alpha = if (dark) 0.46f else 0.34f),
                             border,
-                            colors.link.copy(alpha = if (dark) 0.20f else 0.12f),
+                            colors.syntaxKeyword.copy(alpha = if (dark) 0.24f else 0.14f),
                         ),
                     ),
-                    glow = accent,
+                    glow = hue,
                     glowAlpha = if (dark) 0.26f else 0.16f,
-                    bubbleFill = lerp(colors.userBubble, accent, if (dark) 0.10f else 0.06f),
+                    bubbleFill = lerp(colors.userBubble, hue, if (dark) 0.12f else 0.07f),
                     bubbleRadiusScale = 1.5f,
                     bubbleOutline = true,
                 )
@@ -146,17 +154,18 @@ class OpenCodeStyleTokens(
                     controlShape = RoundedCornerShape(13.dp),
                     panelShape = RoundedCornerShape(18.dp),
                     sheetShape = RoundedCornerShape(24.dp),
-                    cardFill = colors.groupedCard.copy(alpha = if (dark) 0.62f else 0.72f),
+                    accentTint = hue,
+                    cardFill = lerp(colors.groupedCard, hue, if (dark) 0.10f else 0.07f).copy(alpha = if (dark) 0.62f else 0.72f),
                     borderBrush = Brush.linearGradient(
                         listOf(
-                            lerp(accent, Color.White, if (dark) 0.35f else 0.55f).copy(alpha = if (dark) 0.55f else 0.60f),
+                            lerp(hue, Color.White, if (dark) 0.35f else 0.55f).copy(alpha = if (dark) 0.55f else 0.60f),
                             border.copy(alpha = 0.7f),
                             lit.copy(alpha = if (dark) 0.16f else 0.35f),
                         ),
                     ),
-                    glow = accent,
+                    glow = hue,
                     glowAlpha = if (dark) 0.34f else 0.18f,
-                    bubbleFill = colors.userBubble.copy(alpha = if (dark) 0.66f else 0.78f),
+                    bubbleFill = lerp(colors.userBubble, hue, if (dark) 0.12f else 0.08f).copy(alpha = if (dark) 0.66f else 0.78f),
                     bubbleRadiusScale = 1.7f,
                     bubbleOutline = true,
                 )
@@ -169,6 +178,7 @@ class OpenCodeStyleTokens(
                     controlShape = RoundedCornerShape(4.dp),
                     panelShape = RoundedCornerShape(6.dp),
                     sheetShape = RoundedCornerShape(8.dp),
+                    accentTint = accent,
                     cardFill = colors.groupedCard,
                     borderBrush = Brush.linearGradient(listOf(border, accent.copy(alpha = 0.28f))),
                     glow = Color.Transparent,
@@ -186,21 +196,29 @@ class OpenCodeStyleTokens(
                     controlShape = RoundedCornerShape(10.dp),
                     panelShape = RoundedCornerShape(16.dp),
                     sheetShape = RoundedCornerShape(20.dp),
-                    cardFill = lerp(colors.groupedCard, accent, if (dark) 0.07f else 0.035f),
+                    accentTint = hue,
+                    cardFill = lerp(colors.groupedCard, hue, if (dark) 0.08f else 0.04f),
                     borderBrush = Brush.linearGradient(
                         listOf(
-                            accent.copy(alpha = if (dark) 0.70f else 0.50f),
+                            hue.copy(alpha = if (dark) 0.70f else 0.50f),
                             border.copy(alpha = 0.8f),
-                            colors.link.copy(alpha = if (dark) 0.45f else 0.30f),
+                            colors.syntaxKeyword.copy(alpha = if (dark) 0.45f else 0.30f),
                         ),
                     ),
-                    glow = accent,
+                    glow = hue,
                     glowAlpha = if (dark) 0.55f else 0.26f,
-                    bubbleFill = lerp(colors.userBubble, accent, if (dark) 0.14f else 0.07f),
+                    bubbleFill = lerp(colors.userBubble, hue, if (dark) 0.16f else 0.08f),
                     bubbleRadiusScale = 1.3f,
                     bubbleOutline = true,
                 )
             }
+        }
+
+        private fun styleAccent(colors: OpenCodeColors): Color {
+            val accent = colors.accent
+            if (accent.chroma() >= 0.16f) return accent
+            val link = colors.link
+            return if (link.chroma() >= 0.16f) link else colors.variant.syntaxKeyword.color
         }
 
         private fun materialShapes(scale: Float, sheet: Dp): Shapes {

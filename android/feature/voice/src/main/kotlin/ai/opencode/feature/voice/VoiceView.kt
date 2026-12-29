@@ -16,6 +16,7 @@ import ai.opencode.core.motion.MotionSpring
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
+import ai.opencode.core.ui.AppearanceStyle
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodePrimaryButton
 import ai.opencode.core.ui.OpenCodeSecondaryButton
@@ -69,7 +70,9 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.lerp as lerpColor
@@ -196,22 +199,54 @@ object VoiceCallSurfaceDefaults {
         @Composable @ReadOnlyComposable get() = OpenCodeTheme.colors.destructive
 }
 
+/** How a call surface paints: its fill, hairline and the halo the Style packs add around it. */
+internal class CallSurfacePaint(val fill: Color, val border: Brush?, val glow: Color = Color.Transparent, val glowAlpha: Float = 0f)
+
+/**
+ * The current Style pack's surface paint. Classic keeps the desktop dock's flat floating fill and
+ * hairline; the other styles paint their card fill, lit hairline and accent glow.
+ */
+@Composable
+@ReadOnlyComposable
+internal fun callSurfacePaint(): CallSurfacePaint {
+    val tokens = OpenCodeTheme.style
+    if (tokens.style == AppearanceStyle.Classic) {
+        return CallSurfacePaint(VoiceCallSurfaceDefaults.color, SolidColor(VoiceCallSurfaceDefaults.border))
+    }
+    return CallSurfacePaint(tokens.cardFill, tokens.borderBrush, tokens.glow, tokens.glowAlpha)
+}
+
 /**
  * A call surface: the desktop dock's flat fill, a hairline [border] and a small raised shadow
- * (`--v2-elevation-raised`).
+ * (`--v2-elevation-raised`), styled by the active Style pack.
  */
+@Composable
+fun Modifier.callSurface(shape: Shape): Modifier {
+    val paint = callSurfacePaint()
+    return callSurface({ shape }, paint)
+}
+
+/** An explicit-paint call surface, for layers that are not the Style pack's card. */
 fun Modifier.callSurface(shape: Shape, color: Color, border: Color = Color.Unspecified): Modifier =
-    callSurface({ shape }, color, border)
+    callSurface({ shape }, CallSurfacePaint(color, if (border.isSpecified) SolidColor(border) else null))
+
+internal fun Modifier.callSurface(shape: Shape, paint: CallSurfacePaint): Modifier = callSurface({ shape }, paint)
 
 /** Animated geometry is observed by the layer/draw scopes, never by composition. */
-private fun Modifier.callSurface(shape: () -> Shape, color: Color, border: Color = Color.Unspecified): Modifier = graphicsLayer {
+private fun Modifier.callSurface(shape: () -> Shape, paint: CallSurfacePaint): Modifier = graphicsLayer {
     this.shape = shape()
     shadowElevation = 1.5.dp.toPx()
     clip = false
 }.drawBehind {
     val outline = shape().createOutline(size, layoutDirection, this)
-    drawOutline(outline, color)
-    if (border.isSpecified) drawOutline(outline, border, style = Stroke(1.dp.toPx()))
+    if (paint.glowAlpha > 0f) {
+        val hairline = 1.dp.toPx()
+        drawOutline(outline, paint.glow.copy(alpha = paint.glowAlpha * 0.16f), style = Stroke(hairline * 11f))
+        drawOutline(outline, paint.glow.copy(alpha = paint.glowAlpha * 0.24f), style = Stroke(hairline * 6f))
+        drawOutline(outline, paint.glow.copy(alpha = paint.glowAlpha * 0.34f), style = Stroke(hairline * 2.5f))
+    }
+    drawOutline(outline, paint.fill)
+    paint.border?.let { drawOutline(outline, it, style = Stroke(1.dp.toPx())) }
 }
 
 /** Touches on this element and its children are dropped. */
@@ -445,8 +480,7 @@ fun ComposerSurface(
         Motion.dim.animation(reduceMotion = reduceMotion),
         label = "expansionDim",
     )
-    val surfaceColor = VoiceCallSurfaceDefaults.color
-    val surfaceBorder = VoiceCallSurfaceDefaults.border
+    val surfacePaint = callSurfacePaint()
     val cornerRadius = ComposerMetrics.cornerRadius
     val showsExpansion = activeExpansion?.isShown == true || (activeExpansion != null && expansionReach > 0)
     val glassFullAlpha by animateFloatAsState(if (surfaceExpanded) 1f else 0f, Motion.reducedFadeSpec(), label = "surfaceFull")
@@ -475,11 +509,11 @@ fun ComposerSurface(
                         Modifier
                             .fillMaxSize()
                             .graphicsLayer { alpha = 1f - glassFullAlpha }
-                            .callSurface({ TopInsetRect(extent(), cornerRadius) }, surfaceColor, surfaceBorder),
+                            .callSurface({ TopInsetRect(extent(), cornerRadius) }, surfacePaint),
                     )
-                    Box(Modifier.fillMaxSize().graphicsLayer { alpha = glassFullAlpha }.callSurface(RoundedCornerShape(cornerRadius.dp), surfaceColor, surfaceBorder))
+                    Box(Modifier.fillMaxSize().graphicsLayer { alpha = glassFullAlpha }.callSurface(RoundedCornerShape(cornerRadius.dp), surfacePaint))
                 } else {
-                    Box(Modifier.fillMaxSize().callSurface({ TopInsetRect(unrevealed(), cornerRadius) }, surfaceColor, surfaceBorder))
+                    Box(Modifier.fillMaxSize().callSurface({ TopInsetRect(unrevealed(), cornerRadius) }, surfacePaint))
                 }
             }
             Box(
@@ -720,7 +754,7 @@ fun VoiceCallEnded(store: VoiceStoreOf, modifier: Modifier = Modifier) {
     Box(
         modifier
             .fillMaxWidth()
-            .callSurface(shape, VoiceCallSurfaceDefaults.color, VoiceCallSurfaceDefaults.border)
+            .callSurface(shape)
             .padding(start = 18.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
     ) {
         val title = @Composable { Text(stringResource(R.string.voice_call_ended_title), style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold)) }
@@ -777,7 +811,7 @@ private fun VoiceCallFailurePlainCard(store: VoiceStoreOf, message: String, modi
     Column(
         modifier
             .fillMaxWidth()
-            .callSurface(shape, VoiceCallSurfaceDefaults.color, VoiceCallSurfaceDefaults.border)
+            .callSurface(shape)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

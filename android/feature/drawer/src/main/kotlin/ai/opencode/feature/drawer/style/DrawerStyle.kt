@@ -3,6 +3,7 @@ package ai.opencode.feature.drawer.style
 import ai.opencode.core.tuning.Tunable
 import ai.opencode.core.tuning.TuningStore
 import ai.opencode.core.ui.AppTheme
+import ai.opencode.core.ui.AppearanceStyle
 import ai.opencode.core.ui.OpenCodeColors
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
@@ -44,6 +45,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
@@ -587,7 +589,18 @@ internal const val XXXL_FONT_SCALE = 23f / 17f
 
 /**
  * The drawer's canvas: the desktop sidebar's `--v2-background-bg-deep`, a step off the session's
- * canvas. The System theme keeps the plain canvas (its dynamic colours have no such step).
+ * canvas and washed toward the style's hue on the styles that carry colour. The System theme keeps
+ * the plain canvas (its dynamic colours have no such step).
  */
 val OpenCodeColors.drawerCanvas: Color
-    get() = if (theme == AppTheme.System) canvas else variant.canvasWeak.color
+    @Composable @ReadOnlyComposable get() {
+        val base = if (theme == AppTheme.System) canvas else variant.canvasWeak.color
+        val tokens = OpenCodeTheme.style
+        val wash = when (tokens.style) {
+            AppearanceStyle.Classic, AppearanceStyle.Terminal -> 0f
+            AppearanceStyle.Aurora -> if (isDark) 0.10f else 0.055f
+            AppearanceStyle.Glass -> if (isDark) 0.14f else 0.075f
+            AppearanceStyle.Neon -> if (isDark) 0.16f else 0.07f
+        }
+        return if (wash == 0f) base else lerp(base, tokens.accentTint, wash)
+    }

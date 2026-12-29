@@ -84,7 +84,7 @@ half4 main(float2 fragCoord) {
     float3 hue = emis / max(peak, 1e-4);
     float sat = max(hue.r, max(hue.g, hue.b)) - min(hue.r, min(hue.g, hue.b));
     float3 ink = hue * mix(0.20, 0.80, clamp(sat * 1.8, 0.0, 1.0));
-    float a = clamp(peak * uParams.z, 0.0, 0.86);
+    float a = clamp(peak * uParams.z, 0.0, mix(0.86, 0.62, step(0.5, uParams.y)));
     float3 mult = mix(float3(1.0), ink, a);
     return half4(half3(clamp(mult, 0.0, 1.0)), 1.0);
   }

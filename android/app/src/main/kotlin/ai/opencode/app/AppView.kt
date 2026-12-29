@@ -331,7 +331,7 @@ private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) 
                     val intro: @Composable () -> Unit = {
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             Image(
-                                painter = painterResource(R.drawable.kaleido_wordmark),
+                                painter = painterResource(if (OpenCodeTheme.colors.isDark) CoreR.drawable.kaleido_wordmark_night else CoreR.drawable.kaleido_wordmark),
                                 contentDescription = "Kaleido",
                                 modifier = Modifier.size(width = 200.dp, height = 50.dp),
                                 alignment = Alignment.CenterStart,

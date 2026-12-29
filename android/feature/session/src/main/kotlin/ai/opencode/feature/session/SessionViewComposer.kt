@@ -238,6 +238,10 @@ class SessionComposerHost {
     var orbClearance by mutableFloatStateOf(0f)
     /** The composer surface's top in the window, in px (NaN when it isn't shown), for `SessionBottomScrollEdge`. */
     var surfaceTopInWindow by mutableFloatStateOf(Float.NaN)
+    /** A resting draft shows the brand lockup in its empty middle, set by `DraftProjectsOverlay`. */
+    var showsDraftHero by mutableStateOf(false)
+    /** The draft project list's top in the window, in px (infinite until placed), above which the lockup centres. */
+    var draftListTopInWindow by mutableFloatStateOf(Float.POSITIVE_INFINITY)
     /** The composer surface's bounds in the window (null when it isn't shown), which a quote's comment panel spans. */
     var surfaceInWindow by mutableStateOf<Rect?>(null)
     /** The quote whose comment panel is open over the composer. */
@@ -1151,6 +1155,11 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
     val animatesExit = !host.isCatchUpCard && (state.session == null || state.session.id == state.draftBecameSessionID)
     val enter = fadeIn(composerColumnAnimation(opening = true))
     val exit = if (!animatesExit) ExitTransition.None else fadeOut(composerColumnAnimation(opening = false))
+    val showsHero = showsDraftProjects && !isComposingDraft && !host.composerPanelCovers
+    SideEffect {
+        if (host.showsDraftHero != showsHero) host.showsDraftHero = showsHero
+        if (!showsHero) host.draftListTopInWindow = Float.POSITIVE_INFINITY
+    }
     // A zero-height edge at the area's top that the list stands on, a stack's spacing above.
     Box(
         modifier
@@ -1189,7 +1198,11 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
                         }
                     }
                 },
-                modifier = Modifier.onGloballyPositioned { listTop = it.positionInWindow().y },
+                modifier = Modifier.onGloballyPositioned {
+                    val top = it.positionInWindow().y
+                    listTop = top
+                    host.draftListTopInWindow = top
+                },
             ) { measurables, constraints ->
                 val list = measurables.single().measure(constraints)
                 layout(list.width, list.height) { if (!givesWay || shown > 0f) list.place(0, 0) }
