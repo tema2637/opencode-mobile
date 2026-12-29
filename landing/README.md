@@ -6,7 +6,7 @@ Static single-page site for the Kaleido Visual Edition Android build. Vanilla HT
 | --- | --- |
 | `index.html` | Markup, inline language bootstrap in `<head>`, `<dialog>` lightbox |
 | `styles.css` | Design tokens (`--p-a/b/c` palette triplets), layout, RU typography fixes |
-| `app.js` | `I18N` dictionary (EN/RU), language switching, WebGL2 backdrop renderer, Backdrop Lab, lightbox, copy buttons |
+| `app.js` | `I18N` dictionary (EN/RU), language switching, WebGL2 backdrop renderer, Backdrop Lab + keyboard shortcuts, scroll chrome, lightbox gallery, copy buttons |
 | `assets/` | Read-only fonts, palette + shader data, screenshots, and the Kaleido `favicon.svg` |
 
 ## Preview
@@ -23,7 +23,7 @@ python -m http.server 8000
 
 Live at <https://tema2637.github.io/opencode-mobile/>: GitHub Pages, `gh-pages` branch, root, HTTPS enforced. The branch is a flat export of this folder — `index.html`, `styles.css`, `app.js`, `assets/` and an empty `.nojekyll`. `README.md` and the rest of the repo are not published.
 
-GitHub Actions on this fork are paused, so the export is pushed by hand after landing changes land on `visual/premium` (Git Bash):
+Landing-only commits on `visual/premium` carry `[skip ci]` so they do not trigger an Android visual build. The export is still pushed to `gh-pages` by hand after landing changes land on `visual/premium` (Git Bash):
 
 ```sh
 tmp=$(mktemp -d) && idx=$(mktemp -u)
@@ -37,6 +37,14 @@ rm -rf "$tmp" "$idx"
 ```
 
 Pages sends `Cache-Control: max-age=600`, so allow a few minutes for the CDN to show a new publish.
+
+## Interaction notes
+
+- Scroll chrome: a 2 px gradient progress bar, a ring-progress back-to-top button after ~0.7 viewport heights, active-section highlighting in the header nav, and a subtle hero depth/fade on scroll.
+- Pointer polish (fine pointers only): hero spotlight with phone parallax, spotlight on panels/console, glare sweeps on screens, tablet frames, palette cards, skins and lab tiles, plus a shimmer sweep on primary buttons.
+- Backdrop Lab shortcuts (active while `#stage` is in view, ignored in fields and dialogs): `1`–`4` style, `←`/`→` variant, `M` dark/light, `T` theme, `S` shuffle, `P` pause/resume drift, `K` a 1.6 s kaleido burst. The HUD has the same pause toggle as a button. Shortcut hints hide on touch/coarse pointers.
+- Lightbox: previous/next buttons, `←`/`→` keys, and an `01 / 08` counter across all eight screenshots; `Esc`, the close button or a click outside still closes it.
+- `prefers-reduced-motion: reduce` disables the word entrance, spotlights, glare, kaleido burst, marquee boost, count-up and transitions; content and controls stay fully usable.
 
 ## Localization
 
