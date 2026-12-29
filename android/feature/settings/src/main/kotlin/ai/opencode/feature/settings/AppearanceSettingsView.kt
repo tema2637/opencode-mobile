@@ -324,7 +324,7 @@ private fun AppearanceStylePreview(style: AppearanceStyle, backdrop: AppearanceB
     }
 }
 
-/** The active style's backdrop variants: two columns on a phone, all four in a row on a wide pane. */
+/** The active style's backdrop variants: two columns on a phone, up to four in a row on a wide pane. */
 @Composable
 private fun BackdropOptionGrid(
     style: AppearanceStyle,
@@ -334,7 +334,7 @@ private fun BackdropOptionGrid(
     val options = AppearanceBackdrop.entriesOf(style)
     val divider = OpenCodeTheme.colors.rowDivider
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val columns = if (maxWidth >= 600.dp) options.size else 2
+        val columns = if (maxWidth >= 600.dp) min(options.size, 4) else 2
         val previewHeight = if (columns > 2) 84.dp else 64.dp
         Column(Modifier.fillMaxWidth().selectableGroup()) {
             options.chunked(columns).forEachIndexed { rowIndex, row ->

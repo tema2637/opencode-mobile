@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
 
 /**
  * The AGSL backdrop drawn over an [AppearanceStyle]'s blooms. Every style with a backdrop offers
- * its own four; the first entry of a style is its default. Each style remembers its choice in
+ * its own eight; the first entry of a style is its default. Each style remembers its choice in
  * [ThemeSharedKeys].
  */
 @Serializable
@@ -32,6 +32,18 @@ enum class AppearanceBackdrop(
     @SerialName("halo")
     Halo("halo", AppearanceStyle.Aurora, R.string.core_backdrop_halo, 1.0f),
 
+    @SerialName("borealis")
+    Borealis("borealis", AppearanceStyle.Aurora, R.string.core_backdrop_borealis, 1.2f),
+
+    @SerialName("bloom")
+    Bloom("bloom", AppearanceStyle.Aurora, R.string.core_backdrop_bloom, 1.2f),
+
+    @SerialName("nebula")
+    Nebula("nebula", AppearanceStyle.Aurora, R.string.core_backdrop_nebula, 1.1f),
+
+    @SerialName("tide")
+    Tide("tide", AppearanceStyle.Aurora, R.string.core_backdrop_tide, 1.2f),
+
     @SerialName("caustics")
     Caustics("caustics", AppearanceStyle.Glass, R.string.core_backdrop_caustics, 0.75f),
 
@@ -43,6 +55,18 @@ enum class AppearanceBackdrop(
 
     @SerialName("facets")
     Facets("facets", AppearanceStyle.Glass, R.string.core_backdrop_facets, 1.0f),
+
+    @SerialName("shards")
+    Shards("shards", AppearanceStyle.Glass, R.string.core_backdrop_shards, 1.3f),
+
+    @SerialName("flutes")
+    Flutes("flutes", AppearanceStyle.Glass, R.string.core_backdrop_flutes, 1.1f),
+
+    @SerialName("lens")
+    Lens("lens", AppearanceStyle.Glass, R.string.core_backdrop_lens, 1.2f),
+
+    @SerialName("frost")
+    Frost("frost", AppearanceStyle.Glass, R.string.core_backdrop_frost, 1.2f),
 
     @SerialName("trace")
     Trace("trace", AppearanceStyle.Terminal, R.string.core_backdrop_trace, 1.8f),
@@ -56,6 +80,18 @@ enum class AppearanceBackdrop(
     @SerialName("radar")
     Radar("radar", AppearanceStyle.Terminal, R.string.core_backdrop_radar, 1.8f),
 
+    @SerialName("scope")
+    Scope("scope", AppearanceStyle.Terminal, R.string.core_backdrop_scope, 2.0f),
+
+    @SerialName("scan")
+    Scan("scan", AppearanceStyle.Terminal, R.string.core_backdrop_scan, 2.0f),
+
+    @SerialName("baud")
+    Baud("baud", AppearanceStyle.Terminal, R.string.core_backdrop_baud, 2.0f),
+
+    @SerialName("prompt")
+    Prompt("prompt", AppearanceStyle.Terminal, R.string.core_backdrop_prompt, 2.2f),
+
     @SerialName("fibers")
     Fibers("fibers", AppearanceStyle.Neon, R.string.core_backdrop_fibers, 0.85f),
 
@@ -67,6 +103,18 @@ enum class AppearanceBackdrop(
 
     @SerialName("bolt")
     Bolt("bolt", AppearanceStyle.Neon, R.string.core_backdrop_bolt, 0.9f),
+
+    @SerialName("vortex")
+    Vortex("vortex", AppearanceStyle.Neon, R.string.core_backdrop_vortex, 1.0f),
+
+    @SerialName("hex")
+    Hex("hex", AppearanceStyle.Neon, R.string.core_backdrop_hex, 0.6f),
+
+    @SerialName("beam")
+    Beam("beam", AppearanceStyle.Neon, R.string.core_backdrop_beam, 1.0f),
+
+    @SerialName("pulse")
+    Pulse("pulse", AppearanceStyle.Neon, R.string.core_backdrop_pulse, 0.85f),
     ;
 
     val title: String get() = localized(titleRes)
