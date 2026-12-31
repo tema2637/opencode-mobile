@@ -46,6 +46,12 @@ enum class AppearanceStyle(
     /** Accent glow over deep surfaces with crisp light edges. */
     @SerialName("neon")
     Neon("neon", R.string.core_appearance_style_neon_title, R.string.core_appearance_style_neon_summary),
+    @SerialName("obsidian")
+    Obsidian("obsidian", R.string.core_appearance_style_obsidian_title, R.string.core_appearance_style_obsidian_summary),
+    @SerialName("paper")
+    Paper("paper", R.string.core_appearance_style_paper_title, R.string.core_appearance_style_paper_summary),
+    @SerialName("cosmos")
+    Cosmos("cosmos", R.string.core_appearance_style_cosmos_title, R.string.core_appearance_style_cosmos_summary),
     ;
 
     val title: String get() = localized(titleRes)
@@ -94,6 +100,7 @@ class OpenCodeStyleTokens(
     val bubbleOutline: Boolean,
 ) {
     val hasGlow: Boolean get() = glowAlpha > 0f
+    val composerCorner: Dp get() = if (style == AppearanceStyle.Classic) 12.dp else cardCorner
 
     companion object {
         fun resolve(style: AppearanceStyle, colors: OpenCodeColors): OpenCodeStyleTokens {
@@ -183,9 +190,9 @@ class OpenCodeStyleTokens(
                     borderBrush = Brush.linearGradient(listOf(border, accent.copy(alpha = 0.28f))),
                     glow = Color.Transparent,
                     glowAlpha = 0f,
-                    bubbleFill = colors.userBubble,
+                    bubbleFill = lerp(colors.userBubble, colors.syntaxString, 0.055f),
                     bubbleRadiusScale = 0.4f,
-                    bubbleOutline = false,
+                    bubbleOutline = true,
                 )
                 AppearanceStyle.Neon -> OpenCodeStyleTokens(
                     style = style,
@@ -211,6 +218,29 @@ class OpenCodeStyleTokens(
                     bubbleRadiusScale = 1.3f,
                     bubbleOutline = true,
                 )
+                AppearanceStyle.Obsidian, AppearanceStyle.Paper, AppearanceStyle.Cosmos -> {
+                    val space = style == AppearanceStyle.Cosmos
+                    val paper = style == AppearanceStyle.Paper
+                    val corner = if (space) 18.dp else if (paper) 6.dp else 10.dp
+                    val tint = when {
+                        paper -> Color(0xFFC99555)
+                        space -> lerp(hue, Color(0xFF9882FF), 0.48f)
+                        else -> lerp(hue, Color(0xFF9FAEBD), 0.76f)
+                    }
+                    val fill = if (!paper && !space && dark) Color(0xFF0D1014) else colors.groupedCard
+                    OpenCodeStyleTokens(
+                        style = style,
+                        shapes = materialShapes(corner.value / 12f, corner + 4.dp),
+                        cardShape = RoundedCornerShape(corner), cardCorner = corner,
+                        bubbleShape = RoundedCornerShape(corner), controlShape = RoundedCornerShape(corner * 0.75f),
+                        panelShape = RoundedCornerShape(corner), sheetShape = RoundedCornerShape(corner + 4.dp),
+                        accentTint = tint, cardFill = lerp(fill, tint, if (paper) 0.09f else 0.05f),
+                        borderBrush = Brush.linearGradient(listOf(tint.copy(alpha = if (paper) 0.3f else 0.56f), border, if (space) hue.copy(alpha = 0.4f) else border)),
+                        glow = tint, glowAlpha = if (space) 0.32f else 0f,
+                        bubbleFill = lerp(colors.userBubble, tint, if (space) 0.16f else 0.10f),
+                        bubbleRadiusScale = corner.value / 12f, bubbleOutline = true,
+                    )
+                }
             }
         }
 

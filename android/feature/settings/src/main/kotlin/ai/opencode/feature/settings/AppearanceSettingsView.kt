@@ -8,6 +8,7 @@ import ai.opencode.core.ui.AppearanceBackdrop
 import ai.opencode.core.ui.AppearanceStyle
 import ai.opencode.core.ui.OpenCodeStyleTokens
 import ai.opencode.core.ui.openCodeStyleBackdrop
+import ai.opencode.core.ui.openCodeBackdrop
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.core.ui.rememberAppBackdrop
 import ai.opencode.core.ui.ThemeFamily
@@ -113,7 +114,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
@@ -144,6 +144,8 @@ fun AppearanceSettingsView(store: SettingsStore) {
     val modeHeader = stringResource(R.string.settings_appearance_mode_header)
     val styleHeader = stringResource(R.string.settings_appearance_style_header)
     val backdropHeader = stringResource(R.string.settings_appearance_backdrop_header)
+    val intensityHeader = stringResource(R.string.settings_appearance_intensity)
+    val speedHeader = stringResource(R.string.settings_appearance_speed)
     val backdropDescription = stringResource(R.string.settings_appearance_backdrop_description)
     val motionHeader = stringResource(R.string.settings_appearance_motion_header)
     val motionDescription = stringResource(R.string.settings_appearance_motion_description)
@@ -206,11 +208,35 @@ fun AppearanceSettingsView(store: SettingsStore) {
             }
         }
         if (selectedBackdrop != null) {
+            settingsSection(key = "intensity", header = intensityHeader) {
+                val intensity by remember { shared(ThemeSharedKeys.backdropIntensity).flow }.collectAsState()
+                SettingsSegmentedControl(
+                    options = listOf(0, 50, 100, 150),
+                    selected = intensity,
+                    title = { "$it%" },
+                    onSelect = { send(HomeSettingsFeature.Action.BackdropIntensityChanged(it)) },
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
+            settingsSection(key = "speed", header = speedHeader) {
+                val speed by remember { shared(ThemeSharedKeys.backdropSpeed).flow }.collectAsState()
+                SettingsSegmentedControl(
+                    options = listOf(0, 50, 100, 200),
+                    selected = speed,
+                    title = { "$it%" },
+                    onSelect = { send(HomeSettingsFeature.Action.BackdropSpeedChanged(it)) },
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
             settingsSection(
                 key = "backdrop",
                 header = backdropHeader,
                 footer = footerText(backdropDescription),
             ) {
+                Box(Modifier.fillMaxWidth().heightIn(max = 220.dp).clipToBounds().openCodeBackdrop().padding(vertical = 12.dp)) {
+                    AppearanceTranscriptPreview(appTheme, isDark)
+                }
+                SettingsDivider()
                 BackdropOptionGrid(
                     style = style,
                     selected = selectedBackdrop,
@@ -335,7 +361,7 @@ private fun BackdropOptionGrid(
     val divider = OpenCodeTheme.colors.rowDivider
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val columns = if (maxWidth >= 600.dp) min(options.size, 4) else 2
-        val previewHeight = if (columns > 2) 84.dp else 64.dp
+        val previewHeight = if (columns > 2) 104.dp else 88.dp
         Column(Modifier.fillMaxWidth().selectableGroup()) {
             options.chunked(columns).forEachIndexed { rowIndex, row ->
                 if (rowIndex > 0) SettingsDivider()
@@ -407,15 +433,10 @@ private fun BackdropOptionTile(
     }
 }
 
-/** One backdrop variant over the style's canvas and blooms, with a small window card in the middle. */
 @Composable
 private fun BackdropPreview(style: AppearanceStyle, backdrop: AppearanceBackdrop, height: Dp) {
     val colors = OpenCodeTheme.colors
-    val tokens = OpenCodeStyleTokens.resolve(style, colors)
     val frameShape = RoundedCornerShape(OpenCodeRadius.fill)
-    val cardShape = RoundedCornerShape(tokens.cardCorner * 0.4f)
-    val bubbleShape = RoundedCornerShape(tokens.bubbleRadiusScale * 2.2f)
-    val barShape = RoundedCornerShape(1.dp)
     Box(
         Modifier
             .fillMaxWidth()
@@ -423,42 +444,7 @@ private fun BackdropPreview(style: AppearanceStyle, backdrop: AppearanceBackdrop
             .openCodeStyleBackdrop(style, colors, frameShape, backdrop)
             .border(1.dp, colors.border, frameShape)
             .clearAndSetSemantics {},
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(
-            Modifier
-                .width(76.dp)
-                .clip(cardShape)
-                .background(tokens.cardFill)
-                .border(1.dp, tokens.borderBrush, cardShape)
-                .padding(horizontal = 7.dp, vertical = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(3.dp),
-        ) {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(Modifier.width(16.dp).height(2.5.dp).clip(barShape).background(colors.text.copy(alpha = 0.78f)))
-                Box(
-                    Modifier
-                        .width(18.dp)
-                        .height(7.dp)
-                        .clip(bubbleShape)
-                        .background(tokens.bubbleFill)
-                        .then(if (tokens.bubbleOutline) Modifier.border(0.5.dp, tokens.borderBrush, bubbleShape) else Modifier),
-                )
-            }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                Box(Modifier.width(13.dp).height(2.5.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.55f)))
-                Box(Modifier.width(8.dp).height(2.5.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.30f)))
-            }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                Box(Modifier.width(20.dp).height(2.5.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.42f)))
-                Box(Modifier.width(11.dp).height(2.5.dp).clip(barShape).background(colors.secondaryText.copy(alpha = 0.28f)))
-            }
-        }
-    }
+    )
 }
 
 /**
@@ -895,12 +881,6 @@ private fun AppearanceTranscriptPreview(theme: AppTheme, isDark: Boolean) {
             .clearAndSetSemantics {
                 contentDescription = previewDescription
                 stateDescription = theme.title
-            }
-            // The preview takes no touches.
-            .pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
-                }
             },
     ) {
         OpenCodeTheme(theme = theme, appearance = if (isDark) AppearanceColorScheme.Dark else AppearanceColorScheme.Light, style = style, backdrop = backdrop) {
@@ -908,6 +888,8 @@ private fun AppearanceTranscriptPreview(theme: AppTheme, isDark: Boolean) {
                 if (rows != null) rows() else ImitationTranscriptPreview(theme, isDark)
             }
         }
+        // Keep sample rows inert while allowing the settings list to scroll.
+        Box(Modifier.matchParentSize().pointerInput(Unit) {})
     }
 }
 

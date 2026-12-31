@@ -597,7 +597,11 @@ val OpenCodeColors.drawerCanvas: Color
         val base = if (theme == AppTheme.System) canvas else variant.canvasWeak.color
         val tokens = OpenCodeTheme.style
         val wash = when (tokens.style) {
-            AppearanceStyle.Classic, AppearanceStyle.Terminal -> 0f
+            AppearanceStyle.Classic -> 0f
+            AppearanceStyle.Terminal -> 0.035f
+            AppearanceStyle.Obsidian -> return if (isDark) Color(0xFF080A0D) else base
+            AppearanceStyle.Paper -> 0.10f
+            AppearanceStyle.Cosmos -> if (isDark) 0.15f else 0.07f
             AppearanceStyle.Aurora -> if (isDark) 0.10f else 0.055f
             AppearanceStyle.Glass -> if (isDark) 0.14f else 0.075f
             AppearanceStyle.Neon -> if (isDark) 0.16f else 0.07f

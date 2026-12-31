@@ -4,8 +4,10 @@ import ai.opencode.core.motion.AmbientClock
 import ai.opencode.core.motion.MotionProfile
 import ai.opencode.core.motion.rememberMotionProfile
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.sharing.shared
 import android.graphics.RuntimeShader
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -70,22 +72,27 @@ fun Modifier.openCodeBackdrop(): Modifier {
     val profile = rememberMotionProfile()
     val paused = LocalOpenCodeBackdropPaused.current
     if (!style.hasBackdrop || backdrop == null) return Modifier.drawBehind { drawRect(colors.canvas) }
-    val drift = !reduceMotion && profile != MotionProfile.Calm && !paused
+    val intensity by remember { shared(ThemeSharedKeys.backdropIntensity).flow }.collectAsState()
+    val speed by remember { shared(ThemeSharedKeys.backdropSpeed).flow }.collectAsState()
+    if (intensity <= 0) return Modifier.drawBehind { drawRect(backdropBase(style, colors)) }
+    val strength = intensity.coerceAtMost(if (colors.highContrast) 100 else 150) / 100f
+    val drift = speed > 0 && backdrop != AppearanceBackdrop.Vellum && !reduceMotion && profile != MotionProfile.Calm && !paused
     val phase = remember { mutableFloatStateOf(BACKDROP_REST_PHASE) }
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
-    LaunchedEffect(drift, resumed) {
+    LaunchedEffect(drift, resumed, speed) {
         if (!drift || !resumed) {
             if (phase.floatValue != BACKDROP_REST_PHASE) phase.floatValue = BACKDROP_REST_PHASE
             return@LaunchedEffect
         }
+        val period = BACKDROP_DRIFT_SECONDS * 100 / speed.coerceAtMost(200)
         var last = 0L
         while (true) {
             withFrameNanos { now ->
                 if (last == 0L || now - last >= BACKDROP_FRAME_NANOS) {
                     last = now
                     val seconds = now / 1e9
-                    phase.floatValue = AmbientClock.phase(AmbientClock.mediaTime(seconds), BACKDROP_DRIFT_SECONDS).toFloat()
+                    phase.floatValue = AmbientClock.phase(AmbientClock.mediaTime(seconds), period).toFloat()
                 }
             }
         }
@@ -94,8 +101,8 @@ fun Modifier.openCodeBackdrop(): Modifier {
     val shader = remember(backdrop) { BackdropShader(backdrop) }
     return Modifier.drawBehind {
         val currentPhase = phase.floatValue
-        drawBackdropLayers(cache.layers(style, colors, size.width, size.height, currentPhase))
-        shader.draw(this, style, colors, currentPhase)
+        drawBackdropLayers(cache.layers(style, colors, size.width, size.height, currentPhase), strength.coerceAtMost(1f))
+        shader.draw(this, style, colors, currentPhase, strength)
     }
 }
 
@@ -128,7 +135,7 @@ private class BackdropShader(private val backdrop: AppearanceBackdrop) {
     }
     private val shaderBrush: ShaderBrush? = shader?.let { ShaderBrush(it) }
 
-    fun draw(scope: DrawScope, style: AppearanceStyle, colors: OpenCodeColors, phase: Float) {
+    fun draw(scope: DrawScope, style: AppearanceStyle, colors: OpenCodeColors, phase: Float, strength: Float = 1f) {
         val runtime = shader ?: return
         val brush = shaderBrush ?: return
         val palette = backdropPalette(colors)
@@ -142,10 +149,10 @@ private class BackdropShader(private val backdrop: AppearanceBackdrop) {
         runtime.setFloatUniform("uColD", core.red, core.green, core.blue, 1f)
         runtime.setFloatUniform(
             "uParams",
-            if (colors.highContrast) 0.6f else 1f,
+            if (colors.highContrast) 0.6f * strength else strength,
             if (dark) 0f else 1f,
             backdrop.lightGain,
-            0f,
+            backdrop.shaderMode,
         )
         scope.drawRect(brush, blendMode = if (dark) BlendMode.Plus else BlendMode.Multiply)
     }
@@ -218,23 +225,26 @@ private class BackdropCache {
     }
 }
 
-private fun DrawScope.drawBackdropLayers(layers: List<BackdropLayer>) {
+private fun DrawScope.drawBackdropLayers(layers: List<BackdropLayer>, strength: Float = 1f) {
     for (layer in layers) {
         when (layer) {
             is BackdropLayer.Solid -> drawRect(layer.color)
-            is BackdropLayer.Fill -> drawRect(layer.brush, topLeft = Offset(layer.left, layer.top), size = Size(layer.width, layer.height))
-            is BackdropLayer.Fade -> drawRect(layer.brush, topLeft = Offset.Zero, size = Size(size.width, layer.height))
+            is BackdropLayer.Fill -> drawRect(layer.brush, topLeft = Offset(layer.left, layer.top), size = Size(layer.width, layer.height), alpha = strength)
+            is BackdropLayer.Fade -> drawRect(layer.brush, topLeft = Offset.Zero, size = Size(size.width, layer.height), alpha = strength)
             is BackdropLayer.Rules -> {
                 val step = layer.step.toPx()
                 var x = step
                 while (x < size.width) {
-                    drawLine(layer.color, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1f)
+                    drawLine(layer.color, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1f, alpha = strength)
                     x += step
                 }
             }
         }
     }
 }
+
+private fun backdropBase(style: AppearanceStyle, colors: OpenCodeColors) =
+    if (style == AppearanceStyle.Obsidian && colors.isDark) Color.Black else colors.canvas
 
 private fun buildBackdropLayers(
     style: AppearanceStyle,
@@ -244,7 +254,7 @@ private fun buildBackdropLayers(
     phase: Float,
 ): List<BackdropLayer> {
     val layers = ArrayList<BackdropLayer>(6)
-    layers += BackdropLayer.Solid(colors.canvas)
+    layers += BackdropLayer.Solid(backdropBase(style, colors))
     if (!style.hasBackdrop || width <= 0f || height <= 0f) return layers
     val reach = max(width, height)
     val dark = colors.isDark
@@ -285,6 +295,14 @@ private fun buildBackdropLayers(
 
     when (style) {
         AppearanceStyle.Classic -> Unit
+        AppearanceStyle.Obsidian -> Unit
+        AppearanceStyle.Paper -> {
+            bloom(Color(0xFFE5B574), if (dark) 0.09f else 0.21f, 0.25f, 0.22f, 1.1f)
+        }
+        AppearanceStyle.Cosmos -> {
+            bloom(Color(0xFF7251CF), if (dark) 0.24f else 0.12f, 0.82f + dx, 0.08f + dy, 0.56f)
+            bloom(primary, if (dark) 0.16f else 0.08f, 0.12f - dx, 0.84f, 0.5f)
+        }
         AppearanceStyle.Aurora -> {
             val strength = if (dark) 0.55f else 0.72f
             bloom(primary, 0.24f * strength, 0.88f + dx, 0.06f + dy, 0.78f)

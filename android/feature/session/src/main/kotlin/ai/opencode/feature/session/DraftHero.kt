@@ -96,7 +96,10 @@ private fun DraftHeroLockup(tokens: OpenCodeStyleTokens, colors: OpenCodeColors)
                 contentDescription = null,
                 modifier = Modifier
                     .size(64.dp)
-                    .border(1.dp, colors.border, RoundedCornerShape(14.dp)),
+                    .then(
+                        if (tokens.style.hasBackdrop) Modifier.border(1.dp, tokens.borderBrush, tokens.cardShape)
+                        else Modifier.border(1.dp, colors.border, RoundedCornerShape(14.dp)),
+                    ),
             )
             Image(
                 painter = painterResource(wordmark),

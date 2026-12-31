@@ -1736,7 +1736,7 @@ private fun SessionComposerEnv.ComposerSurface(
                 Modifier
                     .matchParentSize()
                     .alpha(dropAlpha)
-                    .border(2.dp, accent, RoundedCornerShape(ComposerTunables.cornerRadius.dp)),
+                    .border(2.dp, accent, RoundedCornerShape(OpenCodeTheme.style.composerCorner)),
             )
         }
         // Above the surface, so its edge never crosses the hold circle.
@@ -2012,7 +2012,7 @@ private fun SessionComposerEnv.Composer() {
     Box(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(ComposerTunables.cornerRadius.dp))
+            .clip(RoundedCornerShape(OpenCodeTheme.style.composerCorner))
             .pointerInput(recording) {
                 // Also the gap between the text and the row: Compose hits one point and the
                 // pickers' targets end at the glass's bottom edge, so the gap is this tap's (iOS

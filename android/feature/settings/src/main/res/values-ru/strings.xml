@@ -4,6 +4,13 @@
     <string name="settings_appearance_title">Внешний вид</string>
     <string name="settings_appearance_mode_header">Режим</string>
     <string name="settings_appearance_theme">Тема</string>
+    <string name="settings_appearance_style_header">Стиль</string>
+    <string name="settings_appearance_intensity">Яркость фона</string>
+    <string name="settings_appearance_speed">Скорость анимации фона</string>
+    <string name="settings_appearance_backdrop_header">Фон</string>
+    <string name="settings_appearance_backdrop_description">Каждый стиль запоминает свой фон. Яркость и скорость общие для всех стилей. Нулевая яркость скрывает рисунок, нулевая скорость останавливает анимацию.</string>
+    <string name="settings_appearance_motion_header">Анимация</string>
+    <string name="settings_appearance_motion_description">В спокойном режиме и при отключённых анимациях Android фон остаётся неподвижным.</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Темы</string>

@@ -27,6 +27,11 @@ object ThemeSharedKeys {
 
     /** Neon's backdrop variant, remembered per style. */
     val appearanceBackdropNeon = SharedKey.appStorage("appearance-backdrop-neon", AppearanceBackdrop.Fibers)
+    val backdropIntensity = SharedKey.appStorage("appearance-backdrop-intensity", 100)
+    val backdropSpeed = SharedKey.appStorage("appearance-backdrop-speed", 100)
+    private val obsidian = SharedKey.appStorage("appearance-backdrop-obsidian", AppearanceBackdrop.Graphite)
+    private val paper = SharedKey.appStorage("appearance-backdrop-paper", AppearanceBackdrop.Vellum)
+    private val cosmos = SharedKey.appStorage("appearance-backdrop-cosmos", AppearanceBackdrop.Stardust)
 
     /** The backdrop variant key for [style]; null for [AppearanceStyle.Classic], which is flat. */
     fun appearanceBackdrop(style: AppearanceStyle): SharedKey<AppearanceBackdrop>? = when (style) {
@@ -35,5 +40,8 @@ object ThemeSharedKeys {
         AppearanceStyle.Glass -> appearanceBackdropGlass
         AppearanceStyle.Terminal -> appearanceBackdropTerminal
         AppearanceStyle.Neon -> appearanceBackdropNeon
+        AppearanceStyle.Obsidian -> obsidian
+        AppearanceStyle.Paper -> paper
+        AppearanceStyle.Cosmos -> cosmos
     }
 }

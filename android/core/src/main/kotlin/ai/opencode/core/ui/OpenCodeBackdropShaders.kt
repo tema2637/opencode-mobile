@@ -44,6 +44,10 @@ internal object OpenCodeBackdropShaders {
         AppearanceBackdrop.Hex -> HEX
         AppearanceBackdrop.Beam -> BEAM
         AppearanceBackdrop.Pulse -> PULSE
+        AppearanceBackdrop.Cascade, AppearanceBackdrop.Binary, AppearanceBackdrop.Jade, AppearanceBackdrop.Drizzle -> DIGITAL_RAIN
+        AppearanceBackdrop.Graphite, AppearanceBackdrop.Silver -> METAL
+        AppearanceBackdrop.Vellum, AppearanceBackdrop.Atlas -> PAPER
+        AppearanceBackdrop.Stardust, AppearanceBackdrop.Meteors -> STARS
     } + EPILOGUE
 
     private const val PRELUDE = """
@@ -713,6 +717,111 @@ float3 backdrop(float2 fragCoord) {
 
   rgb *= edgeMask(x, y, 0.22, 0.12);
   return rgb;
+}
+"""
+
+    // Each column makes a whole number of passes per loop. Wrap the tail across the seam.
+    private const val DIGITAL_RAIN = """
+float3 stream(float2 p, float height, float cell, float seed) {
+  float mode = uParams.w;
+  float2 q = p / float2(cell, cell * 1.35);
+  float2 id = floor(q);
+  float2 g = fract(q) - 0.5;
+  float r = hash11(id.x + seed);
+  float start = hash11(id.x * 3.1 + seed + 71.0);
+  float speed = mode == 3.0 ? 1.0 : 1.0 + floor(r * 3.0);
+  float d = fract(start + speed * uRes.w - p.y / height) * height;
+  float fade = exp(-d / (cell * (mode == 3.0 ? 3.0 : 7.5)));
+  float hot = gauss(d, cell * 0.85);
+  float glyph;
+  float noise = hash21(id + seed);
+  if (mode == 1.0) {
+    float zero = lineCov(length(g * float2(1.45, 1.0)) - 0.29, 0.047, 0.035);
+    float one = lineCov(g.x, 0.061, 0.034) * (1.0 - smoothstep(0.29, 0.35, abs(g.y)));
+    glyph = mix(zero, one, step(0.5, noise));
+  } else if (mode == 3.0) {
+    glyph = gauss(g.x, 0.065) * (1.0 - smoothstep(0.28, 0.46, abs(g.y)));
+  } else {
+    float2 pixel = (g + 0.5) * float2(5.0, 7.0);
+    float bit = step(0.48, hash21(id * 11.0 + floor(pixel) + seed));
+    glyph = bit * step(abs(g.x), 0.30) * step(abs(g.y), 0.36);
+  }
+  float3 ink = mix(uColA.rgb, uColB.rgb, r * 0.76);
+  if (mode == 2.0) ink = mix(float3(0.05, 0.94, 0.47), uColC.rgb, 0.18 * r);
+  float shine = gauss(g.x, 0.26) * (0.06 * fade + 0.15 * hot);
+  return ink * (glyph * fade * (0.38 + 0.32 * noise) + shine) + uColD.rgb * glyph * hot * 0.40;
+}
+
+float3 backdrop(float2 fragCoord) {
+  float2 uv = fragCoord / uRes.xy;
+  float scale = 411.0 / min(uRes.x, uRes.y);
+  float2 p = fragCoord * scale;
+  float h = uRes.y * scale;
+  if (uParams.w == 3.0) p.x += p.y * 0.19;
+  float3 rgb = stream(p, h, uParams.w == 1.0 ? 14.0 : 12.0, 2.7);
+  if (uParams.w == 0.0) rgb += stream(p, h, 7.0, 41.6) * 0.32;
+  float ends = smoothstep(0.0, 0.075, min(uv.y, 1.0 - uv.y));
+  return rgb * ends * edgeMask(uv.x, uv.y, 0.20, 0.14);
+}
+"""
+
+    private const val METAL = """
+float3 backdrop(float2 fragCoord) {
+  float2 uv = fragCoord / uRes.xy;
+  float2 p = fragCoord * (411.0 / min(uRes.x, uRes.y));
+  float t = TAU * uRes.w;
+  float d = p.x + 0.59 * p.y + 12.0 * sin(t);
+  float grain = hash21(floor(float2(d, p.y * 0.08)));
+  float a = fract(d / 158.0);
+  float v = pow(a, 5.0) * 0.10 + gauss(a - 0.99, 0.006) * 0.18;
+  if (uParams.w > 0.5) {
+    float arc = length(p - float2(-180.0, 140.0 + 28.0 * cos(t))) - 535.0;
+    v = gauss(arc, 34.0) * 0.13 + gauss(arc, 1.1) * 0.4 + gauss(arc + 10.0, 0.75) * 0.2;
+  }
+  return mix(float3(0.80, 0.88, 1.0), uColA.rgb, 0.14) * (v + grain * 0.022) * edgeMask(uv.x, uv.y, 0.26, 0.34);
+}
+"""
+
+    private const val PAPER = """
+float3 backdrop(float2 fragCoord) {
+  float2 uv = fragCoord / uRes.xy;
+  float2 p = fragCoord * (411.0 / min(uRes.x, uRes.y));
+  float t = TAU * uRes.w;
+  float v = hash21(floor(p * float2(0.5, 2.0))) * 0.032 + hash21(fragCoord) * 0.026;
+  if (uParams.w > 0.5) {
+    float ridge = p.y + sin(p.x * 0.023 + sin(t) * 0.25) * 30.0 + 45.0 * cos((p.x + p.y) * 0.014);
+    v += 0.15 * lineCov(fract(ridge / 17.0) - 0.5, 0.025, 0.022);
+  } else {
+    v += 0.085 * lineCov(fract(p.y / 28.0) - 0.5, 0.014, 0.013);
+    v += 0.12 * lineCov(p.x - 39.0, 0.5, 0.45);
+  }
+  return float3(0.98, 0.63, 0.30) * v * edgeMask(uv.x, uv.y, 0.43, 0.55);
+}
+"""
+
+    private const val STARS = """
+float3 backdrop(float2 fragCoord) {
+  float2 uv = fragCoord / uRes.xy;
+  float2 p = fragCoord * (411.0 / min(uRes.x, uRes.y));
+  float t = TAU * uRes.w;
+  float2 q = (p + 3.0 * float2(cos(t), sin(t))) / 23.0;
+  float2 star = hash22(floor(q));
+  float r = length(fract(q) - 0.12 - star * 0.76) * 23.0;
+  float twinkle = 0.68 + 0.32 * sin(t * 3.0 + star.x * TAU);
+  float dots = (gauss(r, 0.38 + star.x * 0.76) + 0.10 * gauss(r, 2.7)) * twinkle;
+  float3 col = mix(uColD.rgb, float3(0.68, 0.74, 1.0), star.y) * dots;
+  if (uParams.w > 0.5) {
+    float2 z = float2(p.y - p.x * 1.6, p.x + p.y * 1.6);
+    float track = floor(z.y / 126.0);
+    float seed = hash11(track);
+    float tail = fract(seed + 3.0 * uRes.w - z.x / 1200.0) * 1200.0;
+    float dist = fract(z.y / 126.0) * 126.0 - 18.0 - 90.0 * seed;
+    col += (gauss(dist, 1.5) + 0.16 * gauss(dist, 7.0)) * exp(-tail / 88.0) * uColD.rgb;
+  } else {
+    float band = uv.y + 0.38 * uv.x - 0.43 + 0.06 * sin(uv.x * 6.0 + 0.3 * cos(t));
+    col += mix(uColA.rgb, float3(0.56, 0.36, 0.97), uv.x) * gauss(band, 0.12) * (0.07 + 0.16 * hash21(floor(p)));
+  }
+  return col * edgeMask(uv.x, uv.y, 0.22, 0.18);
 }
 """
 

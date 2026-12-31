@@ -481,7 +481,7 @@ fun ComposerSurface(
         label = "expansionDim",
     )
     val surfacePaint = callSurfacePaint()
-    val cornerRadius = ComposerMetrics.cornerRadius
+    val cornerRadius = OpenCodeTheme.style.composerCorner.value
     val showsExpansion = activeExpansion?.isShown == true || (activeExpansion != null && expansionReach > 0)
     val glassFullAlpha by animateFloatAsState(if (surfaceExpanded) 1f else 0f, Motion.reducedFadeSpec(), label = "surfaceFull")
 
@@ -544,7 +544,7 @@ fun ComposerSurface(
                 Box(
                     Modifier
                         .layoutId(SurfaceSlot.expansion)
-                        .clip(RoundedCornerShape(ComposerMetrics.cornerRadius.dp))
+                        .clip(RoundedCornerShape(cornerRadius.dp))
                         .drawWithContent {
                             // Records the reach as each frame of its animation draws.
                             val drawn = activeExpansion.drawn

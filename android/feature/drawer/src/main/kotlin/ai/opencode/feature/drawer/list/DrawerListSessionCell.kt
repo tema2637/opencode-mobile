@@ -483,7 +483,7 @@ fun DrawerListSessionCell(
 private fun SelectionMark(selection: DrawerSelectionStyle?, cornerRadius: Dp) {
     if (selection == null) return
     val colors = OpenCodeTheme.colors
-    val indicator = MaterialTheme.colorScheme.secondaryContainer
+    val tokens = OpenCodeTheme.style
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Spacer(
         Modifier
@@ -493,7 +493,16 @@ private fun SelectionMark(selection: DrawerSelectionStyle?, cornerRadius: Dp) {
                 when (selection) {
                     // The desktop sidebar's active row: a faint pressed overlay
                     // (`--v2-overlay-simple-overlay-pressed`) in the row's small radius.
-                    DrawerSelectionStyle.Fill -> drawRoundRect(colors.text.copy(alpha = if (colors.isDark) 0.10f else 0.07f), cornerRadius = radius)
+                    DrawerSelectionStyle.Fill -> {
+                        if (tokens.style.hasBackdrop) {
+                            drawRoundRect(tokens.accentTint.copy(alpha = if (colors.isDark) 0.17f else 0.11f), cornerRadius = radius)
+                            val width = 3.dp.toPx()
+                            drawRoundRect(
+                                tokens.accentTint, topLeft = Offset(if (rtl) size.width - width else 0f, 10.dp.toPx()),
+                                size = Size(width, max(0f, size.height - 20.dp.toPx())), cornerRadius = CornerRadius(width / 2),
+                            )
+                        } else drawRoundRect(colors.text.copy(alpha = if (colors.isDark) 0.10f else 0.07f), cornerRadius = radius)
+                    }
                     DrawerSelectionStyle.Tint -> drawRoundRect(colors.accent, cornerRadius = radius)
                     DrawerSelectionStyle.Outline -> {
                         val inset = 0.5.dp.toPx()

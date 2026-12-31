@@ -90,6 +90,8 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class AppearanceColorSchemeChanged(val scheme: AppearanceColorScheme) : Action
         data class AppearanceStyleChanged(val style: AppearanceStyle) : Action
         data class AppearanceBackdropChanged(val backdrop: AppearanceBackdrop) : Action
+        data class BackdropIntensityChanged(val percent: Int) : Action
+        data class BackdropSpeedChanged(val percent: Int) : Action
         data class MotionProfileChanged(val profile: MotionProfile) : Action
         /** Settings › Language: null follows the system. */
         data class AppLanguageChanged(val locale: Locale?) : Action
@@ -232,6 +234,10 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
                 val key = ThemeSharedKeys.appearanceBackdrop(action.backdrop.style)
                 if (key != null && setShared(key, action.backdrop)) haptics.play(Haptic.selection)
             }
+            is Action.BackdropIntensityChanged ->
+                if (setShared(ThemeSharedKeys.backdropIntensity, action.percent.coerceIn(0, 150))) haptics.play(Haptic.selection)
+            is Action.BackdropSpeedChanged ->
+                if (setShared(ThemeSharedKeys.backdropSpeed, action.percent.coerceIn(0, 200))) haptics.play(Haptic.selection)
             is Action.MotionProfileChanged ->
                 if (setShared(MotionSharedKeys.motionProfile, action.profile)) haptics.play(Haptic.selection)
             is Action.AppLanguageChanged -> {

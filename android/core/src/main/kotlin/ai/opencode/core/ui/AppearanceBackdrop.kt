@@ -8,8 +8,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * The AGSL backdrop drawn over an [AppearanceStyle]'s blooms. Every style with a backdrop offers
- * its own eight; the first entry of a style is its default. Each style remembers its choice in
+ * The AGSL backdrop drawn over an [AppearanceStyle]'s blooms.
+ * The first entry of a style is its default. Each style remembers its choice in
  * [ThemeSharedKeys].
  */
 @Serializable
@@ -19,6 +19,7 @@ enum class AppearanceBackdrop(
     @StringRes private val titleRes: Int,
     /** Peak emission multiplier for the light theme's multiply tint. */
     val lightGain: Float,
+    val shaderMode: Float = 0f,
 ) {
     @SerialName("ribbons")
     Ribbons("ribbons", AppearanceStyle.Aurora, R.string.core_backdrop_ribbons, 0.85f),
@@ -73,6 +74,14 @@ enum class AppearanceBackdrop(
 
     @SerialName("rain")
     Rain("rain", AppearanceStyle.Terminal, R.string.core_backdrop_rain, 2.2f),
+    @SerialName("cascade")
+    Cascade("cascade", AppearanceStyle.Terminal, R.string.core_backdrop_cascade, 1.45f),
+    @SerialName("binary")
+    Binary("binary", AppearanceStyle.Terminal, R.string.core_backdrop_binary, 1.65f, 1f),
+    @SerialName("jade")
+    Jade("jade", AppearanceStyle.Terminal, R.string.core_backdrop_jade, 1.45f, 2f),
+    @SerialName("drizzle")
+    Drizzle("drizzle", AppearanceStyle.Terminal, R.string.core_backdrop_drizzle, 1.75f, 3f),
 
     @SerialName("circuit")
     Circuit("circuit", AppearanceStyle.Terminal, R.string.core_backdrop_circuit, 2.0f),
@@ -115,6 +124,18 @@ enum class AppearanceBackdrop(
 
     @SerialName("pulse")
     Pulse("pulse", AppearanceStyle.Neon, R.string.core_backdrop_pulse, 0.85f),
+    @SerialName("graphite")
+    Graphite("graphite", AppearanceStyle.Obsidian, R.string.core_backdrop_graphite, 1.1f),
+    @SerialName("silver")
+    Silver("silver", AppearanceStyle.Obsidian, R.string.core_backdrop_silver, 1.2f, 1f),
+    @SerialName("vellum")
+    Vellum("vellum", AppearanceStyle.Paper, R.string.core_backdrop_vellum, 1.2f),
+    @SerialName("atlas")
+    Atlas("atlas", AppearanceStyle.Paper, R.string.core_backdrop_atlas, 1.2f, 1f),
+    @SerialName("stardust")
+    Stardust("stardust", AppearanceStyle.Cosmos, R.string.core_backdrop_stardust, 1.25f),
+    @SerialName("meteors")
+    Meteors("meteors", AppearanceStyle.Cosmos, R.string.core_backdrop_meteors, 1.4f, 1f),
     ;
 
     val title: String get() = localized(titleRes)
