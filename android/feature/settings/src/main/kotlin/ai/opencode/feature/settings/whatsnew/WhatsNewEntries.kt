@@ -60,6 +60,7 @@ data class WhatsNewEntry(
 
     /** A Settings page an entry opens. */
     sealed interface SettingsDestination {
+        data object Appearance : SettingsDestination
         /** Settings › Appearance › Themes. */
         data object Themes : SettingsDestination
         /** Settings › Sessions (the transcript and the composer). */

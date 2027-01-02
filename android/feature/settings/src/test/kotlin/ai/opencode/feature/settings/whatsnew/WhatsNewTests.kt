@@ -222,6 +222,7 @@ class WhatsNewTests {
     @Test
     fun openPushesItsSettingsPageOverTheEntrysPage() = runTest {
         val pages = listOf(
+            WhatsNewEntry.SettingsDestination.Appearance,
             WhatsNewEntry.SettingsDestination.Themes, WhatsNewEntry.SettingsDestination.Sessions, WhatsNewEntry.SettingsDestination.Connections,
             WhatsNewEntry.SettingsDestination.Voice, WhatsNewEntry.SettingsDestination.Notifications, WhatsNewEntry.SettingsDestination.Servers,
             WhatsNewEntry.SettingsDestination.Experimental, WhatsNewEntry.SettingsDestination.Experiment("in-app-browser"),
@@ -287,6 +288,10 @@ class WhatsNewTests {
     @Test
     fun shippedEntriesAreWellFormed() {
         val entries = WhatsNewEntry.all
+        for (id in listOf("kaleido-37-38", "kaleido-36", "kaleido-34-35")) {
+            val entry = WhatsNewEntry.features.single { it.id == id }
+            assertEquals(WhatsNewEntry.Destination.Open(WhatsNewEntry.SettingsDestination.Appearance), entry.destination)
+        }
         assertEquals("IDs are unique", entries.size, entries.map { it.id }.toSet().size)
         val dates = entries.map { it.day }
         assertEquals("Newest first", dates.sortedDescending(), dates)

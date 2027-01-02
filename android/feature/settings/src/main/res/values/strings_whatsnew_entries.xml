@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_whatsnew_kaleido_motion_title">Kaleido 37–38 · 60 Backdrops and New Animations</string>
+    <string name="settings_whatsnew_kaleido_motion_summary">Obsidian, Paper and Cosmos now have eight backdrops each. Backdrops fade into one another as you switch styles.</string>
+    <string name="settings_whatsnew_kaleido_motion_session">New messages rise gently into view. The composer lights up when you focus it.</string>
+    <string name="settings_whatsnew_kaleido_motion_preview">In version 38 the sample session stays still. The selected thumbnail previews the animation.</string>
+    <string name="settings_whatsnew_kaleido_motion_example">Choose Cosmos and compare Orbit with Eclipse.</string>
+    <string name="settings_whatsnew_kaleido_rain_title">Kaleido 36 · Digital Rain</string>
+    <string name="settings_whatsnew_kaleido_rain_summary">Cascade, Binary, Jade and Drizzle join the original Rain in Terminal.</string>
+    <string name="settings_whatsnew_kaleido_rain_controls">Adjust brightness and speed separately. Turn off motion to keep the pattern still.</string>
+    <string name="settings_whatsnew_kaleido_rain_example">Try Jade in dark mode at half speed.</string>
+    <string name="settings_whatsnew_kaleido_styles_title">Kaleido 34–35 · The First 32 Backdrops</string>
+    <string name="settings_whatsnew_kaleido_styles_summary">Aurora, Glass, Terminal and Neon each gained eight backdrops. The Kaleido logo now greets you in a new session.</string>
+    <string name="settings_whatsnew_kaleido_styles_detail">Each style remembers its own backdrop. The colours follow your palette.</string>
+    <string name="settings_whatsnew_kaleido_styles_example">Choose Borealis in Aurora and switch from light to dark mode.</string>
     <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. -->
 
     <!-- 2026-10-06-01-voice-messages -->

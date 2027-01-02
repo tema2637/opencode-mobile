@@ -393,6 +393,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
 
 /** The Settings page a What's New action opens. */
 fun WhatsNewEntry.SettingsDestination.settingsPage(): SettingsPage = when (this) {
+    WhatsNewEntry.SettingsDestination.Appearance -> SettingsPage.Appearance
     WhatsNewEntry.SettingsDestination.Themes -> SettingsPage.Themes
     WhatsNewEntry.SettingsDestination.Sessions -> SettingsPage.Sessions
     WhatsNewEntry.SettingsDestination.Connections -> SettingsPage.Connections

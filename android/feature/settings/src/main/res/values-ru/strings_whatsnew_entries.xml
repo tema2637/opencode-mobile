@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_whatsnew_kaleido_motion_title">Kaleido 37–38 · 60 фонов и новые анимации</string>
+    <string name="settings_whatsnew_kaleido_motion_summary">У «Обсидиана», «Бумаги» и «Космоса» теперь по восемь фонов. При смене стиля один фон плавно переходит в другой.</string>
+    <string name="settings_whatsnew_kaleido_motion_session">Новые сообщения слегка приподнимаются при появлении. Когда вы начинаете вводить текст, рамка поля подсвечивается.</string>
+    <string name="settings_whatsnew_kaleido_motion_preview">В версии 38 пример диалога стал статичным. Анимацию фона можно увидеть на выбранной миниатюре.</string>
+    <string name="settings_whatsnew_kaleido_motion_example">Выберите «Космос» и сравните «Орбиты» с «Затмением».</string>
+    <string name="settings_whatsnew_kaleido_rain_title">Kaleido 36 · Цифровой дождь</string>
+    <string name="settings_whatsnew_kaleido_rain_summary">В «Терминале» рядом с Rain появились «Каскад», «Двоичный код», «Нефрит» и «Морось».</string>
+    <string name="settings_whatsnew_kaleido_rain_controls">Яркость и скорость можно менять отдельно. Отключите движение, чтобы оставить рисунок неподвижным.</string>
+    <string name="settings_whatsnew_kaleido_rain_example">Попробуйте «Нефрит» в тёмном режиме на половинной скорости.</string>
+    <string name="settings_whatsnew_kaleido_styles_title">Kaleido 34–35 · Первые 32 фона</string>
+    <string name="settings_whatsnew_kaleido_styles_summary">«Аврора», «Стекло», «Терминал» и «Неон» получили по восемь фонов. На стартовом экране появился логотип Kaleido.</string>
+    <string name="settings_whatsnew_kaleido_styles_detail">Каждый стиль запоминает выбранный фон. Цвета рисунка меняются вместе с палитрой.</string>
+    <string name="settings_whatsnew_kaleido_styles_example">Выберите «Сияние» в «Авроре» и переключитесь со светлого режима на тёмный.</string>
     <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. -->
 
     <!-- 2026-10-06-01-voice-messages -->
