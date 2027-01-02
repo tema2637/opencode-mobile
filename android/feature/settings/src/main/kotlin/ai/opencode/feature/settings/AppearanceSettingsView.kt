@@ -201,7 +201,7 @@ fun AppearanceSettingsView(store: SettingsStore) {
         }
         if (selectedBackdrop != null) {
             settingsSection(key = "live-preview") {
-                Box(Modifier.fillMaxWidth().heightIn(max = 240.dp).clipToBounds().openCodeBackdrop().padding(vertical = 14.dp)) {
+                Box(Modifier.fillMaxWidth().heightIn(max = 240.dp).clipToBounds().openCodeBackdrop(still = true).padding(vertical = 14.dp)) {
                     AppearanceTranscriptPreview(appTheme, isDark)
                 }
             }

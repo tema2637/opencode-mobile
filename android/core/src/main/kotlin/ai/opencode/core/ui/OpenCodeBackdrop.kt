@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -101,7 +102,7 @@ fun Modifier.openCodeBackdrop(still: Boolean = false): Modifier {
     }
     val cache = remember { BackdropCache() }
     val shader = remember(backdrop) { BackdropShader(backdrop) }
-    return Modifier.drawBehind {
+    return Modifier.graphicsLayer {}.drawBehind {
         val currentPhase = phase.floatValue
         drawBackdropLayers(cache.layers(style, colors, size.width, size.height, currentPhase), strength.coerceAtMost(1f))
         shader.draw(this, style, colors, currentPhase, strength)
