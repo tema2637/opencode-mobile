@@ -223,8 +223,8 @@ class OpenCodeStyleTokens(
                     val paper = style == AppearanceStyle.Paper
                     val corner = if (space) 18.dp else if (paper) 6.dp else 10.dp
                     val tint = when {
-                        paper -> Color(0xFFC99555)
-                        space -> lerp(hue, Color(0xFF9882FF), 0.48f)
+                        paper -> lerp(Color(0xFFC99555), hue, 0.35f)
+                        space -> lerp(hue, Color(0xFF9882FF), 0.35f)
                         else -> lerp(hue, Color(0xFF9FAEBD), 0.76f)
                     }
                     val fill = if (!paper && !space && dark) Color(0xFF0D1014) else colors.groupedCard

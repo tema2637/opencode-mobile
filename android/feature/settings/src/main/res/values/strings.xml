@@ -9,6 +9,10 @@
     <string name="settings_appearance_backdrop_description">Each style remembers its backdrop. Intensity and speed apply to all styles. Set intensity to zero to hide the backdrop or speed to zero to pause it.</string>
     <string name="settings_appearance_intensity">Backdrop intensity</string>
     <string name="settings_appearance_speed">Backdrop speed</string>
+    <string name="settings_appearance_level_off">Off</string>
+    <string name="settings_appearance_level_low">Low</string>
+    <string name="settings_appearance_level_normal">Normal</string>
+    <string name="settings_appearance_level_high">High</string>
     <string name="settings_appearance_motion_header">Motion</string>
     <string name="settings_appearance_motion_description">Sets how lively transitions feel. Reduce Motion in Android settings still keeps every animation calm.</string>
 

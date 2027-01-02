@@ -1739,6 +1739,28 @@ private fun SessionComposerEnv.ComposerSurface(
                     .border(2.dp, accent, RoundedCornerShape(OpenCodeTheme.style.composerCorner)),
             )
         }
+        // A focused composer lights its edge in the style's accent; Classic keeps the flat dock.
+        val tokens = OpenCodeTheme.style
+        val focusGlow by animateFloatAsState(
+            if (host.messageFieldFocused && tokens.style.hasBackdrop && !panelShown && !host.floatingCallCovers) 1f else 0f,
+            Motion.swap.animation(if (host.messageFieldFocused) MotionPhase.Enter else MotionPhase.Exit, reducedMotion),
+            label = "composerFocusGlow",
+        )
+        if (focusGlow > 0f) {
+            val glow = tokens.accentTint
+            val corner = tokens.composerCorner
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .drawBehind {
+                        val r = androidx.compose.ui.geometry.CornerRadius(corner.toPx())
+                        val line = 1.dp.toPx()
+                        drawRoundRect(glow.copy(alpha = 0.10f * focusGlow), cornerRadius = r, style = androidx.compose.ui.graphics.drawscope.Stroke(line * 9f))
+                        drawRoundRect(glow.copy(alpha = 0.22f * focusGlow), cornerRadius = r, style = androidx.compose.ui.graphics.drawscope.Stroke(line * 4f))
+                        drawRoundRect(glow.copy(alpha = 0.75f * focusGlow), cornerRadius = r, style = androidx.compose.ui.graphics.drawscope.Stroke(line * 1.2f))
+                    },
+            )
+        }
         // Above the surface, so its edge never crosses the hold circle.
         val hold = shownDictationHold
         if (hold != null) {

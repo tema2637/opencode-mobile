@@ -92,6 +92,9 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -914,10 +917,42 @@ fun WorkingLineRow(
             if (activity.handoff(now.doubleValue) >= 1) break
         }
     }
+    // While the agent works, a soft band of the style's accent sweeps across the line (~30 fps, draw only).
+    val tokens = OpenCodeTheme.style
+    val sweeps = active && !reduceMotion && Motion.profile != ai.opencode.core.motion.MotionProfile.Calm && activity.finaleStartedAt == null && !activity.needsInput && tokens.style.hasBackdrop
+    val sweep = remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(sweeps) {
+        if (!sweeps) return@LaunchedEffect
+        var last = 0L
+        while (true) {
+            withFrameNanos { frame ->
+                if (last == 0L || frame - last >= 33_000_000L) {
+                    last = frame
+                    sweep.floatValue = ((frame / 1e9) % 2.4 / 2.4).toFloat()
+                }
+            }
+        }
+    }
+    val sweepColor = tokens.accentTint
     Box(
         modifier
             .fillMaxWidth()
-            .padding(top = TranscriptMetrics.flowHalf, bottom = TranscriptMetrics.turnHalf),
+            .padding(top = TranscriptMetrics.flowHalf, bottom = TranscriptMetrics.turnHalf)
+            .drawWithContent {
+                if (!sweeps) return@drawWithContent drawContent()
+                val band = size.width * 0.35f
+                val x = -band + (size.width + band * 2f) * sweep.floatValue
+                drawRect(
+                    Brush.horizontalGradient(
+                        listOf(Color.Transparent, sweepColor.copy(alpha = 0.16f), Color.Transparent),
+                        startX = x - band,
+                        endX = x + band,
+                    ),
+                    topLeft = Offset(0f, size.height - 1.dp.toPx()),
+                    size = androidx.compose.ui.geometry.Size(size.width, 1.dp.toPx()),
+                )
+                drawContent()
+            },
     ) {
         WorkingLine(activity, { now.doubleValue }, reduceMotion, offersMove, onMoveToBackground)
         // An overlay, so offering it never changes the row's height.

@@ -383,7 +383,7 @@ fun DrawerListSessionCell(
                         translationX = if (row.reducedMotion) 0f else (if (rtl) -1f else 1f) * reveal.offset * density.density
                     },
             ) {
-                SelectionMark(selection, cornerRadius)
+                SelectionMark(selection, cornerRadius, row.reducedMotion)
                 RevealedTime(row.time, reducedMotion = row.reducedMotion, progress = { reveal.progress })
             }
             Box(
@@ -480,8 +480,9 @@ fun DrawerListSessionCell(
 
 /** The selected row's mark: the shipped fill, the accent behind it, an outline, or a bar at its leading edge. */
 @Composable
-private fun SelectionMark(selection: DrawerSelectionStyle?, cornerRadius: Dp) {
-    if (selection == null) return
+private fun SelectionMark(selection: DrawerSelectionStyle?, cornerRadius: Dp, reduced: Boolean) {
+    val opacity by animateFloatAsState(if (selection == null) 0f else 1f, MotionRole.Swap.animation(reduceMotion = reduced), label = "selection")
+    if (opacity == 0f) return
     val colors = OpenCodeTheme.colors
     val tokens = OpenCodeTheme.style
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -490,18 +491,18 @@ private fun SelectionMark(selection: DrawerSelectionStyle?, cornerRadius: Dp) {
             .fillMaxSize()
             .drawBehind {
                 val radius = CornerRadius(cornerRadius.toPx())
-                when (selection) {
+                when (selection ?: DrawerTunables.selection) {
                     // The desktop sidebar's active row: a faint pressed overlay
                     // (`--v2-overlay-simple-overlay-pressed`) in the row's small radius.
                     DrawerSelectionStyle.Fill -> {
                         if (tokens.style.hasBackdrop) {
-                            drawRoundRect(tokens.accentTint.copy(alpha = if (colors.isDark) 0.17f else 0.11f), cornerRadius = radius)
+                            drawRoundRect(tokens.accentTint.copy(alpha = opacity * (if (colors.isDark) 0.17f else 0.11f)), cornerRadius = radius)
                             val width = 3.dp.toPx()
                             drawRoundRect(
-                                tokens.accentTint, topLeft = Offset(if (rtl) size.width - width else 0f, 10.dp.toPx()),
+                                tokens.accentTint.copy(alpha = opacity), topLeft = Offset(if (rtl) size.width - width else 0f, 10.dp.toPx()),
                                 size = Size(width, max(0f, size.height - 20.dp.toPx())), cornerRadius = CornerRadius(width / 2),
                             )
-                        } else drawRoundRect(colors.text.copy(alpha = if (colors.isDark) 0.10f else 0.07f), cornerRadius = radius)
+                        } else drawRoundRect(colors.text.copy(alpha = opacity * (if (colors.isDark) 0.10f else 0.07f)), cornerRadius = radius)
                     }
                     DrawerSelectionStyle.Tint -> drawRoundRect(colors.accent, cornerRadius = radius)
                     DrawerSelectionStyle.Outline -> {

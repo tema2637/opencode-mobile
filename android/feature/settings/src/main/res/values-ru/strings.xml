@@ -7,6 +7,10 @@
     <string name="settings_appearance_style_header">Стиль</string>
     <string name="settings_appearance_intensity">Яркость фона</string>
     <string name="settings_appearance_speed">Скорость анимации фона</string>
+    <string name="settings_appearance_level_off">Выкл</string>
+    <string name="settings_appearance_level_low">Слабо</string>
+    <string name="settings_appearance_level_normal">Обычно</string>
+    <string name="settings_appearance_level_high">Ярко</string>
     <string name="settings_appearance_backdrop_header">Фон</string>
     <string name="settings_appearance_backdrop_description">Каждый стиль запоминает свой фон. Яркость и скорость общие для всех стилей. Нулевая яркость скрывает рисунок, нулевая скорость останавливает анимацию.</string>
     <string name="settings_appearance_motion_header">Анимация</string>

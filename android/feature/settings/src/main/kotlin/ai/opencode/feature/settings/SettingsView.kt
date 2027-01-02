@@ -19,7 +19,7 @@ import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
 import ai.opencode.core.ui.rememberOpenCodeLargeTopBarScrollBehavior
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
-import ai.opencode.core.ui.openCodeBackdrop
+import ai.opencode.core.ui.openCodeBackdropCrossfade
 import ai.opencode.core.ui.AccessibilityFocusRequest
 import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.rememberAccessibilityFocusRequest
@@ -192,7 +192,7 @@ fun SettingsPageScaffold(
 ) {
     val canvas = OpenCodeTheme.colors.groupedCanvas
     val hasBackdrop = OpenCodeTheme.style.style.hasBackdrop
-    val barColor = if (hasBackdrop) Color.Transparent else canvas
+    val barColor = canvas
     val scrollBehavior = if (drawsOwnTitle) {
         TopAppBarDefaults.pinnedScrollBehavior()
     } else {
@@ -207,7 +207,7 @@ fun SettingsPageScaffold(
         shapes = MaterialTheme.shapes,
         typography = SettingsText.typography,
     ) {
-        Box(modifier.fillMaxSize().openCodeBackdrop()) {
+        Box(modifier.fillMaxSize().openCodeBackdropCrossfade(still = true)) {
             Scaffold(
                 modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
                 containerColor = if (hasBackdrop) Color.Transparent else canvas,

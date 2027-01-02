@@ -63,7 +63,7 @@ import androidx.compose.ui.unit.dp
 
 /** The user bubble's colour. */
 @Composable
-internal fun cardFill(): Color = OpenCodeTheme.colors.userBubble
+internal fun cardFill(): Color = OpenCodeTheme.style.bubbleFill
 
 /**
  * Sent files on a user message, trailing like the message's images. An uploaded file opens in the

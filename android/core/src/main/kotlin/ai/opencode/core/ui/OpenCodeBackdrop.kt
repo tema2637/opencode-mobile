@@ -12,7 +12,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,7 +66,7 @@ val LocalOpenCodeBackdropPaused = compositionLocalOf { false }
  * recomposing the screen around it, and it steps at ~30 fps on the frame clock.
  */
 @Composable
-fun Modifier.openCodeBackdrop(): Modifier {
+fun Modifier.openCodeBackdrop(still: Boolean = false): Modifier {
     val colors = OpenCodeTheme.colors
     val style = OpenCodeTheme.style.style
     val backdrop = OpenCodeTheme.backdrop
@@ -76,7 +78,7 @@ fun Modifier.openCodeBackdrop(): Modifier {
     val speed by remember { shared(ThemeSharedKeys.backdropSpeed).flow }.collectAsState()
     if (intensity <= 0) return Modifier.drawBehind { drawRect(backdropBase(style, colors)) }
     val strength = intensity.coerceAtMost(if (colors.highContrast) 100 else 150) / 100f
-    val drift = speed > 0 && backdrop != AppearanceBackdrop.Vellum && !reduceMotion && profile != MotionProfile.Calm && !paused
+    val drift = !still && speed > 0 && !reduceMotion && profile != MotionProfile.Calm && !paused
     val phase = remember { mutableFloatStateOf(BACKDROP_REST_PHASE) }
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
@@ -106,21 +108,74 @@ fun Modifier.openCodeBackdrop(): Modifier {
     }
 }
 
-/** The same backdrop for a fixed [style], palette and [backdrop] variant, for previews. */
+/**
+ * The same backdrop for a fixed [style], palette and [backdrop] variant, for previews. A [live]
+ * preview drifts on the window's clock while the app is in front and motion isn't reduced.
+ */
 @Composable
 fun Modifier.openCodeStyleBackdrop(
     style: AppearanceStyle,
     colors: OpenCodeColors,
     shape: Shape,
     backdrop: AppearanceBackdrop? = null,
+    live: Boolean = false,
 ): Modifier {
     val variant = backdrop?.takeIf { it.style == style } ?: AppearanceBackdrop.defaultFor(style)
+    if (live && variant == OpenCodeTheme.backdrop && style == OpenCodeTheme.style.style) {
+        return clip(shape).then(Modifier.openCodeBackdrop())
+    }
     val cache = remember { BackdropCache() }
     val shader = if (style.hasBackdrop && variant != null) remember(variant) { BackdropShader(variant) } else null
     return clip(shape).drawBehind {
-        drawBackdropLayers(cache.layers(style, colors, size.width, size.height, BACKDROP_REST_PHASE))
-        shader?.draw(this, style, colors, BACKDROP_REST_PHASE)
+        val current = BACKDROP_REST_PHASE
+        drawBackdropLayers(cache.layers(style, colors, size.width, size.height, current))
+        shader?.draw(this, style, colors, current)
     }
+}
+
+/**
+ * The window backdrop with a soft cross-fade when the style or its variant changes, so a pick in
+ * Settings washes over the screen instead of cutting. Reduce Motion keeps the short fade.
+ */
+@Composable
+fun Modifier.openCodeBackdropCrossfade(still: Boolean = false): Modifier {
+    val style = OpenCodeTheme.style.style
+    val backdrop = OpenCodeTheme.backdrop
+    val colors = OpenCodeTheme.colors
+    var previous by remember { mutableStateOf<Pair<AppearanceStyle, AppearanceBackdrop?>?>(null) }
+    var shown by remember { mutableStateOf(style to backdrop) }
+    val reveal = remember { androidx.compose.animation.core.Animatable(1f) }
+    val reduceMotion = rememberReduceMotion()
+    val intensity by remember { shared(ThemeSharedKeys.backdropIntensity).flow }.collectAsState()
+    val paused = LocalOpenCodeBackdropPaused.current || intensity == 0
+    LaunchedEffect(style, backdrop, paused) {
+        if (paused) {
+            shown = style to backdrop
+            previous = null
+            return@LaunchedEffect
+        }
+        if (shown == (style to backdrop)) return@LaunchedEffect
+        previous = shown
+        shown = style to backdrop
+        reveal.snapTo(0f)
+        reveal.animateTo(1f, ai.opencode.core.motion.MotionRole.Swap.animation(reduceMotion = reduceMotion))
+        previous = null
+    }
+    val old = previous
+    val oldCache = remember { BackdropCache() }
+    val oldShader = old?.second?.let { remember(it) { BackdropShader(it) } }
+    return this
+        .then(Modifier.openCodeBackdrop(still))
+        .drawBehind {
+            if (old == null) return@drawBehind
+            val fade = 1f - reveal.value
+            if (fade <= 0f) return@drawBehind
+            drawContext.canvas.saveLayer(androidx.compose.ui.geometry.Rect(Offset.Zero, size), androidx.compose.ui.graphics.Paint().apply { alpha = fade })
+            val strength = intensity.coerceIn(0, if (colors.highContrast) 100 else 150) / 100f
+            drawBackdropLayers(oldCache.layers(old.first, colors, size.width, size.height, BACKDROP_REST_PHASE), strength.coerceAtMost(1f))
+            oldShader?.draw(this, old.first, colors, BACKDROP_REST_PHASE, strength)
+            drawContext.canvas.restore()
+        }
 }
 
 /**
@@ -297,10 +352,13 @@ private fun buildBackdropLayers(
         AppearanceStyle.Classic -> Unit
         AppearanceStyle.Obsidian -> Unit
         AppearanceStyle.Paper -> {
-            bloom(Color(0xFFE5B574), if (dark) 0.09f else 0.21f, 0.25f, 0.22f, 1.1f)
+            val warm = androidx.compose.ui.graphics.lerp(Color(0xFFE5B574), primary, 0.35f)
+            bloom(warm, if (dark) 0.09f else 0.21f, 0.25f + dx * 0.4f, 0.22f, 1.1f)
+            bloom(secondary, if (dark) 0.05f else 0.08f, 0.9f, 0.92f - dy * 0.4f, 0.7f)
         }
         AppearanceStyle.Cosmos -> {
-            bloom(Color(0xFF7251CF), if (dark) 0.24f else 0.12f, 0.82f + dx, 0.08f + dy, 0.56f)
+            val nebula = androidx.compose.ui.graphics.lerp(Color(0xFF7251CF), secondary, 0.45f)
+            bloom(nebula, if (dark) 0.24f else 0.12f, 0.82f + dx, 0.08f + dy, 0.56f)
             bloom(primary, if (dark) 0.16f else 0.08f, 0.12f - dx, 0.84f, 0.5f)
         }
         AppearanceStyle.Aurora -> {

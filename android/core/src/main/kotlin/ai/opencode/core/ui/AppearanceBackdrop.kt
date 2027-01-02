@@ -128,14 +128,38 @@ enum class AppearanceBackdrop(
     Graphite("graphite", AppearanceStyle.Obsidian, R.string.core_backdrop_graphite, 1.1f),
     @SerialName("silver")
     Silver("silver", AppearanceStyle.Obsidian, R.string.core_backdrop_silver, 1.2f, 1f),
+    @SerialName("chrome")
+    Chrome("chrome", AppearanceStyle.Obsidian, R.string.core_backdrop_chrome, 1.2f, 2f),
+    @SerialName("onyx")
+    Onyx("onyx", AppearanceStyle.Obsidian, R.string.core_backdrop_onyx, 1.2f, 3f),
+    @SerialName("carbon") Carbon("carbon", AppearanceStyle.Obsidian, R.string.core_backdrop_carbon, 1.4f, 4f),
+    @SerialName("grooves") Grooves("grooves", AppearanceStyle.Obsidian, R.string.core_backdrop_grooves, 1.3f, 5f),
+    @SerialName("foil") Foil("foil", AppearanceStyle.Obsidian, R.string.core_backdrop_foil, 1.2f, 6f),
+    @SerialName("seam") Seam("seam", AppearanceStyle.Obsidian, R.string.core_backdrop_seam, 1.2f, 7f),
     @SerialName("vellum")
-    Vellum("vellum", AppearanceStyle.Paper, R.string.core_backdrop_vellum, 1.2f),
+    Vellum("vellum", AppearanceStyle.Paper, R.string.core_backdrop_vellum, 1.5f),
     @SerialName("atlas")
-    Atlas("atlas", AppearanceStyle.Paper, R.string.core_backdrop_atlas, 1.2f, 1f),
+    Atlas("atlas", AppearanceStyle.Paper, R.string.core_backdrop_atlas, 1.3f, 1f),
+    @SerialName("ink")
+    Ink("ink", AppearanceStyle.Paper, R.string.core_backdrop_ink, 1.3f, 2f),
+    @SerialName("blueprint")
+    Blueprint("blueprint", AppearanceStyle.Paper, R.string.core_backdrop_blueprint, 1.3f, 3f),
+    @SerialName("dots") Dots("dots", AppearanceStyle.Paper, R.string.core_backdrop_dots, 1.4f, 4f),
+    @SerialName("folds") Folds("folds", AppearanceStyle.Paper, R.string.core_backdrop_folds, 1.3f, 5f),
+    @SerialName("linen") Linen("linen", AppearanceStyle.Paper, R.string.core_backdrop_linen, 1.4f, 6f),
+    @SerialName("marble") Marble("marble", AppearanceStyle.Paper, R.string.core_backdrop_marble, 1.3f, 7f),
     @SerialName("stardust")
     Stardust("stardust", AppearanceStyle.Cosmos, R.string.core_backdrop_stardust, 1.25f),
     @SerialName("meteors")
     Meteors("meteors", AppearanceStyle.Cosmos, R.string.core_backdrop_meteors, 1.4f, 1f),
+    @SerialName("galaxy")
+    Galaxy("galaxy", AppearanceStyle.Cosmos, R.string.core_backdrop_galaxy, 1.3f, 2f),
+    @SerialName("orbit")
+    Orbit("orbit", AppearanceStyle.Cosmos, R.string.core_backdrop_orbit, 1.3f, 3f),
+    @SerialName("eclipse") Eclipse("eclipse", AppearanceStyle.Cosmos, R.string.core_backdrop_eclipse, 1.2f, 4f),
+    @SerialName("comet") Comet("comet", AppearanceStyle.Cosmos, R.string.core_backdrop_comet, 1.3f, 5f),
+    @SerialName("pulsar") Pulsar("pulsar", AppearanceStyle.Cosmos, R.string.core_backdrop_pulsar, 1.3f, 6f),
+    @SerialName("horizon") Horizon("horizon", AppearanceStyle.Cosmos, R.string.core_backdrop_horizon, 1.2f, 7f),
     ;
 
     val title: String get() = localized(titleRes)

@@ -23,6 +23,9 @@ class ThemePaletteTests {
         assertEquals(AppearanceBackdrop.Trace, AppearanceBackdrop.defaultFor(AppearanceStyle.Terminal))
         for (style in AppearanceStyle.entries) {
             val key = ThemeSharedKeys.appearanceBackdrop(style)
+            val choices = AppearanceBackdrop.entriesOf(style)
+            if (style.hasBackdrop) assertTrue(choices.size >= 8)
+            assertEquals(choices.size, choices.distinctBy { OpenCodeBackdropShaders.source(it) to it.shaderMode }.size)
             assertEquals(style.hasBackdrop, key != null)
             assertEquals(style.hasBackdrop, AppearanceBackdrop.entriesOf(style).isNotEmpty())
             if (key != null) assertEquals(AppearanceBackdrop.defaultFor(style), ai.opencode.core.sharing.shared(key).value)

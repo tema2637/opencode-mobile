@@ -45,9 +45,12 @@ internal object OpenCodeBackdropShaders {
         AppearanceBackdrop.Beam -> BEAM
         AppearanceBackdrop.Pulse -> PULSE
         AppearanceBackdrop.Cascade, AppearanceBackdrop.Binary, AppearanceBackdrop.Jade, AppearanceBackdrop.Drizzle -> DIGITAL_RAIN
-        AppearanceBackdrop.Graphite, AppearanceBackdrop.Silver -> METAL
-        AppearanceBackdrop.Vellum, AppearanceBackdrop.Atlas -> PAPER
-        AppearanceBackdrop.Stardust, AppearanceBackdrop.Meteors -> STARS
+        AppearanceBackdrop.Graphite, AppearanceBackdrop.Silver, AppearanceBackdrop.Chrome, AppearanceBackdrop.Onyx -> METAL
+        AppearanceBackdrop.Vellum, AppearanceBackdrop.Atlas, AppearanceBackdrop.Ink, AppearanceBackdrop.Blueprint -> PAPER
+        AppearanceBackdrop.Stardust, AppearanceBackdrop.Meteors, AppearanceBackdrop.Galaxy, AppearanceBackdrop.Orbit -> STARS
+        AppearanceBackdrop.Carbon, AppearanceBackdrop.Grooves, AppearanceBackdrop.Foil, AppearanceBackdrop.Seam -> METAL
+        AppearanceBackdrop.Dots, AppearanceBackdrop.Folds, AppearanceBackdrop.Linen, AppearanceBackdrop.Marble -> PAPER
+        AppearanceBackdrop.Eclipse, AppearanceBackdrop.Comet, AppearanceBackdrop.Pulsar, AppearanceBackdrop.Horizon -> STARS
     } + EPILOGUE
 
     private const val PRELUDE = """
@@ -770,56 +773,167 @@ float3 backdrop(float2 fragCoord) {
   float2 uv = fragCoord / uRes.xy;
   float2 p = fragCoord * (411.0 / min(uRes.x, uRes.y));
   float t = TAU * uRes.w;
-  float d = p.x + 0.59 * p.y + 12.0 * sin(t);
-  float grain = hash21(floor(float2(d, p.y * 0.08)));
-  float a = fract(d / 158.0);
-  float v = pow(a, 5.0) * 0.10 + gauss(a - 0.99, 0.006) * 0.18;
-  if (uParams.w > 0.5) {
+  float mode = uParams.w;
+  float2 q = float2(p.x * 0.866 + p.y * 0.5, p.y * 0.866 - p.x * 0.5);
+  float sheen = gauss(q.x / 660.0 - 0.64 + 0.8 * cos(t), 0.14);
+  float v = 0.0;
+  if (mode == 1.0) {
     float arc = length(p - float2(-180.0, 140.0 + 28.0 * cos(t))) - 535.0;
     v = gauss(arc, 34.0) * 0.13 + gauss(arc, 1.1) * 0.4 + gauss(arc + 10.0, 0.75) * 0.2;
+  } else if (mode == 2.0) {
+    float2 c1 = float2(120.0 + 40.0 * cos(t), 180.0 + 30.0 * sin(t));
+    float2 c2 = float2(330.0 - 30.0 * sin(t), 620.0 + 40.0 * cos(t));
+    float w = cos(length(p - c1) * 0.075 - 2.0 * t) + cos(length(p - c2) * 0.06 - 2.0 * t);
+    v = pow(clamp(0.5 + 0.25 * w, 0.0, 1.0), 6.0) * 0.32;
+  } else if (mode == 3.0) {
+    float2 g = p / 64.0;
+    float2 cell = floor(g);
+    float d1 = 9.0;
+    float d2 = 9.0;
+    float shade = 0.0;
+    for (int j = -1; j <= 1; j++) {
+      for (int i = -1; i <= 1; i++) {
+        float2 n = cell + float2(float(i), float(j));
+        float d = length(g - n - hash22(n));
+        if (d < d1) {
+          d2 = d1;
+          d1 = d;
+          shade = hash21(n);
+        } else if (d < d2) {
+          d2 = d;
+        }
+      }
+    }
+    v = lineCov((d2 - d1) * 64.0, 0.7, 0.8) * 0.24 + shade * 0.045 * (0.5 + sheen);
+  } else if (mode == 4.0) {
+    float2 weave = cos(q * 0.27);
+    v = (0.5 + 0.5 * weave.x * weave.y) * (0.08 + 0.10 * sheen);
+  } else if (mode == 5.0) {
+    float r = length(p - float2(60.0, 120.0));
+    v = gauss(sin(r * 0.22), 0.23) * (0.065 + 0.12 * sheen);
+  } else if (mode == 6.0) {
+    v = 0.15 * pow(abs(sin(q.x * 0.028 + sin(q.y * 0.019 + t))), 5.0);
+  } else if (mode == 7.0) {
+    float d = abs(q.y - 120.0 - 24.0 * cos(t));
+    v = 0.27 * gauss(d, 1.2) + 0.12 * gauss(d, 22.0) + 0.14 * gauss(d - 9.0, 0.8);
+  } else {
+    float row = floor(q.y * 0.9);
+    float streak = hash11(row) * (0.55 + 0.45 * hash11(floor(q.x / 52.0) + row * 3.1));
+    v = streak * 0.05 * (0.6 + 1.6 * sheen);
   }
-  return mix(float3(0.80, 0.88, 1.0), uColA.rgb, 0.14) * (v + grain * 0.022) * edgeMask(uv.x, uv.y, 0.26, 0.34);
+  v += sheen * 0.05;
+  return mix(float3(0.80, 0.88, 1.0), uColA.rgb, 0.18) * v * edgeMask(uv.x, uv.y, 0.26, 0.34);
 }
 """
 
     private const val PAPER = """
 float3 backdrop(float2 fragCoord) {
   float2 uv = fragCoord / uRes.xy;
-  float2 p = fragCoord * (411.0 / min(uRes.x, uRes.y));
+  float scale = 411.0 / min(uRes.x, uRes.y);
+  float2 p = fragCoord * scale;
+  float2 size = uRes.xy * scale;
   float t = TAU * uRes.w;
-  float v = hash21(floor(p * float2(0.5, 2.0))) * 0.032 + hash21(fragCoord) * 0.026;
-  if (uParams.w > 0.5) {
+  float mode = uParams.w;
+  float3 ink = mix(float3(0.98, 0.63, 0.30), uColA.rgb, 0.4);
+  float light = 0.75 + 0.6 * gauss(uv.x + uv.y * 0.45 - 0.72 + 0.9 * cos(t), 0.3);
+  float v = hash21(floor(p * float2(0.5, 2.0))) * 0.05 + hash21(fragCoord) * 0.035;
+  if (mode == 1.0) {
     float ridge = p.y + sin(p.x * 0.023 + sin(t) * 0.25) * 30.0 + 45.0 * cos((p.x + p.y) * 0.014);
-    v += 0.15 * lineCov(fract(ridge / 17.0) - 0.5, 0.025, 0.022);
+    v += 0.16 * lineCov(fract(ridge / 17.0) - 0.5, 0.025, 0.022);
+  } else if (mode == 2.0) {
+    for (int i = 0; i < 6; i++) {
+      float fi = float(i);
+      float2 c = hash22(float2(fi, 7.0)) * size + 14.0 * float2(cos(t + fi), sin(t + fi * 1.7));
+      float r = 46.0 + 40.0 * hash11(fi * 3.3);
+      float d = length(p - c);
+      v += 0.13 * gauss(d, r) + 0.22 * lineCov(d - r, 0.7, 0.9);
+    }
+  } else if (mode == 3.0) {
+    ink = mix(float3(0.35, 0.62, 1.0), uColA.rgb, 0.35);
+    float2 f = abs(fract(p / 24.0 + 0.5) - 0.5) * 24.0;
+    float2 big = abs(fract(p / 96.0 + 0.5) - 0.5) * 96.0;
+    v += 0.07 * lineCov(min(f.x, f.y), 0.35, 0.5) + 0.16 * lineCov(min(big.x, big.y), 0.5, 0.6);
+    float2 cr = size * float2(0.5 + 0.32 * cos(t), 0.5 + 0.3 * sin(2.0 * t));
+    float near = gauss(length(p - cr), 90.0);
+    v += 0.22 * (lineCov(p.x - cr.x, 0.5, 0.6) + lineCov(p.y - cr.y, 0.5, 0.6)) * near;
+    v += 0.3 * lineCov(length(p - cr) - 14.0, 0.6, 0.7);
+  } else if (mode == 4.0) {
+    v += 0.28 * gauss(length(fract(p / 19.0) - 0.5), 0.075);
+  } else if (mode == 5.0) {
+    float fold = fract((p.x + abs(p.y - size.y * 0.34)) / 96.0);
+    v += 0.13 * fold * fold;
+  } else if (mode == 6.0) {
+    v += 0.035 * (2.0 + cos(p.x * 1.45) + sin(p.y * 1.72));
+  } else if (mode == 7.0) {
+    float vein = p.x * 0.05 + p.y * 0.021 + 2.0 * sin(p.y * 0.025 + 0.5 * cos(t));
+    v += 0.14 * gauss(sin(vein + 0.45 * sin(vein * 4.0)), 0.18);
   } else {
-    v += 0.085 * lineCov(fract(p.y / 28.0) - 0.5, 0.014, 0.013);
-    v += 0.12 * lineCov(p.x - 39.0, 0.5, 0.45);
+    v += 0.16 * lineCov(fract(p.y / 28.0) - 0.5, 0.014, 0.013);
+    v += 0.22 * lineCov(p.x - 39.0, 0.5, 0.45);
   }
-  return float3(0.98, 0.63, 0.30) * v * edgeMask(uv.x, uv.y, 0.43, 0.55);
+  return ink * v * light * edgeMask(uv.x, uv.y, 0.43, 0.55);
 }
 """
 
     private const val STARS = """
 float3 backdrop(float2 fragCoord) {
   float2 uv = fragCoord / uRes.xy;
-  float2 p = fragCoord * (411.0 / min(uRes.x, uRes.y));
+  float scale = 411.0 / min(uRes.x, uRes.y);
+  float2 p = fragCoord * scale;
+  float2 size = uRes.xy * scale;
   float t = TAU * uRes.w;
+  float mode = uParams.w;
   float2 q = (p + 3.0 * float2(cos(t), sin(t))) / 23.0;
   float2 star = hash22(floor(q));
   float r = length(fract(q) - 0.12 - star * 0.76) * 23.0;
   float twinkle = 0.68 + 0.32 * sin(t * 3.0 + star.x * TAU);
   float dots = (gauss(r, 0.38 + star.x * 0.76) + 0.10 * gauss(r, 2.7)) * twinkle;
   float3 col = mix(uColD.rgb, float3(0.68, 0.74, 1.0), star.y) * dots;
-  if (uParams.w > 0.5) {
+  if (mode == 1.0) {
     float2 z = float2(p.y - p.x * 1.6, p.x + p.y * 1.6);
-    float track = floor(z.y / 126.0);
-    float seed = hash11(track);
+    float seed = hash11(floor(z.y / 126.0));
     float tail = fract(seed + 3.0 * uRes.w - z.x / 1200.0) * 1200.0;
     float dist = fract(z.y / 126.0) * 126.0 - 18.0 - 90.0 * seed;
     col += (gauss(dist, 1.5) + 0.16 * gauss(dist, 7.0)) * exp(-tail / 88.0) * uColD.rgb;
+  } else if (mode == 2.0) {
+    float2 d = p - size * float2(0.7, 0.3);
+    float rad = length(d);
+    float arm = pow(0.5 + 0.5 * cos(2.0 * atan(d.y, d.x) - log(rad + 8.0) * 3.2 + t), 3.0);
+    float3 glow = mix(uColA.rgb, float3(0.62, 0.42, 1.0), 0.5);
+    col += glow * (arm * exp(-rad / 170.0) * 0.42 * (0.6 + 0.4 * hash21(floor(p))) + gauss(rad, 16.0) * 0.5);
+  } else if (mode == 3.0) {
+    float2 c = size * float2(0.5, 0.42);
+    float2 d = p - c;
+    float3 ring = mix(uColA.rgb, uColB.rgb, 0.4);
+    for (int i = 0; i < 3; i++) {
+      float fi = float(i);
+      float radius = 70.0 + 62.0 * fi;
+      col += ring * 0.16 * lineCov(length(float2(d.x, d.y * 2.6)) - radius, 0.6, 0.7);
+      float ang = t * (3.0 - fi) + fi * 2.1;
+      float2 planet = c + float2(cos(ang) * radius, sin(ang) * radius / 2.6);
+      float pd = length(p - planet);
+      col += mix(ring, uColD.rgb, 0.5) * (gauss(pd, 3.2 + fi) * 0.9 + gauss(pd, 14.0) * 0.12);
+    }
+    col += uColD.rgb * gauss(length(d), 9.0) * 0.5;
+  } else if (mode == 4.0) {
+    float d = length(p - size * float2(0.73, 0.21)) - 103.0;
+    col *= smoothstep(-1.0, 1.0, d);
+    col += uColA.rgb * (0.35 * gauss(d, 1.8) + 0.24 * gauss(d, 22.0) * step(0.0, d));
+  } else if (mode == 5.0) {
+    float2 d = p - size * float2(0.38 + 0.3 * cos(t), 0.26 + 0.10 * sin(t));
+    col += uColB.rgb * gauss(d.y + d.x * 0.38, 5.0 + abs(d.x) * 0.09) * exp(-abs(d.x) / 86.0) * smoothstep(-5.0, 4.0, d.x) * 0.42;
+    col += uColD.rgb * gauss(length(d), 5.0);
+  } else if (mode == 6.0) {
+    float2 d = p - size * float2(0.27, 0.72);
+    float ray = dot(d, float2(cos(t), sin(t)));
+    col += uColA.rgb * (gauss(ray, 6.0) * gauss(length(d), 150.0) * 0.32 + gauss(length(d), 18.0) * 0.6);
+  } else if (mode == 7.0) {
+    float h = length(p - float2(size.x * 0.5, size.y * 0.77 + 600.0 + 12.0 * sin(t))) - 600.0;
+    col *= smoothstep(-2.0, 1.0, h);
+    col += uColB.rgb * gauss(h, 32.0) * 0.32 + uColD.rgb * gauss(h, 1.6) * 0.45;
   } else {
     float band = uv.y + 0.38 * uv.x - 0.43 + 0.06 * sin(uv.x * 6.0 + 0.3 * cos(t));
-    col += mix(uColA.rgb, float3(0.56, 0.36, 0.97), uv.x) * gauss(band, 0.12) * (0.07 + 0.16 * hash21(floor(p)));
+    col += mix(uColA.rgb, uColB.rgb, uv.x) * gauss(band, 0.12) * (0.14 + 0.025 * sin(uv.x * 13.0 + t));
   }
   return col * edgeMask(uv.x, uv.y, 0.22, 0.18);
 }

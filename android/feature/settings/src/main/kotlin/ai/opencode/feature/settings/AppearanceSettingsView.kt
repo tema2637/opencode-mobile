@@ -7,6 +7,7 @@ import ai.opencode.core.motion.MotionSharedKeys
 import ai.opencode.core.ui.AppearanceBackdrop
 import ai.opencode.core.ui.AppearanceStyle
 import ai.opencode.core.ui.OpenCodeStyleTokens
+import androidx.compose.ui.graphics.lerp
 import ai.opencode.core.ui.openCodeStyleBackdrop
 import ai.opencode.core.ui.openCodeBackdrop
 import ai.opencode.core.ui.openCodeTapTarget
@@ -36,6 +37,8 @@ import ai.opencode.core.ui.ThemeDefinition
 import ai.opencode.core.ui.rememberThemeDefinition
 import ai.opencode.core.ui.ThemeSharedKeys
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.border
@@ -196,6 +199,13 @@ fun AppearanceSettingsView(store: SettingsStore) {
                 }
             }
         }
+        if (selectedBackdrop != null) {
+            settingsSection(key = "live-preview") {
+                Box(Modifier.fillMaxWidth().heightIn(max = 240.dp).clipToBounds().openCodeBackdrop().padding(vertical = 14.dp)) {
+                    AppearanceTranscriptPreview(appTheme, isDark)
+                }
+            }
+        }
         settingsSection(key = "style", header = styleHeader) {
             AppearanceStyle.entries.forEachIndexed { index, option ->
                 if (index > 0) SettingsDivider()
@@ -208,39 +218,37 @@ fun AppearanceSettingsView(store: SettingsStore) {
             }
         }
         if (selectedBackdrop != null) {
-            settingsSection(key = "intensity", header = intensityHeader) {
-                val intensity by remember { shared(ThemeSharedKeys.backdropIntensity).flow }.collectAsState()
-                SettingsSegmentedControl(
-                    options = listOf(0, 50, 100, 150),
-                    selected = intensity,
-                    title = { "$it%" },
-                    onSelect = { send(HomeSettingsFeature.Action.BackdropIntensityChanged(it)) },
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                )
-            }
-            settingsSection(key = "speed", header = speedHeader) {
-                val speed by remember { shared(ThemeSharedKeys.backdropSpeed).flow }.collectAsState()
-                SettingsSegmentedControl(
-                    options = listOf(0, 50, 100, 200),
-                    selected = speed,
-                    title = { "$it%" },
-                    onSelect = { send(HomeSettingsFeature.Action.BackdropSpeedChanged(it)) },
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                )
-            }
-            settingsSection(
-                key = "backdrop",
-                header = backdropHeader,
-                footer = footerText(backdropDescription),
-            ) {
-                Box(Modifier.fillMaxWidth().heightIn(max = 220.dp).clipToBounds().openCodeBackdrop().padding(vertical = 12.dp)) {
-                    AppearanceTranscriptPreview(appTheme, isDark)
-                }
-                SettingsDivider()
+            settingsSection(key = "backdrop", header = backdropHeader) {
                 BackdropOptionGrid(
                     style = style,
                     selected = selectedBackdrop,
                     onSelect = { send(HomeSettingsFeature.Action.AppearanceBackdropChanged(it)) },
+                )
+            }
+            settingsSection(key = "backdrop-tuning", footer = footerText(backdropDescription)) {
+                val intensity by remember { shared(ThemeSharedKeys.backdropIntensity).flow }.collectAsState()
+                val speed by remember { shared(ThemeSharedKeys.backdropSpeed).flow }.collectAsState()
+                val off = stringResource(R.string.settings_appearance_level_off)
+                val low = stringResource(R.string.settings_appearance_level_low)
+                val normal = stringResource(R.string.settings_appearance_level_normal)
+                val high = stringResource(R.string.settings_appearance_level_high)
+                val levels = mapOf(0 to off, 50 to low, 100 to normal, 150 to high)
+                Text(intensityHeader, style = SettingsText.title, color = OpenCodeTheme.colors.text, modifier = Modifier.padding(start = 16.dp, top = 12.dp))
+                SettingsSegmentedControl(
+                    options = listOf(0, 50, 100, 150),
+                    selected = intensity,
+                    title = { levels.getValue(it) },
+                    onSelect = { send(HomeSettingsFeature.Action.BackdropIntensityChanged(it)) },
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+                SettingsDivider()
+                Text(speedHeader, style = SettingsText.title, color = OpenCodeTheme.colors.text, modifier = Modifier.padding(start = 16.dp, top = 12.dp))
+                SettingsSegmentedControl(
+                    options = listOf(0, 50, 100, 200),
+                    selected = speed,
+                    title = { if (it == 0) off else "${it / 100.0}×" },
+                    onSelect = { send(HomeSettingsFeature.Action.BackdropSpeedChanged(it)) },
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                 )
             }
         }
@@ -403,7 +411,7 @@ private fun BackdropOptionTile(
             .padding(horizontal = 10.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        BackdropPreview(style, backdrop, previewHeight)
+        BackdropPreview(style, backdrop, previewHeight, live = isSelected)
         Row(
             Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -434,15 +442,22 @@ private fun BackdropOptionTile(
 }
 
 @Composable
-private fun BackdropPreview(style: AppearanceStyle, backdrop: AppearanceBackdrop, height: Dp) {
+private fun BackdropPreview(style: AppearanceStyle, backdrop: AppearanceBackdrop, height: Dp, live: Boolean) {
     val colors = OpenCodeTheme.colors
     val frameShape = RoundedCornerShape(OpenCodeRadius.fill)
+    val ring by animateFloatAsState(if (live) 1f else 0f, MotionRole.MicroIn.animation(reduceMotion = rememberReduceMotion()), label = "backdropRing")
+    val accent = OpenCodeTheme.style.accentTint
     Box(
         Modifier
             .fillMaxWidth()
             .height(height)
-            .openCodeStyleBackdrop(style, colors, frameShape, backdrop)
-            .border(1.dp, colors.border, frameShape)
+            .graphicsLayer {
+                val s = 1f + 0.02f * ring
+                scaleX = s
+                scaleY = s
+            }
+            .openCodeStyleBackdrop(style, colors, frameShape, backdrop, live = live)
+            .border((1f + ring).dp, lerp(colors.border, accent, ring.coerceIn(0f, 1f)), frameShape)
             .clearAndSetSemantics {},
     )
 }
