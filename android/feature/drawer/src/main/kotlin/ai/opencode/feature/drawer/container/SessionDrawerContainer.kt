@@ -457,8 +457,7 @@ fun SessionDrawerContainer(
                             }
                         }
                     }
-                    .drawerPanCard(panRegions)
-                    .background(colors.canvas),
+                    .drawerPanCard(panRegions),
             ) {
                 Box(
                     Modifier

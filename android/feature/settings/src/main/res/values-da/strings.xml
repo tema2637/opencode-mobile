@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Alt</string>
     <string name="settings_notifications_level_attention">Kun når der er brug for mig</string>
     <string name="settings_notifications_off_footer">Få en meddelelse, når en session er færdig, stiller et spørgsmål eller kræver tilladelse.</string>
-    <string name="settings_notifications_blocked_footer">Meddelelser er slået fra for OpenCode i Android-indstillingerne.</string>
+    <string name="settings_notifications_blocked_footer">Meddelelser er slået fra for Kaleido i Android-indstillingerne.</string>
     <string name="settings_notifications_unsupported_footer">Denne server understøtter ikke meddelelser. Opdater OpenCode på din computer.</string>
     <string name="settings_notifications_open_android_settings">Åbn Android-indstillinger</string>
 
@@ -171,6 +171,55 @@
     <string name="settings_connections_sign_out_title">Log ud af %1$s overalt?</string>
     <string name="settings_connections_remove_description">%1$s stopper med at bruge denne konto på %2$s.</string>
     <string name="settings_connections_needs_sign_in">Kræver login</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Tilføj brugerdefineret udbyder</string>
+    <string name="settings_connections_custom_description">Tilføj en OpenAI-kompatibel udbyder. Den gemmes i opencode.json på serveren.</string>
+    <string name="settings_connections_custom_loading_config">Indlæser konfiguration…</string>
+    <string name="settings_connections_custom_provider_id_label">Udbyder-id</string>
+    <string name="settings_connections_custom_provider_id_placeholder">min-udbyder</string>
+    <string name="settings_connections_custom_display_name_label">Vist navn</string>
+    <string name="settings_connections_custom_display_name_placeholder">Min udbyder</string>
+    <string name="settings_connections_custom_protocol_header">API-protokol</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Basis-URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modeller</string>
+    <string name="settings_connections_custom_model_id_label">Model-id</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Modelnavn</string>
+    <string name="settings_connections_custom_model_name_placeholder">Valgfrit navn</string>
+    <string name="settings_connections_custom_remove_model">Fjern model</string>
+    <string name="settings_connections_custom_add_model">Tilføj model</string>
+    <string name="settings_connections_custom_fetch_models">Hent tilgængelige modeller</string>
+    <string name="settings_connections_custom_add_selected">Tilføj valgte (%1$d)</string>
+    <string name="settings_connections_custom_create">Opret udbyder</string>
+    <string name="settings_connections_custom_footer">Udbydere gemmes i opencode.json på %1$s og indlæses automatisk igen.</string>
+    <string name="settings_connections_custom_badge">Brugerdefineret</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="other">%1$d modeller</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Der blev ikke fundet nogen modeller.</string>
+    <string name="settings_connections_custom_models_required">Tilføj mindst én model.</string>
+    <string name="settings_connections_custom_model_id_required">Angiv et model-id.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s er angivet to gange.</string>
+    <string name="settings_connections_custom_id_required">Angiv et udbyder-id.</string>
+    <string name="settings_connections_custom_id_invalid">Brug små bogstaver, tal, punktummer, bindestreger og understregninger, og start med et bogstav eller tal.</string>
+    <string name="settings_connections_custom_id_exists">Der findes allerede en udbyder med dette id.</string>
+    <string name="settings_connections_custom_url_required">Angiv en basis-URL.</string>
+    <string name="settings_connections_custom_url_invalid">Angiv en gyldig HTTP- eller HTTPS-basis-URL.</string>
+    <string name="settings_connections_custom_url_insecure">Almindelig HTTP er kun tilladt for lokale adresser eller adresser på et privat netværk.</string>
+    <string name="settings_connections_custom_key_required">Angiv en API-nøgle.</string>
+    <string name="settings_connections_custom_key_invalid">API-nøglen indeholder tegn, der ikke er tilladt.</string>
+    <string name="settings_connections_custom_edit_provider">Rediger udbyder</string>
+    <string name="settings_connections_custom_edit_description">Rediger denne OpenAI-kompatible udbyder. Den gemmes i opencode.json på serveren.</string>
+    <string name="settings_connections_custom_save_changes">Gem ændringer</string>
+    <string name="settings_connections_custom_delete">Slet udbyder</string>
+    <string name="settings_connections_custom_delete_title">Slet %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Udbyderen fjernes fra opencode.json på serveren, og dens modeller er ikke længere tilgængelige.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Lad feltet være tomt for at beholde den nuværende nøgle</string>
     <!-- Shared values -->
     <string name="settings_value_on">Til</string>
     <string name="settings_value_off">Fra</string>

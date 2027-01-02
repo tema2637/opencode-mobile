@@ -80,7 +80,7 @@
     <string name="server_error_archiving_unsupported">Šis serveris nepalaiko archyvavimo. Atnaujinkite OpenCode savo kompiuteryje.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode neleidžiama pasiekti vietinio tinklo įrenginių. Nustatymuose suteikite OpenCode leidimą pasiekti netoliese esančius įrenginius ir bandykite dar kartą.</string>
+    <string name="server_local_network_denied">Kaleido neleidžiama pasiekti vietinio tinklo įrenginių. Nustatymuose suteikite Kaleido leidimą pasiekti netoliese esančius įrenginius ir bandykite dar kartą.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Seansas be pavadinimo</string>
@@ -127,6 +127,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Šis susiejimo kodas nebegalioja arba jau buvo panaudotas. Susiejimo nuorodos veikia vieną kartą ir greitai nustoja galioti – jas gali išnaudoti nuorodų peržiūros „Messages“ ar „Slack“ programėlėse. Gaukite naują kodą OpenCode Desktop skiltyje Nustatymai › Susiejimas arba paleiskite `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Nepavyko susieti, nes šis serveris nepalaiko susiejimo nuorodų. Atnaujinkite OpenCode Desktop ar CLI savo kompiuteryje arba įveskite serverį rankiniu būdu.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Šis serveris nepalaiko pasirinktinių teikėjų.</string>
+    <string name="server_error_provider_config_invalid">Nepavyko perskaityti serverio opencode.json.</string>
+    <string name="server_error_provider_exists">Teikėjas su šiuo ID jau yra.</string>
+    <string name="server_error_provider_models_invalid">Teikėjas grąžino modelius netikėtu formatu.</string>
+    <string name="server_error_provider_models_unauthorized">Teikėjas atmetė API raktą.</string>
+    <string name="server_error_insecure_url">Paprastas HTTP šiam adresui neleidžiamas.</string>
+    <string name="server_error_provider_missing">Šis teikėjas nebeyra opencode.json faile.</string>
+    <string name="server_error_provider_key_missing">Šam teikėjas nėra išsaugoto API rakto. Įveskite vieną,kad tęsti.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Įveskite tinkamą serverio HTTP arba HTTPS URL.</string>

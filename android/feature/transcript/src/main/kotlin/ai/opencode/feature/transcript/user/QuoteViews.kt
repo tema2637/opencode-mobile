@@ -226,7 +226,7 @@ internal fun TranscriptQuoteCards(quotes: List<OpenCodeQuote>, trailingCorners: 
         ) {
             for ((index, quote) in quotes.withIndex()) {
                 val corners = if (index == quotes.lastIndex) trailingCorners else UserSurfaceCorners.round
-                val shape = corners.shape(TranscriptMetrics.cardCornerRadius)
+                val shape = corners.shape(TranscriptMetrics.cardCornerRadius * OpenCodeTheme.style.bubbleRadiusScale)
                 QuoteCard(
                     quote.text,
                     quote.comment,

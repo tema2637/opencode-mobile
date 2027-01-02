@@ -1,6 +1,7 @@
 package ai.opencode.feature.settings
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
 import ai.opencode.core.motion.MotionPhase
@@ -18,12 +19,16 @@ import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
 import ai.opencode.core.ui.rememberOpenCodeLargeTopBarScrollBehavior
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
+import ai.opencode.core.ui.openCodeBackdropCrossfade
 import ai.opencode.core.ui.AccessibilityFocusRequest
 import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
+import ai.opencode.feature.settings.update.AppUpdateClient
+import ai.opencode.feature.settings.update.AppUpdateState
+import ai.opencode.feature.settings.update.UpdateSettingsView
 import ai.opencode.feature.settings.whatsnew.WhatsNewDetailPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewSmallerListPage
@@ -57,6 +62,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
@@ -72,6 +78,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
 
 /** Every Settings store page composables take (pages, not list rows, may hold a store). */
 typealias SettingsStore = StoreOf<SettingsFeature.State, SettingsFeature.Action>
@@ -146,6 +153,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.CallHistory -> CallHistoryView(store)
         is SettingsPage.CallReplay -> CallReplayView(store, page.log)
         SettingsPage.Notifications -> NotificationSettingsView(store)
+        SettingsPage.Updates -> UpdateSettingsView(store)
         SettingsPage.WhatsNew -> WhatsNewListPage(store)
         is SettingsPage.WhatsNewDetail -> WhatsNewDetailPage(store, page.entryID)
         SettingsPage.WhatsNewSmallerChanges -> WhatsNewSmallerListPage(store)
@@ -183,6 +191,8 @@ fun SettingsPageScaffold(
     content: LazyListScope.() -> Unit,
 ) {
     val canvas = OpenCodeTheme.colors.groupedCanvas
+    val hasBackdrop = OpenCodeTheme.style.style.hasBackdrop
+    val barColor = canvas
     val scrollBehavior = if (drawsOwnTitle) {
         TopAppBarDefaults.pinnedScrollBehavior()
     } else {
@@ -197,49 +207,51 @@ fun SettingsPageScaffold(
         shapes = MaterialTheme.shapes,
         typography = SettingsText.typography,
     ) {
-        Scaffold(
-            modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-            containerColor = canvas,
-            topBar = {
-                if (drawsOwnTitle) {
-                    OpenCodeTopBar(
-                        title = {
-                            val reduceMotion = rememberReduceMotion()
-                            val phase = if (titleVisible) MotionPhase.Enter else MotionPhase.Exit
-                            val alpha by animateFloatAsState(if (titleVisible) 1f else 0f, MotionRole.Swap.animation(phase, reduceMotion), label = "settings-title")
-                            Text(
-                                title,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier
-                                    .graphicsLayer { this.alpha = alpha }
-                                    .then(if (titleVisible) Modifier.semantics { heading() } else Modifier.clearAndSetSemantics {}),
-                            )
-                        },
-                        navigation = back,
-                        actions = actions,
-                        scrollBehavior = scrollBehavior,
-                        containerColor = canvas,
-                    )
-                } else {
-                    OpenCodeLargeTopBar(
-                        title = title,
-                        scrollBehavior = scrollBehavior,
-                        navigation = back,
-                        actions = actions,
-                        containerColor = canvas,
-                    )
-                }
-            },
-            bottomBar = bottomBar,
-        ) { padding ->
-            LazyColumn(
-                state = listState,
-                contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp),
-                modifier = Modifier.fillMaxSize(),
-                overscrollEffect = rememberOverscrollIfContentScrolls(listState),
-                content = content,
-            )
+        Box(modifier.fillMaxSize().openCodeBackdropCrossfade(still = true)) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
+                containerColor = if (hasBackdrop) Color.Transparent else canvas,
+                topBar = {
+                    if (drawsOwnTitle) {
+                        OpenCodeTopBar(
+                            title = {
+                                val reduceMotion = rememberReduceMotion()
+                                val phase = if (titleVisible) MotionPhase.Enter else MotionPhase.Exit
+                                val alpha by animateFloatAsState(if (titleVisible) 1f else 0f, MotionRole.Swap.animation(phase, reduceMotion), label = "settings-title")
+                                Text(
+                                    title,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier
+                                        .graphicsLayer { this.alpha = alpha }
+                                        .then(if (titleVisible) Modifier.semantics { heading() } else Modifier.clearAndSetSemantics {}),
+                                )
+                            },
+                            navigation = back,
+                            actions = actions,
+                            scrollBehavior = scrollBehavior,
+                            containerColor = barColor,
+                        )
+                    } else {
+                        OpenCodeLargeTopBar(
+                            title = title,
+                            scrollBehavior = scrollBehavior,
+                            navigation = back,
+                            actions = actions,
+                            containerColor = barColor,
+                        )
+                    }
+                },
+                bottomBar = bottomBar,
+            ) { padding ->
+                LazyColumn(
+                    state = listState,
+                    contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp),
+                    modifier = Modifier.fillMaxSize(),
+                    overscrollEffect = rememberOverscrollIfContentScrolls(listState),
+                    content = content,
+                )
+            }
         }
     }
 }
@@ -251,6 +263,8 @@ private fun SettingsRootPage(store: SettingsStore) {
     val developerMode by remember { shared(SharedKeys.developerMode).flow }.collectAsState()
     val hideModels by remember { shared(ExperimentalFeature.hideModels.key).flow }.collectAsState()
     val notificationPermission by store.observe { it.notifications.permission }
+    val updates = dependency(AppUpdateClient)
+    val updateState = updates.state
     val returnFocus = rememberSettingsReturnFocus(store, page = null)
     val push = { page: SettingsPage ->
         returnFocus.opened(page)
@@ -297,6 +311,28 @@ private fun SettingsRootPage(store: SettingsStore) {
             }
             settingsSection(key = "whats-new") {
                 SettingsRow(stringResource(R.string.settings_whats_new_title), "sparkles", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.WhatsNew)) { push(SettingsPage.WhatsNew) }
+                if (updates.isEnabled) {
+                    SettingsDivider(inset = true)
+                    val updateValue = when (updateState) {
+                        is AppUpdateState.Available -> stringResource(R.string.settings_updates_value_available, updateState.release.versionName, updateState.release.versionCode.toString())
+                        is AppUpdateState.Downloading -> stringResource(R.string.settings_updates_downloading, (updateState.progress * 100f).roundToInt())
+                        is AppUpdateState.Ready -> stringResource(R.string.settings_updates_value_ready)
+                        else -> null
+                    }
+                    val updateBadge = if (updateState is AppUpdateState.Available || updateState is AppUpdateState.Downloading || updateState is AppUpdateState.Ready) {
+                        stringResource(R.string.settings_updates_badge_new)
+                    } else {
+                        null
+                    }
+                    SettingsRow(
+                        title = stringResource(R.string.settings_updates_title),
+                        symbol = "arrow.down.circle",
+                        tint = SettingsTint.Blue,
+                        value = updateValue,
+                        modifier = returnFocus.on(SettingsPage.Updates),
+                        badge = updateBadge,
+                    ) { push(SettingsPage.Updates) }
+                }
             }
             settingsSection(
                 key = "experimental",

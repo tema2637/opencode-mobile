@@ -55,7 +55,7 @@
     <string name="settings_notifications_level_all">一切</string>
     <string name="settings_notifications_level_attention">僅在需要我處理時</string>
     <string name="settings_notifications_off_footer">在工作階段完成、提出問題或需要權限時收到通知。</string>
-    <string name="settings_notifications_blocked_footer">已在 Android 設定中關閉 OpenCode 的通知。</string>
+    <string name="settings_notifications_blocked_footer">已在 Android 設定中關閉 Kaleido 的通知。</string>
     <string name="settings_notifications_unsupported_footer">此伺服器不支援通知。請更新電腦上的 OpenCode。</string>
     <string name="settings_notifications_open_android_settings">開啟 Android 設定</string>
 
@@ -168,6 +168,54 @@
     <string name="settings_connections_sign_out_title">在所有裝置上登出 %1$s？</string>
     <string name="settings_connections_remove_description">%1$s 將不再於 %2$s 上使用此帳戶。</string>
     <string name="settings_connections_needs_sign_in">需要登入</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">新增自訂提供者</string>
+    <string name="settings_connections_custom_description">新增與 OpenAI 相容的提供者。會儲存到伺服器上的 opencode.json。</string>
+    <string name="settings_connections_custom_loading_config">正在載入設定…</string>
+    <string name="settings_connections_custom_provider_id_label">提供者 ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">顯示名稱</string>
+    <string name="settings_connections_custom_display_name_placeholder">我的提供者</string>
+    <string name="settings_connections_custom_protocol_header">API 協定</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">基礎 URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">模型</string>
+    <string name="settings_connections_custom_model_id_label">模型 ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">模型名稱</string>
+    <string name="settings_connections_custom_model_name_placeholder">選填名稱</string>
+    <string name="settings_connections_custom_remove_model">移除模型</string>
+    <string name="settings_connections_custom_add_model">新增模型</string>
+    <string name="settings_connections_custom_fetch_models">取得可用模型</string>
+    <string name="settings_connections_custom_add_selected">新增已選取 (%1$d)</string>
+    <string name="settings_connections_custom_create">建立提供者</string>
+    <string name="settings_connections_custom_footer">提供者會儲存到 %1$s 上的 opencode.json，並自動重新載入。</string>
+    <string name="settings_connections_custom_badge">自訂</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="other">%1$d 個模型</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">找不到任何模型。</string>
+    <string name="settings_connections_custom_models_required">至少新增一個模型。</string>
+    <string name="settings_connections_custom_model_id_required">請輸入模型 ID。</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s 重複列出。</string>
+    <string name="settings_connections_custom_id_required">請輸入提供者 ID。</string>
+    <string name="settings_connections_custom_id_invalid">請使用小寫字母、數字、句點、連字號和底線，並以字母或數字開頭。</string>
+    <string name="settings_connections_custom_id_exists">此 ID 的提供者已存在。</string>
+    <string name="settings_connections_custom_url_required">請輸入基礎 URL。</string>
+    <string name="settings_connections_custom_url_invalid">請輸入有效的 HTTP 或 HTTPS 基礎 URL。</string>
+    <string name="settings_connections_custom_url_insecure">只有本機或私人網路位址才允許使用一般 HTTP。</string>
+    <string name="settings_connections_custom_key_required">請輸入 API 金鑰。</string>
+    <string name="settings_connections_custom_key_invalid">API 金鑰含有不允許的字元。</string>
+    <string name="settings_connections_custom_edit_provider">編輯提供者</string>
+    <string name="settings_connections_custom_edit_description">編輯這個與 OpenAI 相容的提供者。設定會儲存到伺服器上的 opencode.json。</string>
+    <string name="settings_connections_custom_save_changes">儲存變更</string>
+    <string name="settings_connections_custom_delete">刪除提供者</string>
+    <string name="settings_connections_custom_delete_title">刪除 %1$s？</string>
+    <string name="settings_connections_custom_delete_message">這個提供者會從伺服器上的 opencode.json 移除，其模型也將不再可用。</string>
+    <string name="settings_connections_custom_key_keep_placeholder">留空以保留目前的金鑰</string>
     <!-- Shared values -->
     <string name="settings_value_on">開啟</string>
     <string name="settings_value_off">關閉</string>

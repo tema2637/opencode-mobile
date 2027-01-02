@@ -55,7 +55,7 @@
     <string name="settings_notifications_level_all">Semuanya</string>
     <string name="settings_notifications_level_attention">Hanya apabila perlukan saya</string>
     <string name="settings_notifications_off_footer">Terima notifikasi apabila sesi selesai, bertanya soalan atau memerlukan kebenaran.</string>
-    <string name="settings_notifications_blocked_footer">Notifikasi dimatikan untuk OpenCode dalam tetapan Android.</string>
+    <string name="settings_notifications_blocked_footer">Notifikasi dimatikan untuk Kaleido dalam tetapan Android.</string>
     <string name="settings_notifications_unsupported_footer">Pelayan ini tidak menyokong notifikasi. Kemas kini OpenCode pada komputer anda.</string>
     <string name="settings_notifications_open_android_settings">Buka tetapan Android</string>
 
@@ -168,6 +168,54 @@
     <string name="settings_connections_sign_out_title">Log keluar daripada %1$s di semua tempat?</string>
     <string name="settings_connections_remove_description">%1$s akan berhenti menggunakan akaun ini pada %2$s.</string>
     <string name="settings_connections_needs_sign_in">Perlu log masuk</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Tambah penyedia pilihan sendiri</string>
+    <string name="settings_connections_custom_description">Tambah penyedia yang serasi dengan OpenAI. Ia disimpan ke opencode.json pada pelayan.</string>
+    <string name="settings_connections_custom_loading_config">Memuatkan konfigurasi…</string>
+    <string name="settings_connections_custom_provider_id_label">ID penyedia</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Nama paparan</string>
+    <string name="settings_connections_custom_display_name_placeholder">My Provider</string>
+    <string name="settings_connections_custom_protocol_header">Protokol API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">URL asas</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Model</string>
+    <string name="settings_connections_custom_model_id_label">ID model</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Nama model</string>
+    <string name="settings_connections_custom_model_name_placeholder">Nama pilihan</string>
+    <string name="settings_connections_custom_remove_model">Alih keluar model</string>
+    <string name="settings_connections_custom_add_model">Tambah model</string>
+    <string name="settings_connections_custom_fetch_models">Ambil model tersedia</string>
+    <string name="settings_connections_custom_add_selected">Tambah yang dipilih (%1$d)</string>
+    <string name="settings_connections_custom_create">Cipta penyedia</string>
+    <string name="settings_connections_custom_footer">Penyedia disimpan ke opencode.json pada %1$s dan dimuatkan semula secara automatik.</string>
+    <string name="settings_connections_custom_badge">Pilihan sendiri</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="other">%1$d model</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Tiada model ditemui.</string>
+    <string name="settings_connections_custom_models_required">Tambah sekurang-kurangnya satu model.</string>
+    <string name="settings_connections_custom_model_id_required">Masukkan ID model.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s disenaraikan dua kali.</string>
+    <string name="settings_connections_custom_id_required">Masukkan ID penyedia.</string>
+    <string name="settings_connections_custom_id_invalid">Gunakan huruf kecil, nombor, titik, sempang dan garis bawah, bermula dengan huruf atau nombor.</string>
+    <string name="settings_connections_custom_id_exists">Penyedia dengan ID ini sudah wujud.</string>
+    <string name="settings_connections_custom_url_required">Masukkan URL asas.</string>
+    <string name="settings_connections_custom_url_invalid">Masukkan URL asas HTTP atau HTTPS yang sah.</string>
+    <string name="settings_connections_custom_url_insecure">HTTP biasa hanya dibenarkan untuk alamat setempat atau rangkaian persendirian.</string>
+    <string name="settings_connections_custom_key_required">Masukkan kunci API.</string>
+    <string name="settings_connections_custom_key_invalid">Kunci API mengandungi aksara yang tidak dibenarkan.</string>
+    <string name="settings_connections_custom_edit_provider">Sunting penyedia</string>
+    <string name="settings_connections_custom_edit_description">Sunting penyedia yang kompatibel dengan OpenAI ini. Disimpan dalam opencode.json di pelayan.</string>
+    <string name="settings_connections_custom_save_changes">Simpan perubahan</string>
+    <string name="settings_connections_custom_delete">Alih keluar penyedia</string>
+    <string name="settings_connections_custom_delete_title">Alih keluar %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Penyedia akan dihapus daripada opencode.json di pelayan dan modelnya tidak lagi tersedia.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Tinggalkan kosong untuk mempertahankan kunci semasa</string>
     <!-- Shared values -->
     <string name="settings_value_on">Dihidupkan</string>
     <string name="settings_value_off">Dimatikan</string>

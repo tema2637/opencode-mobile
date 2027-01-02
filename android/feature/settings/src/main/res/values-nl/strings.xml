@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Alles</string>
     <string name="settings_notifications_level_attention">Alleen als ik nodig ben</string>
     <string name="settings_notifications_off_footer">Ontvang een melding als een sessie klaar is, een vraag stelt of toestemming nodig heeft.</string>
-    <string name="settings_notifications_blocked_footer">Meldingen voor OpenCode staan uit in de Android-instellingen.</string>
+    <string name="settings_notifications_blocked_footer">Meldingen voor Kaleido staan uit in de Android-instellingen.</string>
     <string name="settings_notifications_unsupported_footer">Deze server ondersteunt geen meldingen. Werk OpenCode bij op je computer.</string>
     <string name="settings_notifications_open_android_settings">Android-instellingen openen</string>
 
@@ -171,6 +171,55 @@
     <string name="settings_connections_sign_out_title">Overal afmelden bij %1$s?</string>
     <string name="settings_connections_remove_description">%1$s gebruikt dit account niet meer op %2$s.</string>
     <string name="settings_connections_needs_sign_in">Aanmelden nodig</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Aangepaste aanbieder toevoegen</string>
+    <string name="settings_connections_custom_description">Voeg een OpenAI-compatibele aanbieder toe. Deze wordt opgeslagen in opencode.json op de server.</string>
+    <string name="settings_connections_custom_loading_config">Configuratie laden…</string>
+    <string name="settings_connections_custom_provider_id_label">Aanbieder-ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Weergavenaam</string>
+    <string name="settings_connections_custom_display_name_placeholder">Mijn aanbieder</string>
+    <string name="settings_connections_custom_protocol_header">API-protocol</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Basis-URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modellen</string>
+    <string name="settings_connections_custom_model_id_label">Model-ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Modelnaam</string>
+    <string name="settings_connections_custom_model_name_placeholder">Optionele naam</string>
+    <string name="settings_connections_custom_remove_model">Model verwijderen</string>
+    <string name="settings_connections_custom_add_model">Model toevoegen</string>
+    <string name="settings_connections_custom_fetch_models">Beschikbare modellen ophalen</string>
+    <string name="settings_connections_custom_add_selected">Geselecteerde toevoegen (%1$d)</string>
+    <string name="settings_connections_custom_create">Aanbieder aanmaken</string>
+    <string name="settings_connections_custom_footer">De aanbieder wordt opgeslagen in opencode.json op %1$s en automatisch opnieuw geladen.</string>
+    <string name="settings_connections_custom_badge">Aangepast</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="other">%1$d modellen</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Geen modellen gevonden.</string>
+    <string name="settings_connections_custom_models_required">Voeg minstens één model toe.</string>
+    <string name="settings_connections_custom_model_id_required">Voer een model-ID in.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s staat er twee keer in.</string>
+    <string name="settings_connections_custom_id_required">Voer een aanbieder-ID in.</string>
+    <string name="settings_connections_custom_id_invalid">Gebruik kleine letters, cijfers, punten, streepjes en underscores, beginnend met een letter of cijfer.</string>
+    <string name="settings_connections_custom_id_exists">Er bestaat al een aanbieder met deze ID.</string>
+    <string name="settings_connections_custom_url_required">Voer een basis-URL in.</string>
+    <string name="settings_connections_custom_url_invalid">Voer een geldige HTTP- of HTTPS-basis-URL in.</string>
+    <string name="settings_connections_custom_url_insecure">Gewone HTTP is alleen toegestaan voor lokale of privénetwerkadressen.</string>
+    <string name="settings_connections_custom_key_required">Voer een API-sleutel in.</string>
+    <string name="settings_connections_custom_key_invalid">De API-sleutel bevat tekens die niet zijn toegestaan.</string>
+    <string name="settings_connections_custom_edit_provider">Aanbieder bewerken</string>
+    <string name="settings_connections_custom_edit_description">Bewerk deze provider die compatibel is met OpenAI. Het wordt opgeslagen in opencode.json op de server.</string>
+    <string name="settings_connections_custom_save_changes">Wijzigingen opslaan</string>
+    <string name="settings_connections_custom_delete">Aanbieder verwijderen</string>
+    <string name="settings_connections_custom_delete_title">%1$s verwijderen?</string>
+    <string name="settings_connections_custom_delete_message">De aanbieder wordt verwijderd uit opencode.json op de server en de modellen ervan zijn niet langer beschikbaar.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Laat leeg om de huidige sleutel te behouden</string>
     <!-- Shared values -->
     <string name="settings_value_on">Aan</string>
     <string name="settings_value_off">Uit</string>

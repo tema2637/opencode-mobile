@@ -148,12 +148,13 @@ fun MarkdownBand(
     val layoutDirection = LocalLayoutDirection.current
     val hairline = with(LocalDensity.current) { 1f.toDp() }
     Column(modifier.then(bandModifier)) {
-        val shape = RoundedCornerShape(TranscriptBandStyle.cornerRadius)
+        val tokens = OpenCodeTheme.style
+        val shape = if (tokens.style.hasBackdrop) tokens.controlShape else RoundedCornerShape(TranscriptBandStyle.cornerRadius)
         Box(
             width
                 .clip(shape)
                 .background(TranscriptBandStyle.fill(colors))
-                .border(hairline, colors.border, shape)
+                .border(hairline, tokens.borderBrush, shape)
                 .drawerPanHorizontalScroller(scroll)
                 .scrollable(
                     scroll,

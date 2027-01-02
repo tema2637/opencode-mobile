@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kaleido brand tile: the silk-ribbon K over the deep navy glow, matching the launcher icon and
+     the landing favicon. Rounded tile, prismatic arms. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group>
+        <clip-path android:pathData="M24,0 H84 A24,24 0 0 1 108,24 V84 A24,24 0 0 1 84,108 H24 A24,24 0 0 1 0,84 V24 A24,24 0 0 1 24,0 Z" />
+        <path android:pathData="M24,0 H84 A24,24 0 0 1 108,24 V84 A24,24 0 0 1 84,108 H24 A24,24 0 0 1 0,84 V24 A24,24 0 0 1 24,0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="41.04"
+                    android:centerY="32.4"
+                    android:gradientRadius="91.8">
+                    <item android:color="#FF181A2C" android:offset="0" />
+                    <item android:color="#FF0C0C15" android:offset="0.55" />
+                    <item android:color="#FF060609" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M-12,30 a46,46 0 1 0 92,0 a46,46 0 1 0 -92,0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="34"
+                    android:centerY="30"
+                    android:gradientRadius="46">
+                    <item android:color="#5757E6FF" android:offset="0" />
+                    <item android:color="#0057E6FF" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M36,80 a42,42 0 1 0 84,0 a42,42 0 1 0 -84,0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="78"
+                    android:centerY="80"
+                    android:gradientRadius="42">
+                    <item android:color="#4DFF5FD2" android:offset="0" />
+                    <item android:color="#00FF5FD2" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M37.8,33 L37.8,75"
+            android:strokeWidth="9.4"
+            android:strokeLineCap="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="37.8"
+                    android:startY="31"
+                    android:endX="37.8"
+                    android:endY="77">
+                    <item android:color="#FFFFFFFF" android:offset="0" />
+                    <item android:color="#FFD3D7F4" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M38.8,55.2 L71,32.2"
+            android:strokeWidth="8.6"
+            android:strokeLineCap="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="71"
+                    android:startY="32"
+                    android:endX="38"
+                    android:endY="56">
+                    <item android:color="#FF6FF3FF" android:offset="0" />
+                    <item android:color="#FF8E8CFF" android:offset="0.5" />
+                    <item android:color="#FFFF7AD9" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M38.8,54.6 L71.8,75.8"
+            android:strokeWidth="8.6"
+            android:strokeLineCap="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="38.8"
+                    android:startY="54.6"
+                    android:endX="72"
+                    android:endY="76.5">
+                    <item android:color="#FFFF7AD9" android:offset="0" />
+                    <item android:color="#FFFFB86B" android:offset="0.5" />
+                    <item android:color="#FFC8FF7A" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

@@ -74,7 +74,7 @@
     <string name="server_error_archiving_unsupported">Ce serveur ne prend pas en charge l’archivage. Mettez à jour OpenCode sur votre ordinateur.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode n’a pas l’autorisation d’accéder aux appareils de votre réseau local. Activez « Appareils à proximité » pour OpenCode dans les paramètres, puis réessayez.</string>
+    <string name="server_local_network_denied">Kaleido n’a pas l’autorisation d’accéder aux appareils de votre réseau local. Activez « Appareils à proximité » pour Kaleido dans les paramètres, puis réessayez.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Session sans titre</string>
@@ -121,6 +121,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ce code de couplage a expiré ou a déjà été utilisé. Les liens de couplage ne fonctionnent qu’une fois et expirent vite : les aperçus de liens dans Messages ou Slack peuvent les consommer. Obtenez un nouveau code depuis Paramètres › Couplage dans OpenCode Desktop ou exécutez `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Impossible d’effectuer le couplage, car ce serveur ne prend pas en charge les liens d’appairage. Mettez à jour OpenCode Desktop ou CLI sur votre ordinateur, ou ajoutez le serveur manuellement.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Ce serveur ne prend pas en charge les fournisseurs personnalisés.</string>
+    <string name="server_error_provider_config_invalid">Impossible de lire le fichier opencode.json du serveur.</string>
+    <string name="server_error_provider_exists">Un fournisseur avec cet ID existe déjà.</string>
+    <string name="server_error_provider_models_invalid">Le fournisseur a renvoyé les modèles dans un format inattendu.</string>
+    <string name="server_error_provider_models_unauthorized">Le fournisseur a refusé la clé API.</string>
+    <string name="server_error_insecure_url">HTTP simple n’est pas autorisé pour cette adresse.</string>
+    <string name="server_error_provider_missing">Ce fournisseur n\'est plus dans opencode.json.</string>
+    <string name="server_error_provider_key_missing">Ce fournisseur n\'a pas de clé API enregistrée. Saisissez-en une pour continuer.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Entrez une URL de serveur HTTP ou HTTPS valide.</string>

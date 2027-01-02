@@ -57,7 +57,7 @@
     <string name="settings_notifications_level_all">Tot</string>
     <string name="settings_notifications_level_attention">Només quan em necessiti</string>
     <string name="settings_notifications_off_footer">Rep una notificació quan una sessió acabi, faci una pregunta o necessiti permís.</string>
-    <string name="settings_notifications_blocked_footer">Les notificacions d\'OpenCode estan desactivades a la configuració d\'Android.</string>
+    <string name="settings_notifications_blocked_footer">Les notificacions d\'Kaleido estan desactivades a la configuració d\'Android.</string>
     <string name="settings_notifications_unsupported_footer">Aquest servidor no admet notificacions. Actualitza OpenCode al teu ordinador.</string>
     <string name="settings_notifications_open_android_settings">Obre la configuració d\'Android</string>
 
@@ -174,6 +174,56 @@
     <string name="settings_connections_sign_out_title">Vols tancar la sessió de %1$s a tot arreu?</string>
     <string name="settings_connections_remove_description">%1$s deixarà de fer servir aquest compte a %2$s.</string>
     <string name="settings_connections_needs_sign_in">Cal iniciar la sessió</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Afegeix un proveïdor personalitzat</string>
+    <string name="settings_connections_custom_description">Afegeix un proveïdor compatible amb OpenAI. Es desa a opencode.json del servidor.</string>
+    <string name="settings_connections_custom_loading_config">Carregant la configuració…</string>
+    <string name="settings_connections_custom_provider_id_label">ID del proveïdor</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Nom visible</string>
+    <string name="settings_connections_custom_display_name_placeholder">El meu proveïdor</string>
+    <string name="settings_connections_custom_protocol_header">Protocol de l\'API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">URL base</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Models</string>
+    <string name="settings_connections_custom_model_id_label">ID del model</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Nom del model</string>
+    <string name="settings_connections_custom_model_name_placeholder">Nom opcional</string>
+    <string name="settings_connections_custom_remove_model">Elimina el model</string>
+    <string name="settings_connections_custom_add_model">Afegeix un model</string>
+    <string name="settings_connections_custom_fetch_models">Obtén els models disponibles</string>
+    <string name="settings_connections_custom_add_selected">Afegeix els seleccionats (%1$d)</string>
+    <string name="settings_connections_custom_create">Crea el proveïdor</string>
+    <string name="settings_connections_custom_footer">El proveïdor es desa a opencode.json a %1$s i es torna a carregar automàticament.</string>
+    <string name="settings_connections_custom_badge">Personalitzat</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="many">%1$d models</item>
+        <item quantity="other">%1$d models</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">No s\'ha trobat cap model.</string>
+    <string name="settings_connections_custom_models_required">Afegeix com a mínim un model.</string>
+    <string name="settings_connections_custom_model_id_required">Introdueix un ID de model.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s apareix dos cops.</string>
+    <string name="settings_connections_custom_id_required">Introdueix un ID de proveïdor.</string>
+    <string name="settings_connections_custom_id_invalid">Fes servir lletres minúscules, números, punts, guions i guions baixos, començant per una lletra o un número.</string>
+    <string name="settings_connections_custom_id_exists">Ja existeix un proveïdor amb aquest ID.</string>
+    <string name="settings_connections_custom_url_required">Introdueix una URL base.</string>
+    <string name="settings_connections_custom_url_invalid">Introdueix una URL base HTTP o HTTPS vàlida.</string>
+    <string name="settings_connections_custom_url_insecure">L\'HTTP sense xifrar només es permet per a adreces locals o de xarxa privada.</string>
+    <string name="settings_connections_custom_key_required">Introdueix una tecla API.</string>
+    <string name="settings_connections_custom_key_invalid">La tecla API conté caràcters que no es permeten.</string>
+    <string name="settings_connections_custom_edit_provider">Edita el proveïdor</string>
+    <string name="settings_connections_custom_edit_description">Edita aquest proveïdor compatible amb OpenAI. Es desa a opencode.json al servidor.</string>
+    <string name="settings_connections_custom_save_changes">Desa els canvis</string>
+    <string name="settings_connections_custom_delete">Suprimeix el proveïdor</string>
+    <string name="settings_connections_custom_delete_title">Vols suprimir %1$s?</string>
+    <string name="settings_connections_custom_delete_message">El proveïdor s\'elimina d\'opencode.json al servidor i els seus models ja no estan disponibles.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Deixa-ho en blanc per mantenir la tecla actual</string>
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>
     <string name="settings_value_off">Desactivat</string>

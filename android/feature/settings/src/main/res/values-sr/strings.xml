@@ -57,7 +57,7 @@
     <string name="settings_notifications_level_all">Све</string>
     <string name="settings_notifications_level_attention">Само кад захтева пажњу</string>
     <string name="settings_notifications_off_footer">Добијајте обавештење кад се сесија заврши, постави питање или тражи дозволу.</string>
-    <string name="settings_notifications_blocked_footer">Обавештења за OpenCode су искључена у Android подешавањима.</string>
+    <string name="settings_notifications_blocked_footer">Обавештења за Kaleido су искључена у Android подешавањима.</string>
     <string name="settings_notifications_unsupported_footer">Овај сервер не подржава обавештења. Ажурирајте OpenCode на свом рачунару.</string>
     <string name="settings_notifications_open_android_settings">Отвори Android подешавања</string>
 
@@ -174,6 +174,56 @@
     <string name="settings_connections_sign_out_title">Одјавити се са %1$s свуда?</string>
     <string name="settings_connections_remove_description">%1$s престаје да користи овај налог на %2$s.</string>
     <string name="settings_connections_needs_sign_in">Потребна пријава</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Додај прилагођеног добављача</string>
+    <string name="settings_connections_custom_description">Додајте добављача компатибилног са OpenAI. Чува се у opencode.json на серверу.</string>
+    <string name="settings_connections_custom_loading_config">Учитавање конфигурације…</string>
+    <string name="settings_connections_custom_provider_id_label">ID добављача</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Приказано име</string>
+    <string name="settings_connections_custom_display_name_placeholder">Мој добављач</string>
+    <string name="settings_connections_custom_protocol_header">API протокол</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Основна URL адреса</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Модели</string>
+    <string name="settings_connections_custom_model_id_label">ID модела</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Назив модела</string>
+    <string name="settings_connections_custom_model_name_placeholder">Опционо име</string>
+    <string name="settings_connections_custom_remove_model">Уклони модел</string>
+    <string name="settings_connections_custom_add_model">Додај модел</string>
+    <string name="settings_connections_custom_fetch_models">Преузми доступне моделе</string>
+    <string name="settings_connections_custom_add_selected">Додај изабране (%1$d)</string>
+    <string name="settings_connections_custom_create">Направи добављача</string>
+    <string name="settings_connections_custom_footer">Добављач се чува у opencode.json на %1$s и аутоматски се учитава поново.</string>
+    <string name="settings_connections_custom_badge">Прилагођен</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d модел</item>
+        <item quantity="few">%1$d модела</item>
+        <item quantity="other">%1$d модела</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Није пронађен ниједан модел.</string>
+    <string name="settings_connections_custom_models_required">Додајте барем један модел.</string>
+    <string name="settings_connections_custom_model_id_required">Унесите ID модела.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s је наведен два пута.</string>
+    <string name="settings_connections_custom_id_required">Унесите ID добављача.</string>
+    <string name="settings_connections_custom_id_invalid">Користите мала слова, бројеве, тачке, цртице и доње црте, почињући словом или бројем.</string>
+    <string name="settings_connections_custom_id_exists">Добављач са овим ID-јем већ постоји.</string>
+    <string name="settings_connections_custom_url_required">Унесите основну URL адресу.</string>
+    <string name="settings_connections_custom_url_invalid">Унесите исправну HTTP или HTTPS основну URL адресу.</string>
+    <string name="settings_connections_custom_url_insecure">Обичан HTTP је дозвољен само за локалне или приватне мрежне адресе.</string>
+    <string name="settings_connections_custom_key_required">Унесите API кључ.</string>
+    <string name="settings_connections_custom_key_invalid">API кључ садржи знакове који нису дозвољени.</string>
+    <string name="settings_connections_custom_edit_provider">Уреди добављача</string>
+    <string name="settings_connections_custom_edit_description">Уредите овог добављача компатибилног са OpenAI. Чува се у opencode.json на серверу.</string>
+    <string name="settings_connections_custom_save_changes">Сачувај измене</string>
+    <string name="settings_connections_custom_delete">Избриши добављача</string>
+    <string name="settings_connections_custom_delete_title">Избрисати %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Добављач се уклања из opencode.json на серверу и његови модели више нису доступни.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Оставите празно да задржите тренутни кључ</string>
     <!-- Shared values -->
     <string name="settings_value_on">Укључено</string>
     <string name="settings_value_off">Искључено</string>

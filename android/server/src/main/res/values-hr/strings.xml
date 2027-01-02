@@ -74,7 +74,7 @@
     <string name="server_error_archiving_unsupported">Ovaj poslužitelj ne podržava arhiviranje. Ažurirajte OpenCode na svom računalu.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nema dopuštenje za pristup uređajima na lokalnoj mreži. U postavkama uključite dopuštenje Uređaji u blizini za OpenCode pa pokušajte ponovno.</string>
+    <string name="server_local_network_denied">Kaleido nema dopuštenje za pristup uređajima na lokalnoj mreži. U postavkama uključite dopuštenje Uređaji u blizini za Kaleido pa pokušajte ponovno.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesija bez naslova</string>
@@ -121,6 +121,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ovaj kod za uparivanje istekao je ili je već iskorišten. Poveznice za uparivanje vrijede samo jednom i brzo istječu – pregledi poveznica u Porukama ili Slacku mogu ih potrošiti. Dohvatite novi kod pod Postavke › Uparivanje u aplikaciji OpenCode Desktop ili pokrenite `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Nije moguće upariti jer ovaj poslužitelj ne podržava poveznice za uparivanje. Ažurirajte OpenCode Desktop ili CLI na svom računalu ili ručno unesite poslužitelj.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Ovaj poslužitelj ne podržava prilagođene pružatelje usluga.</string>
+    <string name="server_error_provider_config_invalid">Nije bilo moguće pročitati opencode.json na poslužitelju.</string>
+    <string name="server_error_provider_exists">Pružatelj usluga s tim ID-om već postoji.</string>
+    <string name="server_error_provider_models_invalid">Pružatelj usluga vratio je modele u neočekivanom formatu.</string>
+    <string name="server_error_provider_models_unauthorized">Pružatelj usluga odbio je ključ API.</string>
+    <string name="server_error_insecure_url">Obični HTTP nije dopušten za ovu adresu.</string>
+    <string name="server_error_provider_missing">Ovaj pružatelj usluga više nije u opencode.json.</string>
+    <string name="server_error_provider_key_missing">Ovaj pružatelj usluga nema spremljeni ključ API. Unesite ga da nastavite.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Unesite valjani HTTP ili HTTPS URL poslužitelja.</string>

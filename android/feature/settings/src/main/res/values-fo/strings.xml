@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Alt</string>
     <string name="settings_notifications_level_attention">Bert tá ið brúk er fyri mær</string>
     <string name="settings_notifications_off_footer">Fá eina fráboðan, tá ið ein seta endar, setir ein spurning ella krevur loyvi.</string>
-    <string name="settings_notifications_blocked_footer">Fráboðanir eru sløktar fyri OpenCode í Android-innstillingunum.</string>
+    <string name="settings_notifications_blocked_footer">Fráboðanir eru sløktar fyri Kaleido í Android-innstillingunum.</string>
     <string name="settings_notifications_unsupported_footer">Hesin ambætarin stuðlar ikki fráboðanum. Dagfør OpenCode á tíni teldu.</string>
     <string name="settings_notifications_open_android_settings">Opna Android-innstillingar</string>
 
@@ -171,6 +171,55 @@
     <string name="settings_connections_sign_out_title">Rita út av %1$s allastaðni?</string>
     <string name="settings_connections_remove_description">%1$s gevst at brúka hesa kontuna á %2$s.</string>
     <string name="settings_connections_needs_sign_in">Krevur innritan</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Legg egnan veitara afturat</string>
+    <string name="settings_connections_custom_description">Legg ein veitara afturat, sum er OpenAI-sambert. Hann verður goymdur í opencode.json á ambætaranum.</string>
+    <string name="settings_connections_custom_loading_config">Heintar uppsetning…</string>
+    <string name="settings_connections_custom_provider_id_label">Veitara-ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Vísingarnavn</string>
+    <string name="settings_connections_custom_display_name_placeholder">Mín veitari</string>
+    <string name="settings_connections_custom_protocol_header">API-protokoll</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Grund-URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Fyrimyndir</string>
+    <string name="settings_connections_custom_model_id_label">Modell-ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Modellnavn</string>
+    <string name="settings_connections_custom_model_name_placeholder">Valfrítt navn</string>
+    <string name="settings_connections_custom_remove_model">Tak modell burtur</string>
+    <string name="settings_connections_custom_add_model">Legg modell afturat</string>
+    <string name="settings_connections_custom_fetch_models">Heinta tøkar fyrimyndir</string>
+    <string name="settings_connections_custom_add_selected">Legg valdar afturat (%1$d)</string>
+    <string name="settings_connections_custom_create">Stovna veitara</string>
+    <string name="settings_connections_custom_footer">Veitarin verður goymdur í opencode.json á %1$s og verður sjálvvirkandi innlisin aftur.</string>
+    <string name="settings_connections_custom_badge">Egin</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d modell</item>
+        <item quantity="other">%1$d modell</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Ongar fyrimyndir vórðu funnar.</string>
+    <string name="settings_connections_custom_models_required">Legg í minsta lagi ein modell afturat.</string>
+    <string name="settings_connections_custom_model_id_required">Skriva eitt modell-ID.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s stendur uppført tvær ferðir.</string>
+    <string name="settings_connections_custom_id_required">Skriva eitt veitara-ID.</string>
+    <string name="settings_connections_custom_id_invalid">Brúka smá bókstavir, tøl, punkt, strik og undirstrik, og byrja við einum bókstavi ella tali.</string>
+    <string name="settings_connections_custom_id_exists">Ein veitari við hesum ID finst longu.</string>
+    <string name="settings_connections_custom_url_required">Skriva eina grund-URL.</string>
+    <string name="settings_connections_custom_url_invalid">Skriva eina gilda HTTP- ella HTTPS-grund-URL.</string>
+    <string name="settings_connections_custom_url_insecure">HTTP uttan kryptering er bert loyvt fyri lokalar ella privatar netadressur.</string>
+    <string name="settings_connections_custom_key_required">Skriva ein API lykil.</string>
+    <string name="settings_connections_custom_key_invalid">API lykilin hevur tekn, sum ikki eru loyvd.</string>
+    <string name="settings_connections_custom_edit_provider">Rætta veitara</string>
+    <string name="settings_connections_custom_edit_description">Rætta henda OpenAI-samsvarandi veitara. Hann verður goymdur í opencode.json á ambætaranum.</string>
+    <string name="settings_connections_custom_save_changes">Goym broytingar</string>
+    <string name="settings_connections_custom_delete">Strika veitara</string>
+    <string name="settings_connections_custom_delete_title">Strika %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Veitarin verður fjernaður úr opencode.json á ambætaranum, og modellini hjá honum eru ikki longur tøk.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Lat tómt fyri at varðveita núverandi lykil</string>
     <!-- Shared values -->
     <string name="settings_value_on">Tendrað</string>
     <string name="settings_value_off">Sløkt</string>

@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Всичко</string>
     <string name="settings_notifications_level_attention">Само когато се нуждае от мен</string>
     <string name="settings_notifications_off_footer">Получавайте известие, когато сесия завърши, зададе въпрос или изисква разрешение.</string>
-    <string name="settings_notifications_blocked_footer">Известията за OpenCode са изключени в настройките на Android.</string>
+    <string name="settings_notifications_blocked_footer">Известията за Kaleido са изключени в настройките на Android.</string>
     <string name="settings_notifications_unsupported_footer">Този сървър не поддържа известия. Актуализирайте OpenCode на компютъра си.</string>
     <string name="settings_notifications_open_android_settings">Отворете настройките на Android</string>
 
@@ -171,6 +171,55 @@
     <string name="settings_connections_sign_out_title">Изход от %1$s навсякъде?</string>
     <string name="settings_connections_remove_description">%1$s ще спре да използва този акаунт на %2$s.</string>
     <string name="settings_connections_needs_sign_in">Изисква вход</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Добавяне на потребителски доставчик</string>
+    <string name="settings_connections_custom_description">Добавете доставчик, съвместим с OpenAI. Запазва се в opencode.json на сървъра.</string>
+    <string name="settings_connections_custom_loading_config">Зареждане на конфигурацията…</string>
+    <string name="settings_connections_custom_provider_id_label">ID на доставчика</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Показвано име</string>
+    <string name="settings_connections_custom_display_name_placeholder">Моят доставчик</string>
+    <string name="settings_connections_custom_protocol_header">API протокол</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Базов URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Модели</string>
+    <string name="settings_connections_custom_model_id_label">ID на модела</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Име на модела</string>
+    <string name="settings_connections_custom_model_name_placeholder">Име по избор</string>
+    <string name="settings_connections_custom_remove_model">Премахване на модел</string>
+    <string name="settings_connections_custom_add_model">Добавяне на модел</string>
+    <string name="settings_connections_custom_fetch_models">Извличане на наличните модели</string>
+    <string name="settings_connections_custom_add_selected">Добавяне на избраните (%1$d)</string>
+    <string name="settings_connections_custom_create">Създаване на доставчик</string>
+    <string name="settings_connections_custom_footer">Доставчикът се запазва в opencode.json на %1$s и се презарежда автоматично.</string>
+    <string name="settings_connections_custom_badge">Потребителски</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d модел</item>
+        <item quantity="other">%1$d модела</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Не са намерени модели.</string>
+    <string name="settings_connections_custom_models_required">Добавете поне един модел.</string>
+    <string name="settings_connections_custom_model_id_required">Въведете ID на модела.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s е посочен два пъти.</string>
+    <string name="settings_connections_custom_id_required">Въведете ID на доставчика.</string>
+    <string name="settings_connections_custom_id_invalid">Използвайте малки латински букви, цифри, точки, тирета и долни черти, като започвате с буква или цифра.</string>
+    <string name="settings_connections_custom_id_exists">Вече има доставчик с това ID.</string>
+    <string name="settings_connections_custom_url_required">Въведете базов URL.</string>
+    <string name="settings_connections_custom_url_invalid">Въведете валиден базов URL с HTTP или HTTPS.</string>
+    <string name="settings_connections_custom_url_insecure">Обикновеният HTTP е разрешен само за локални или частни мрежови адреси.</string>
+    <string name="settings_connections_custom_key_required">Въведете API ключ.</string>
+    <string name="settings_connections_custom_key_invalid">API ключът съдържа непозволени знаци.</string>
+    <string name="settings_connections_custom_edit_provider">Редактиране на доставчика</string>
+    <string name="settings_connections_custom_edit_description">Редактирайте този доставчик, съвместим с OpenAI. Записва се в opencode.json на сървъра.</string>
+    <string name="settings_connections_custom_save_changes">Запазване на промените</string>
+    <string name="settings_connections_custom_delete">Изтриване на доставчика</string>
+    <string name="settings_connections_custom_delete_title">Да се изтрие ли %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Доставчикът се премахва от opencode.json на сървъра и моделите му вече не са достъпни.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Оставете празно, за да запазите текущия ключ</string>
     <!-- Shared values -->
     <string name="settings_value_on">Включено</string>
     <string name="settings_value_off">Изключено</string>

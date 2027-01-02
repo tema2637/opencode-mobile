@@ -60,10 +60,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Pasangkan dengan %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode akan mencoba %1$s dan beralih ke alamat pertama yang merespons.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode akan dipasangkan dengan %1$s lalu beralih ke sana.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode akan mencoba %1$s dan %2$s lalu beralih ke alamat pertama yang merespons.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode akan mencoba %1$s, dan %2$s lalu beralih ke alamat pertama yang merespons.</string>
+    <string name="app_pairing_confirm_try_one">Kaleido akan mencoba %1$s dan beralih ke alamat pertama yang merespons.</string>
+    <string name="app_pairing_confirm_pair_one">Kaleido akan dipasangkan dengan %1$s lalu beralih ke sana.</string>
+    <string name="app_pairing_confirm_try_two">Kaleido akan mencoba %1$s dan %2$s lalu beralih ke alamat pertama yang merespons.</string>
+    <string name="app_pairing_confirm_try_many">Kaleido akan mencoba %1$s, dan %2$s lalu beralih ke alamat pertama yang merespons.</string>
     <string name="app_pairing_confirm_replaces">%1$s Kredensial tersimpan untuk %2$s mungkin akan diganti.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->

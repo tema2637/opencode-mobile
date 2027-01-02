@@ -60,10 +60,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">جفت‌سازی با %1$s؟</string>
-    <string name="app_pairing_confirm_try_one">OpenCode اتصال به %1$s را امتحان می‌کند و به اولین آدرسی که پاسخ دهد منتقل می‌شود.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode با %1$s جفت‌سازی می‌کند و به آن منتقل می‌شود.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode اتصال به %1$s و %2$s را امتحان می‌کند و به اولین موردی که پاسخ دهد منتقل می‌شود.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode اتصال به %1$s، و %2$s را امتحان می‌کند و به اولین موردی که پاسخ دهد منتقل می‌شود.</string>
+    <string name="app_pairing_confirm_try_one">Kaleido اتصال به %1$s را امتحان می‌کند و به اولین آدرسی که پاسخ دهد منتقل می‌شود.</string>
+    <string name="app_pairing_confirm_pair_one">Kaleido با %1$s جفت‌سازی می‌کند و به آن منتقل می‌شود.</string>
+    <string name="app_pairing_confirm_try_two">Kaleido اتصال به %1$s و %2$s را امتحان می‌کند و به اولین موردی که پاسخ دهد منتقل می‌شود.</string>
+    <string name="app_pairing_confirm_try_many">Kaleido اتصال به %1$s، و %2$s را امتحان می‌کند و به اولین موردی که پاسخ دهد منتقل می‌شود.</string>
     <string name="app_pairing_confirm_replaces">%1$s ممکن است اطلاعات ورود ذخیره‌شده برای %2$s جایگزین شود.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->

@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Allt</string>
     <string name="settings_notifications_level_attention">Aðeins þegar mín er þörf</string>
     <string name="settings_notifications_off_footer">Fáðu tilkynningu þegar setu lýkur, hún spyr spurningar eða þarf heimild.</string>
-    <string name="settings_notifications_blocked_footer">Slökkt er á tilkynningum fyrir OpenCode í stillingum Android.</string>
+    <string name="settings_notifications_blocked_footer">Slökkt er á tilkynningum fyrir Kaleido í stillingum Android.</string>
     <string name="settings_notifications_unsupported_footer">Þessi netþjónn styður ekki tilkynningar. Uppfærðu OpenCode á tölvunni þinni.</string>
     <string name="settings_notifications_open_android_settings">Opna Android-stillingar</string>
 
@@ -171,6 +171,55 @@
     <string name="settings_connections_sign_out_title">Skrá út af %1$s alls staðar?</string>
     <string name="settings_connections_remove_description">%1$s hættir að nota þennan reikning á %2$s.</string>
     <string name="settings_connections_needs_sign_in">Þarf innskráningu</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Bæta við sérsniðnum þjónustuveitanda</string>
+    <string name="settings_connections_custom_description">Bættu við þjónustuveitanda sem er samhæfður OpenAI. Honum er vistað í opencode.json á netþjóninum.</string>
+    <string name="settings_connections_custom_loading_config">Hleður stillingum…</string>
+    <string name="settings_connections_custom_provider_id_label">Auðkenni þjónustuveitanda</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Birtingarnafn</string>
+    <string name="settings_connections_custom_display_name_placeholder">Þjónustuveitandinn minn</string>
+    <string name="settings_connections_custom_protocol_header">API-samskiptareglur</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Grunn-URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Fyrirmyndir</string>
+    <string name="settings_connections_custom_model_id_label">Auðkenni líkans</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Nafn líkans</string>
+    <string name="settings_connections_custom_model_name_placeholder">Valfrjálst nafn</string>
+    <string name="settings_connections_custom_remove_model">Fjarlægja líkan</string>
+    <string name="settings_connections_custom_add_model">Bæta við líkani</string>
+    <string name="settings_connections_custom_fetch_models">Sækja fáanlegar fyrirmyndir</string>
+    <string name="settings_connections_custom_add_selected">Bæta við völdum (%1$d)</string>
+    <string name="settings_connections_custom_create">Búa til þjónustuveitanda</string>
+    <string name="settings_connections_custom_footer">Þjónustuveitandanum er vistað í opencode.json á %1$s og honum er endurhlaðið sjálfkrafa.</string>
+    <string name="settings_connections_custom_badge">Sérsniðið</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d líkan</item>
+        <item quantity="other">%1$d líkön</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Engar fyrirmyndir fundust.</string>
+    <string name="settings_connections_custom_models_required">Bættu við að minnsta kosti einu líkani.</string>
+    <string name="settings_connections_custom_model_id_required">Sláðu inn auðkenni líkans.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s kemur tvisvar fyrir.</string>
+    <string name="settings_connections_custom_id_required">Sláðu inn auðkenni þjónustuveitanda.</string>
+    <string name="settings_connections_custom_id_invalid">Notaðu lágstafi, tölur, punkta, bandstrik og undirstrik, og byrjaðu á bókstaf eða tölu.</string>
+    <string name="settings_connections_custom_id_exists">Þjónustuveitandi með þetta auðkenni er þegar til.</string>
+    <string name="settings_connections_custom_url_required">Sláðu inn grunn-URL.</string>
+    <string name="settings_connections_custom_url_invalid">Sláðu inn gilt HTTP- eða HTTPS-grunn-URL.</string>
+    <string name="settings_connections_custom_url_insecure">Aðeins má nota HTTP án dulkóðunar fyrir staðbundin eða einkanetföng.</string>
+    <string name="settings_connections_custom_key_required">Sláðu inn API lykil.</string>
+    <string name="settings_connections_custom_key_invalid">API lykillinn inniheldur stafi sem eru ekki leyfðir.</string>
+    <string name="settings_connections_custom_edit_provider">Breyta þjónustuveitu</string>
+    <string name="settings_connections_custom_edit_description">Breyttu þessari þjónustuveitu sem er samhæf við OpenAI. Hún er vistuð í opencode.json á netþjónnum.</string>
+    <string name="settings_connections_custom_save_changes">Vista breytingar</string>
+    <string name="settings_connections_custom_delete">Eyða þjónustuveitu</string>
+    <string name="settings_connections_custom_delete_title">Eyða %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Þjónustuveitan er fjarlægð úr opencode.json á netþjónnum og líkönin hennar eru ekki lengur tiltæk.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Hafðu þetta autt til að halda núverandi lykli</string>
     <!-- Shared values -->
     <string name="settings_value_on">Kveikt</string>
     <string name="settings_value_off">Slökkt</string>

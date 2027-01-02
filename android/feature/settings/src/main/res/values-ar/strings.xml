@@ -60,7 +60,7 @@
     <string name="settings_notifications_level_all">كل شيء</string>
     <string name="settings_notifications_level_attention">عند الحاجة إليّ فقط</string>
     <string name="settings_notifications_off_footer">احصل على إشعار عندما تنتهي جلسة أو تطرح سؤالًا أو تحتاج إلى إذن.</string>
-    <string name="settings_notifications_blocked_footer">تم إيقاف الإشعارات لتطبيق OpenCode في إعدادات Android.</string>
+    <string name="settings_notifications_blocked_footer">تم إيقاف الإشعارات لتطبيق Kaleido في إعدادات Android.</string>
     <string name="settings_notifications_unsupported_footer">لا يدعم هذا الخادم الإشعارات. حدّث OpenCode على حاسوبك.</string>
     <string name="settings_notifications_open_android_settings">فتح إعدادات Android</string>
 
@@ -183,6 +183,59 @@
     <string name="settings_connections_sign_out_title">تسجيل الخروج من %1$s من كل مكان؟</string>
     <string name="settings_connections_remove_description">سيتوقف %1$s عن استخدام هذا الحساب على %2$s.</string>
     <string name="settings_connections_needs_sign_in">يحتاج إلى تسجيل الدخول</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">إضافة موفر مخصص</string>
+    <string name="settings_connections_custom_description">أضف موفرًا متوافقًا مع OpenAI. يُحفظ في opencode.json على الخادم.</string>
+    <string name="settings_connections_custom_loading_config">جارٍ تحميل الإعدادات…</string>
+    <string name="settings_connections_custom_provider_id_label">معرّف الموفر</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">الاسم المعروض</string>
+    <string name="settings_connections_custom_display_name_placeholder">موفري</string>
+    <string name="settings_connections_custom_protocol_header">بروتوكول API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">عنوان URL الأساسي</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">النماذج</string>
+    <string name="settings_connections_custom_model_id_label">معرّف النموذج</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">اسم النموذج</string>
+    <string name="settings_connections_custom_model_name_placeholder">اسم اختياري</string>
+    <string name="settings_connections_custom_remove_model">إزالة النموذج</string>
+    <string name="settings_connections_custom_add_model">إضافة نموذج</string>
+    <string name="settings_connections_custom_fetch_models">جلب النماذج المتاحة</string>
+    <string name="settings_connections_custom_add_selected">إضافة المحدد (%1$d)</string>
+    <string name="settings_connections_custom_create">إنشاء الموفر</string>
+    <string name="settings_connections_custom_footer">يُحفظ الموفر في opencode.json على %1$s ويُعاد تحميله تلقائيًا.</string>
+    <string name="settings_connections_custom_badge">مخصص</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="zero">%1$d نماذج</item>
+        <item quantity="one">%1$d نموذج</item>
+        <item quantity="two">%1$d نموذجان</item>
+        <item quantity="few">%1$d نماذج</item>
+        <item quantity="many">%1$d نموذجًا</item>
+        <item quantity="other">%1$d نموذج</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">لم يُعثر على أي نماذج.</string>
+    <string name="settings_connections_custom_models_required">أضف نموذجًا واحدًا على الأقل.</string>
+    <string name="settings_connections_custom_model_id_required">أدخل معرّف النموذج.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s مذكور مرتين.</string>
+    <string name="settings_connections_custom_id_required">أدخل معرّف الموفر.</string>
+    <string name="settings_connections_custom_id_invalid">استخدم حروفًا صغيرة وأرقامًا ونقاطًا وشرطات وشرطات سفلية، على أن يبدأ بحرف أو رقم.</string>
+    <string name="settings_connections_custom_id_exists">يوجد موفر بهذا المعرّف بالفعل.</string>
+    <string name="settings_connections_custom_url_required">أدخل عنوان URL الأساسي.</string>
+    <string name="settings_connections_custom_url_invalid">أدخل عنوان URL أساسيًا صالحًا من نوع HTTP أو HTTPS.</string>
+    <string name="settings_connections_custom_url_insecure">لا يُسمح بـ HTTP غير المشفر إلا لعناوين الشبكة المحلية أو الخاصة.</string>
+    <string name="settings_connections_custom_key_required">أدخل مفتاح API.</string>
+    <string name="settings_connections_custom_key_invalid">يحتوي مفتاح API على أحرف غير مسموح بها.</string>
+    <string name="settings_connections_custom_edit_provider">تعديل الموفر</string>
+    <string name="settings_connections_custom_edit_description">تعديل هذا الموفر المتوافق مع OpenAI. يُحفظ في opencode.json على الخادم.</string>
+    <string name="settings_connections_custom_save_changes">حفظ التغييرات</string>
+    <string name="settings_connections_custom_delete">حذف الموفر</string>
+    <string name="settings_connections_custom_delete_title">حذف %1$s؟</string>
+    <string name="settings_connections_custom_delete_message">تتم إزالة الموفر من opencode.json على الخادم، ولم تعد نماذجه متاحة.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">اتركه فارغًا للإبقاء على المفتاح الحالي</string>
     <!-- Shared values -->
     <string name="settings_value_on">تشغيل</string>
     <string name="settings_value_off">إيقاف</string>

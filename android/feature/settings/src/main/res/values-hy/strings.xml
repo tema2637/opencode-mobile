@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Ամեն ինչ</string>
     <string name="settings_notifications_level_attention">Միայն երբ իմ կարիքն ունի</string>
     <string name="settings_notifications_off_footer">Ստացեք ծանուցում, երբ նիստն ավարտվում է, հարց է տալիս կամ թույլտվություն է պահանջում։</string>
-    <string name="settings_notifications_blocked_footer">Android-ի կարգավորումներում OpenCode-ի ծանուցումներն անջատված են։</string>
+    <string name="settings_notifications_blocked_footer">Android-ի կարգավորումներում Kaleido-ի ծանուցումներն անջատված են։</string>
     <string name="settings_notifications_unsupported_footer">Այս սերվերը չի աջակցում ծանուցումներին։ Թարմացրեք OpenCode-ը ձեր համակարգչում։</string>
     <string name="settings_notifications_open_android_settings">Բացել Android-ի կարգավորումները</string>
 
@@ -171,6 +171,55 @@
     <string name="settings_connections_sign_out_title">Դուրս գա՞լ %1$s-ից ամենուր։</string>
     <string name="settings_connections_remove_description">%1$s-ը կդադարի օգտագործել այս հաշիվը %2$s-ում։</string>
     <string name="settings_connections_needs_sign_in">Անհրաժեշտ է մուտք</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Ավելացնել մատակարար</string>
+    <string name="settings_connections_custom_description">Ավելացրեք OpenAI-ի հետ համատեղելի մատակարար։ Այն պահվում է սերվերի opencode.json ֆայլում։</string>
+    <string name="settings_connections_custom_loading_config">Կարգավորումները բեռնվում են…</string>
+    <string name="settings_connections_custom_provider_id_label">Մատակարարի ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Ցուցադրվող անուն</string>
+    <string name="settings_connections_custom_display_name_placeholder">Իմ մատակարարը</string>
+    <string name="settings_connections_custom_protocol_header">API արձանագրություն</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Հիմնական URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Մոդելներ</string>
+    <string name="settings_connections_custom_model_id_label">Մոդելի ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Մոդելի անուն</string>
+    <string name="settings_connections_custom_model_name_placeholder">Անունը ըստ ցանկության</string>
+    <string name="settings_connections_custom_remove_model">Հեռացնել մոդելը</string>
+    <string name="settings_connections_custom_add_model">Ավելացնել մոդել</string>
+    <string name="settings_connections_custom_fetch_models">Բեռնել հասանելի մոդելները</string>
+    <string name="settings_connections_custom_add_selected">Ավելացնել ընտրվածները (%1$d)</string>
+    <string name="settings_connections_custom_create">Ստեղծել մատակարար</string>
+    <string name="settings_connections_custom_footer">Մատակարարը պահվում է %1$s սերվերի opencode.json ֆայլում և ավտոմատ կերպով վերաբեռնվում է։</string>
+    <string name="settings_connections_custom_badge">Անհատական</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d մոդել</item>
+        <item quantity="other">%1$d մոդել</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Ոչ մի մոդել չի գտնվել։</string>
+    <string name="settings_connections_custom_models_required">Ավելացրեք գոնե մեկ մոդել։</string>
+    <string name="settings_connections_custom_model_id_required">Մուտքագրեք մոդելի ID։</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s-ը նշված է երկու անգամ։</string>
+    <string name="settings_connections_custom_id_required">Մուտքագրեք մատակարարի ID։</string>
+    <string name="settings_connections_custom_id_invalid">Օգտագործեք փոքրատառ լատինատառեր, թվեր, կետեր, գծիկներ և ընդգծումներ՝ սկսելով տառից կամ թվից։</string>
+    <string name="settings_connections_custom_id_exists">Այս ID-ով մատակարարն արդեն գոյություն ունի։</string>
+    <string name="settings_connections_custom_url_required">Մուտքագրեք հիմնական URL։</string>
+    <string name="settings_connections_custom_url_invalid">Մուտքագրեք վավեր HTTP կամ HTTPS հիմնական URL։</string>
+    <string name="settings_connections_custom_url_insecure">Պարզ HTTP-ն թույլատրվում է միայն տեղական կամ ներքին ցանցի հասցեների համար։</string>
+    <string name="settings_connections_custom_key_required">Մուտքագրեք API բանալի։</string>
+    <string name="settings_connections_custom_key_invalid">API բանալին պարունակում է չթույլատրված նշաններ։</string>
+    <string name="settings_connections_custom_edit_provider">Խմբագրել մատակարարը</string>
+    <string name="settings_connections_custom_edit_description">Խմբագրել այս OpenAI-ի համապարփակ մատակարարը: Այն պահվում է opencode.json-ում սերվերում:</string>
+    <string name="settings_connections_custom_save_changes">Ժամանակերժումները պահել</string>
+    <string name="settings_connections_custom_delete">Խճպպել մատակարարը</string>
+    <string name="settings_connections_custom_delete_title">Ջնջել %1$s՝ այո:</string>
+    <string name="settings_connections_custom_delete_message">Մատակարարը հեռացնվում է opencode.json-ից սերվերում և մոդելները больше доступны չեն:</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Թղթավորվել բանալին պահելով գոյությունը բանալի:</string>
     <!-- Shared values -->
     <string name="settings_value_on">Միացված</string>
     <string name="settings_value_off">Անջատված</string>

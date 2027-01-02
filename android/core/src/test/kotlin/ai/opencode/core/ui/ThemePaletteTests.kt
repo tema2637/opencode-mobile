@@ -18,6 +18,25 @@ class ThemePaletteTests {
     private val defaultBodyTone = 0.92
 
     @Test
+    fun backdropChoicesKeepTheirStyleAndWireNames() {
+        assertEquals("\"rain\"", kotlinx.serialization.json.Json.encodeToString(AppearanceBackdrop.serializer(), AppearanceBackdrop.Rain))
+        assertEquals(AppearanceBackdrop.Trace, AppearanceBackdrop.defaultFor(AppearanceStyle.Terminal))
+        for (style in AppearanceStyle.entries) {
+            val key = ThemeSharedKeys.appearanceBackdrop(style)
+            val choices = AppearanceBackdrop.entriesOf(style)
+            if (style.hasBackdrop) assertTrue(choices.size >= 8)
+            assertEquals(choices.size, choices.distinctBy { OpenCodeBackdropShaders.source(it) to it.shaderMode }.size)
+            assertEquals(style.hasBackdrop, key != null)
+            assertEquals(style.hasBackdrop, AppearanceBackdrop.entriesOf(style).isNotEmpty())
+            if (key != null) assertEquals(AppearanceBackdrop.defaultFor(style), ai.opencode.core.sharing.shared(key).value)
+        }
+        for (choice in AppearanceBackdrop.entries) {
+            assertTrue(OpenCodeBackdropShaders.source(choice).contains("float3 backdrop("))
+            assertEquals("\"${choice.rawValue}\"", kotlinx.serialization.json.Json.encodeToString(AppearanceBackdrop.serializer(), choice))
+        }
+    }
+
+    @Test
     fun allCuratedThemesResolveLightAndDarkPalettes() {
         assertEquals(
             listOf(
@@ -28,6 +47,7 @@ class ThemePaletteTests {
                 "one-dark", "onedarkpro", "orng", "osaka-jade", "oxocarbon", "palenight", "poimandres",
                 "rosepine", "sakura", "shadesofpurple", "solarized", "synthwave84", "tokyonight", "vercel",
                 "vesper", "vscode", "witchhazel", "zenburn",
+                "obsidian", "abyss", "velvet", "ember", "moss", "glacier", "porcelain", "linen", "nebula", "tide",
             ),
             AppTheme.entries.map { it.rawValue },
         )

@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">Dieser Server unterstützt kein Archivieren. Aktualisiere OpenCode auf deinem Computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode darf nicht auf Geräte in deinem lokalen Netzwerk zugreifen. Aktiviere in den Einstellungen „Geräte in der Nähe“ für OpenCode und versuche es erneut.</string>
+    <string name="server_local_network_denied">Kaleido darf nicht auf Geräte in deinem lokalen Netzwerk zugreifen. Aktiviere in den Einstellungen „Geräte in der Nähe“ für Kaleido und versuche es erneut.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Unbenannte Sitzung</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Dieser Kopplungscode ist abgelaufen oder wurde bereits verwendet. Kopplungslinks gelten nur einmal und laufen schnell ab – Linkvorschauen in Nachrichten oder Slack können sie schon verbrauchen. Hol dir einen neuen Code unter Einstellungen › Kopplung in OpenCode Desktop oder führe `opencode pair --remote` aus.</string>
     <string name="server_error_pairing_unsupported">Kopplung fehlgeschlagen, da dieser Server keine Kopplungslinks unterstützt. Aktualisiere OpenCode Desktop oder die CLI auf deinem Computer oder gib den Server manuell ein.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Dieser Server unterstützt keine eigenen Anbieter.</string>
+    <string name="server_error_provider_config_invalid">Die opencode.json des Servers konnte nicht gelesen werden.</string>
+    <string name="server_error_provider_exists">Ein Anbieter mit dieser ID existiert bereits.</string>
+    <string name="server_error_provider_models_invalid">Der Anbieter hat Modelle in einem unerwarteten Format zurückgegeben.</string>
+    <string name="server_error_provider_models_unauthorized">Der Anbieter hat den API-Schlüssel abgelehnt.</string>
+    <string name="server_error_insecure_url">Unverschlüsseltes HTTP ist für diese Adresse nicht erlaubt.</string>
+    <string name="server_error_provider_missing">Dieser Anbieter ist nicht mehr in opencode.json.</string>
+    <string name="server_error_provider_key_missing">Dieser Anbieter hat keinen gespeicherten API-Schlüssel. Nehmen Sie einen erneut vor.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Gib eine gültige HTTP- oder HTTPS-Server-URL ein.</string>

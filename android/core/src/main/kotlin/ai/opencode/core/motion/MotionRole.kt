@@ -40,11 +40,11 @@ sealed interface MotionCurve {
 enum class MotionRole {
     Press, MicroIn, MicroOut, Swap, Layout, Collapse, PanelOpen, PanelClose, Surface, Release, Flight, Keyboard, Dim, Reduced;
 
-    /** The role's curve for [phase], or [Reduced]'s under Reduce Motion. */
+    /** The role's curve for [phase], scaled by [Motion.profile], or the reduced fade under Reduce Motion. */
     fun curve(phase: MotionPhase = MotionPhase.Enter, reduceMotion: Boolean = false): MotionCurve {
-        if (reduceMotion) return Reduced.curve()
+        if (reduceMotion) return MotionCurve.EaseInOut(MotionTunables.reducedDuration.value)
         val enter = phase == MotionPhase.Enter
-        return when (this) {
+        val base = when (this) {
             Press -> if (enter) MotionCurve.EaseOut(MotionTunables.pressDuration.value) else springOf(MotionTunables.microInSpring.spring)
             MicroIn -> springOf(if (enter) MotionTunables.microInSpring.spring else MotionTunables.microOutSpring.spring)
             MicroOut -> springOf(MotionTunables.microOutSpring.spring)
@@ -60,6 +60,7 @@ enum class MotionRole {
             Dim -> MotionCurve.EaseOut(MotionTunables.dimDuration.value)
             Reduced -> MotionCurve.EaseInOut(MotionTunables.reducedDuration.value)
         }
+        return base.scaledBy(Motion.profile)
     }
 
     /**

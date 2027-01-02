@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">Deze server ondersteunt archiveren niet. Werk OpenCode bij op je computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode mag geen verbinding maken met apparaten op je lokale netwerk. Schakel Apparaten in de buurt in voor OpenCode in Instellingen en probeer het opnieuw.</string>
+    <string name="server_local_network_denied">Kaleido mag geen verbinding maken met apparaten op je lokale netwerk. Schakel Apparaten in de buurt in voor Kaleido in Instellingen en probeer het opnieuw.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Naamloze sessie</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Deze koppelcode is verlopen of al gebruikt. Koppelingslinks werken één keer en verlopen snel – linkvoorbeelden in Berichten of Slack kunnen ze al verbruiken. Haal een nieuwe code op via Instellingen › Koppelen in OpenCode Desktop of voer `opencode pair --remote` uit.</string>
     <string name="server_error_pairing_unsupported">Kon niet koppelen omdat deze server geen koppelingslinks ondersteunt. Werk OpenCode Desktop of de CLI op je computer bij, of voer de server handmatig in.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Deze server ondersteunt geen aangepaste aanbieders.</string>
+    <string name="server_error_provider_config_invalid">De opencode.json van de server kon niet worden gelezen.</string>
+    <string name="server_error_provider_exists">Er bestaat al een aanbieder met deze ID.</string>
+    <string name="server_error_provider_models_invalid">De aanbieder gaf modellen in een onverwacht formaat terug.</string>
+    <string name="server_error_provider_models_unauthorized">De aanbieder heeft de API-sleutel geweigerd.</string>
+    <string name="server_error_insecure_url">Gewone HTTP is niet toegestaan voor dit adres.</string>
+    <string name="server_error_provider_missing">Deze aanbieder staat niet meer in opencode.json.</string>
+    <string name="server_error_provider_key_missing">Deze aanbieder heeft geen opgeslagen API-sleutel. Voer er een in om door te gaan.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Voer een geldige HTTP- of HTTPS-server-URL in.</string>

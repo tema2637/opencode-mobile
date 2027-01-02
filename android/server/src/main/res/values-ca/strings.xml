@@ -74,7 +74,7 @@
     <string name="server_error_archiving_unsupported">Aquest servidor no permet arxivar. Actualitza OpenCode al teu ordinador.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode no té permís per accedir als dispositius de la xarxa local. Activa Dispositius propers per a OpenCode a Configuració i torna-ho a provar.</string>
+    <string name="server_local_network_denied">Kaleido no té permís per accedir als dispositius de la xarxa local. Activa Dispositius propers per a Kaleido a Configuració i torna-ho a provar.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sessió sense títol</string>
@@ -121,6 +121,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha utilitzat. Els enllaços d\'aparellament només funcionen un cop i caduquen aviat: les vistes prèvies a Missatges o Slack els poden consumir. Obtén un codi nou a Configuració › Aparellament d\'OpenCode per a escriptori o executa `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">No s\'ha pogut aparellar perquè aquest servidor no admet enllaços d\'aparellament. Actualitza OpenCode Desktop o la CLI al teu ordinador, o introdueix el servidor manualment.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Aquest servidor no admet proveïdors personalitzats.</string>
+    <string name="server_error_provider_config_invalid">No s\'ha pogut llegir l\'opencode.json del servidor.</string>
+    <string name="server_error_provider_exists">Ja existeix un proveïdor amb aquest ID.</string>
+    <string name="server_error_provider_models_invalid">El proveïdor ha retornat els models en un format inesperat.</string>
+    <string name="server_error_provider_models_unauthorized">El proveïdor ha rebutjat la tecla API.</string>
+    <string name="server_error_insecure_url">L\'HTTP sense xifrar no es permet per a aquesta adreça.</string>
+    <string name="server_error_provider_missing">Aquest proveïdor ja no és a opencode.json.</string>
+    <string name="server_error_provider_key_missing">Aquest proveïdor no té cap tecla API desada. Introdueix-ne una per continuar.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdueix un URL de servidor HTTP o HTTPS vàlid.</string>

@@ -74,7 +74,7 @@
     <string name="server_error_archiving_unsupported">השרת הזה לא תומך בהעברה לארכיון. עדכן את OpenCode במחשב שלך.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">ל-OpenCode אין הרשאה להגיע למכשירים ברשת המקומית שלך. הפעל את ״מכשירים בקרבת מקום״ עבור OpenCode בהגדרות, ונסה שוב.</string>
+    <string name="server_local_network_denied">ל-Kaleido אין הרשאה להגיע למכשירים ברשת המקומית שלך. הפעל את ״מכשירים בקרבת מקום״ עבור Kaleido בהגדרות, ונסה שוב.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">הפעלה ללא כותרת</string>
@@ -121,6 +121,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">תוקף קוד הצימוד הזה פג או שהוא כבר נוצל. קישורי צימוד פועלים פעם אחת ותוקפם פג מהר — תצוגה מקדימה של קישור ב-Messages או ב-Slack עלולה לנצל אותם. קבל קוד חדש תחת הגדרות › צימוד ב-OpenCode Desktop או הפעל `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">לא ניתן לבצע צימוד כי השרת הזה לא תומך בקישורי צימוד. עדכן את OpenCode Desktop או את ה-CLI במחשב שלך, או הזן את השרת ידנית.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">השרת הזה לא תומך בספקים מותאמים.</string>
+    <string name="server_error_provider_config_invalid">לא ניתן היה לקרוא את opencode.json של השרת.</string>
+    <string name="server_error_provider_exists">כבר קיים ספק עם המזהה הזה.</string>
+    <string name="server_error_provider_models_invalid">הספק החזיר מודלים בפורמט לא צפוי.</string>
+    <string name="server_error_provider_models_unauthorized">הספק דחה את מפתח ה-API.</string>
+    <string name="server_error_insecure_url">אסור להשתמש ב-HTTP לא מוצפן בכתובת הזו.</string>
+    <string name="server_error_provider_missing">הספק הזה כבר לא נמצא ב-opencode.json.</string>
+    <string name="server_error_provider_key_missing">לספק הזה אין מפתח API שמור. הזן מפתח כדי להמשיך.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">הזן כתובת URL תקינה של שרת (HTTP או HTTPS).</string>

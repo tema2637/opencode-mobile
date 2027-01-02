@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">Ez a kiszolgáló nem támogatja az archiválást. Frissítse az OpenCode-ot a számítógépén.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">Az OpenCode nem férhet hozzá a helyi hálózat eszközeihez. Engedélyezze a Közeli eszközök hozzáférést az OpenCode számára a Beállításokban, majd próbálja újra.</string>
+    <string name="server_local_network_denied">Az Kaleido nem férhet hozzá a helyi hálózat eszközeihez. Engedélyezze a Közeli eszközök hozzáférést az Kaleido számára a Beállításokban, majd próbálja újra.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Névtelen munkamenet</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. A párosítási linkek egyszer használhatók és gyorsan lejárnak – az Üzenetek vagy a Slack linkelőnézetei is elhasználhatják őket. Kérjen új kódot az OpenCode Desktop Beállítások › Párosítás menüjében, vagy futtassa az `opencode pair --remote` parancsot.</string>
     <string name="server_error_pairing_unsupported">Nem sikerült a párosítás, mert ez a kiszolgáló nem támogatja a párosítási linkeket. Frissítse az asztali OpenCode-ot vagy a CLI-t a számítógépén, vagy adja meg a kiszolgálót kézzel.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Ez a kiszolgáló nem támogatja az egyéni szolgáltatókat.</string>
+    <string name="server_error_provider_config_invalid">A kiszolgáló opencode.json fájlja nem olvasható.</string>
+    <string name="server_error_provider_exists">Már létezik szolgáltató ezzel az azonosítóval.</string>
+    <string name="server_error_provider_models_invalid">A szolgáltató váratlan formátumban adta vissza a modelleket.</string>
+    <string name="server_error_provider_models_unauthorized">A szolgáltató elutasította az API kulcsot.</string>
+    <string name="server_error_insecure_url">Ehhez a címhez nem engedélyezett a titkosítás nélküli HTTP.</string>
+    <string name="server_error_provider_missing">Ez a szolgáltató már nincs az opencode.json-ban.</string>
+    <string name="server_error_provider_key_missing">Ezt a szolgáltatót nem tárolja API kulcs. Írjon be egyet a folytatáshoz.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Adjon meg egy érvényes HTTP vagy HTTPS kiszolgáló-URL-t.</string>

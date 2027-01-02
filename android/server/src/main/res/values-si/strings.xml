@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">මෙම සේවාදායකය සංරක්ෂණයට සහය නොදක්වයි. ඔබේ පරිගණකයේ OpenCode යාවත්කාලීන කරන්න.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">ඔබේ දේශීය ජාලයේ උපාංග වෙත සම්බන්ධ වීමට OpenCode හට අවසර නැහැ. සැකසීම් තුළ OpenCode සඳහා අවට උපාංග අවසරය සක්‍රිය කර නැවත උත්සාහ කරන්න.</string>
+    <string name="server_local_network_denied">ඔබේ දේශීය ජාලයේ උපාංග වෙත සම්බන්ධ වීමට Kaleido හට අවසර නැහැ. සැකසීම් තුළ Kaleido සඳහා අවට උපාංග අවසරය සක්‍රිය කර නැවත උත්සාහ කරන්න.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">නම් නොකළ සැසිය</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">මෙම යුගල කිරීමේ කේතය කල් ඉකුත් වී හෝ දැනටමත් භාවිත කර ඇත. යුගල කිරීමේ සබැඳි එක් වරක් පමණක් ක්‍රියා කරන අතර ඉක්මනින් කල් ඉකුත් වේ—Messages හෝ Slack හි සබැඳි පෙරදසුන් මගින් ඒවා භාවිත වී අවසන් විය හැක. OpenCode ඩෙස්ක්ටොප් හි සැකසීම් › යුගල කිරීම වෙතින් නව කේතයක් ලබා ගන්න, නැතහොත් `opencode pair --remote` ධාවනය කරන්න.</string>
     <string name="server_error_pairing_unsupported">මෙම සේවාදායකය යුගල කිරීමේ සබැඳි සඳහා සහාය නොදක්වන බැවින් යුගල කිරීමට නොහැකි විය. ඔබේ පරිගණකයේ OpenCode ඩෙස්ක්ටොප් හෝ CLI යාවත්කාලීන කරන්න, නැතහොත් සේවාදායකය අතින් ඇතුළත් කරන්න.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">මෙම සේවාදායකය අභිරුචි සපයන්නන් සඳහා සහාය නොදක්වයි.</string>
+    <string name="server_error_provider_config_invalid">සේවාදායකයේ opencode.json කියවිය නොහැකි විය.</string>
+    <string name="server_error_provider_exists">මෙම ID සහිත සපයන්නෙකු දැනටමත් පවතී.</string>
+    <string name="server_error_provider_models_invalid">සපයන්නා අනපේක්ෂිත ආකෘතියකින් ආකෘති ලබා දුන්නේය.</string>
+    <string name="server_error_provider_models_unauthorized">සපයන්නා API යතුර ප්රතික්ෂේප කළේය.</string>
+    <string name="server_error_insecure_url">මෙම ලිපිනය සඳහා සරල HTTP අනුමත නොවේ.</string>
+    <string name="server_error_provider_missing">මෙම සපයන්නා දැන් opencode.json වල නැත.</string>
+    <string name="server_error_provider_key_missing">මෙම සපයන්නාට සුරැකි API යතුරක් නැත. දිගටම කරගෙන යාමට එකක් ඇතුළත් කරන්න.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">වලංගු HTTP හෝ HTTPS සේවාදායක URL එකක් ඇතුළත් කරන්න.</string>

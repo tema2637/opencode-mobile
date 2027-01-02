@@ -11,9 +11,10 @@ import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.store.scope
 import ai.opencode.core.ui.LocalAccessibilityFocusMoves
+import ai.opencode.core.ui.LocalOpenCodeBackdropPaused
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
-import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.openCodeBackdropCrossfade
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.drawer.catchup.CatchUpChrome
 import ai.opencode.feature.drawer.catchup.CatchUpFeature
@@ -218,62 +219,64 @@ private fun HomeLayout(
         )
     }
 
-    SessionDrawerContainer(
-        controller = controller,
-        isPresented = if (usesSidebar) false else view.isSessionDrawerPresented,
-        onPresentationChanged = { presented ->
-            if (!usesSidebar && view.isSessionDrawerPresented != presented) view.isSessionDrawerPresented = presented
-        },
-        width = drawerWidth,
-        sidebarShown = if (usesSidebar) isSidebarShown else null,
-        reducedMotion = reducedMotion,
-        catchUp = stage,
-        catchUpProxy = catchUpProxy,
-        keyboardHold = requireNotNull(view.keyboardHold),
-        panRegions = view.panRegions,
-        previewRevision = previewRevision,
-        onArrived = { open ->
-            if (!open) view.cancelPinDrag()
-            store.send(HomeFeature.Action.SessionDrawerArrived(open))
-        },
-        onCommitted = { haptics.play(Haptic.snap) },
-        onTouchDown = { haptics.prepare(Haptic.snap) },
-        onReveal = { phase ->
-            view.timeReveal.update(phase, reach = TIME_REVEAL_REACH * density.fontScale, reducedMotion = currentReducedMotion)
-        },
-        contentSessionID = DrawerKeyboard.closingSession(chosen = view.chosenSessionID, shown = selectedSessionID),
-        isContentPushed = pushed,
-        isSheetPresented = settingsShown || sheetPresented,
-        content = {
-            ai.opencode.feature.composer.OpenCodeSheetPane(ComposerTunables.horizontalMargin.dp, Modifier.fillMaxSize()) {
-                HomeSessionStack(store, view, usesSidebar, onCatchUpOpen = {
-                    controller.captureCardThen {
-                        if (store.state.catchUp != null) store.send(HomeFeature.Action.catchUpOpenTapped)
-                    }
-                })
-            }
-        },
-        // The drawer's panel; Home hosts the delete confirmation. The drawer's selection reaches
-        // the rows' checks, which wave out from the held row.
-        drawer = {
-            CompositionLocalProvider(LocalDrawerSelection provides view.selection) {
-                HomeDrawer(store, view, Modifier.fillMaxSize(), hostsDeleteConfirmation = false)
-            }
-        },
-        chrome = {
-            val shown = catchUp ?: lastCatchUp[0]
-            if (shown != null) {
-                CatchUpChrome(
-                    remaining = shown.queue.size,
-                    canUndo = shown.handled.isNotEmpty(),
-                    onExit = { leaveCatchUp(finished = false) },
-                    onUndo = { catchUpProxy.undoCard() },
-                    onDismiss = { catchUpProxy.dismissCard(it) },
-                )
-            }
-        },
-        preview = { sessionID, revision -> CatchUpPreviewCard(store, sessionID, revision) },
-    )
+    CompositionLocalProvider(LocalOpenCodeBackdropPaused provides settingsShown) {
+        SessionDrawerContainer(
+            controller = controller,
+            isPresented = if (usesSidebar) false else view.isSessionDrawerPresented,
+            onPresentationChanged = { presented ->
+                if (!usesSidebar && view.isSessionDrawerPresented != presented) view.isSessionDrawerPresented = presented
+            },
+            width = drawerWidth,
+            sidebarShown = if (usesSidebar) isSidebarShown else null,
+            reducedMotion = reducedMotion,
+            catchUp = stage,
+            catchUpProxy = catchUpProxy,
+            keyboardHold = requireNotNull(view.keyboardHold),
+            panRegions = view.panRegions,
+            previewRevision = previewRevision,
+            onArrived = { open ->
+                if (!open) view.cancelPinDrag()
+                store.send(HomeFeature.Action.SessionDrawerArrived(open))
+            },
+            onCommitted = { haptics.play(Haptic.snap) },
+            onTouchDown = { haptics.prepare(Haptic.snap) },
+            onReveal = { phase ->
+                view.timeReveal.update(phase, reach = TIME_REVEAL_REACH * density.fontScale, reducedMotion = currentReducedMotion)
+            },
+            contentSessionID = DrawerKeyboard.closingSession(chosen = view.chosenSessionID, shown = selectedSessionID),
+            isContentPushed = pushed,
+            isSheetPresented = settingsShown || sheetPresented,
+            content = {
+                ai.opencode.feature.composer.OpenCodeSheetPane(ComposerTunables.horizontalMargin.dp, Modifier.fillMaxSize()) {
+                    HomeSessionStack(store, view, usesSidebar, onCatchUpOpen = {
+                        controller.captureCardThen {
+                            if (store.state.catchUp != null) store.send(HomeFeature.Action.catchUpOpenTapped)
+                        }
+                    })
+                }
+            },
+            // The drawer's panel; Home hosts the delete confirmation. The drawer's selection reaches
+            // the rows' checks, which wave out from the held row.
+            drawer = {
+                CompositionLocalProvider(LocalDrawerSelection provides view.selection) {
+                    HomeDrawer(store, view, Modifier.fillMaxSize(), hostsDeleteConfirmation = false)
+                }
+            },
+            chrome = {
+                val shown = catchUp ?: lastCatchUp[0]
+                if (shown != null) {
+                    CatchUpChrome(
+                        remaining = shown.queue.size,
+                        canUndo = shown.handled.isNotEmpty(),
+                        onExit = { leaveCatchUp(finished = false) },
+                        onUndo = { catchUpProxy.undoCard() },
+                        onDismiss = { catchUpProxy.dismissCard(it) },
+                    )
+                }
+            },
+            preview = { sessionID, revision -> CatchUpPreviewCard(store, sessionID, revision) },
+        )
+    }
 }
 
 /**
@@ -517,7 +520,7 @@ private fun CatchUpPreviewCard(store: StoreOf<HomeFeature.State, HomeFeature.Act
     val home = store.state
     val session = remember(sessionID, revision) { home.sessions.firstOrNull { it.id == sessionID } }
     if (session == null) {
-        Box(Modifier.fillMaxSize().background(OpenCodeTheme.colors.canvas))
+        Box(Modifier.fillMaxSize().openCodeBackdropCrossfade())
         return
     }
     val previews = remember { CatchUpPreviewStores() }

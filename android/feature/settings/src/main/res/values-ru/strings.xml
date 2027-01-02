@@ -4,6 +4,17 @@
     <string name="settings_appearance_title">Внешний вид</string>
     <string name="settings_appearance_mode_header">Режим</string>
     <string name="settings_appearance_theme">Тема</string>
+    <string name="settings_appearance_style_header">Стиль</string>
+    <string name="settings_appearance_intensity">Яркость фона</string>
+    <string name="settings_appearance_speed">Скорость анимации фона</string>
+    <string name="settings_appearance_level_off">Выкл</string>
+    <string name="settings_appearance_level_low">Слабо</string>
+    <string name="settings_appearance_level_normal">Обычно</string>
+    <string name="settings_appearance_level_high">Ярко</string>
+    <string name="settings_appearance_backdrop_header">Фон</string>
+    <string name="settings_appearance_backdrop_description">Каждый стиль запоминает свой фон. Яркость и скорость общие для всех стилей. Нулевая яркость скрывает рисунок, нулевая скорость останавливает анимацию.</string>
+    <string name="settings_appearance_motion_header">Анимация</string>
+    <string name="settings_appearance_motion_description">В спокойном режиме и при отключённых анимациях Android фон остаётся неподвижным.</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Темы</string>
@@ -58,7 +69,7 @@
     <string name="settings_notifications_level_all">Всё</string>
     <string name="settings_notifications_level_attention">Только когда требуется внимание</string>
     <string name="settings_notifications_off_footer">Получайте уведомления, когда сессия завершится, задаст вопрос или запросит разрешение.</string>
-    <string name="settings_notifications_blocked_footer">Уведомления для OpenCode отключены в настройках Android.</string>
+    <string name="settings_notifications_blocked_footer">Уведомления для Kaleido отключены в настройках Android.</string>
     <string name="settings_notifications_unsupported_footer">Этот сервер не поддерживает уведомления. Обновите OpenCode на компьютере.</string>
     <string name="settings_notifications_open_android_settings">Открыть настройки Android</string>
 
@@ -177,6 +188,57 @@
     <string name="settings_connections_sign_out_title">Выйти из %1$s везде?</string>
     <string name="settings_connections_remove_description">%1$s перестанет использовать этот аккаунт на %2$s.</string>
     <string name="settings_connections_needs_sign_in">Нужен вход</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Добавить свой провайдер</string>
+    <string name="settings_connections_custom_description">Добавьте провайдер, совместимый с OpenAI. Он сохраняется в opencode.json на сервере.</string>
+    <string name="settings_connections_custom_loading_config">Загрузка конфигурации…</string>
+    <string name="settings_connections_custom_provider_id_label">ID провайдера</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Отображаемое имя</string>
+    <string name="settings_connections_custom_display_name_placeholder">Мой провайдер</string>
+    <string name="settings_connections_custom_protocol_header">Протокол API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Базовый URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Модели</string>
+    <string name="settings_connections_custom_model_id_label">ID модели</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Название модели</string>
+    <string name="settings_connections_custom_model_name_placeholder">Необязательное название</string>
+    <string name="settings_connections_custom_remove_model">Удалить модель</string>
+    <string name="settings_connections_custom_add_model">Добавить модель</string>
+    <string name="settings_connections_custom_fetch_models">Загрузить доступные модели</string>
+    <string name="settings_connections_custom_add_selected">Добавить выбранные (%1$d)</string>
+    <string name="settings_connections_custom_create">Создать провайдера</string>
+    <string name="settings_connections_custom_footer">Провайдер сохраняется в opencode.json на сервере (%1$s) и перезагружается автоматически.</string>
+    <string name="settings_connections_custom_badge">Свой</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d модель</item>
+        <item quantity="few">%1$d модели</item>
+        <item quantity="many">%1$d моделей</item>
+        <item quantity="other">%1$d модели</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Модели не найдены.</string>
+    <string name="settings_connections_custom_models_required">Добавьте хотя бы одну модель.</string>
+    <string name="settings_connections_custom_model_id_required">Введите ID модели.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s указан дважды.</string>
+    <string name="settings_connections_custom_id_required">Введите ID провайдера.</string>
+    <string name="settings_connections_custom_id_invalid">Используйте строчные буквы, цифры, точки, дефисы и подчёркивания; начинайте с буквы или цифры.</string>
+    <string name="settings_connections_custom_id_exists">Провайдер с таким ID уже существует.</string>
+    <string name="settings_connections_custom_url_required">Введите базовый URL.</string>
+    <string name="settings_connections_custom_url_invalid">Введите корректный базовый URL HTTP или HTTPS.</string>
+    <string name="settings_connections_custom_url_insecure">HTTP без шифрования разрешён только для локальных или частных адресов сети.</string>
+    <string name="settings_connections_custom_key_required">Введите ключ API.</string>
+    <string name="settings_connections_custom_key_invalid">Ключ API содержит недопустимые символы.</string>
+    <string name="settings_connections_custom_edit_provider">Редактировать провайдера</string>
+    <string name="settings_connections_custom_edit_description">Изменить этот совместимый с OpenAI провайдер. Он сохранён в opencode.json на сервере.</string>
+    <string name="settings_connections_custom_save_changes">Сохранить изменения</string>
+    <string name="settings_connections_custom_delete">Удалить провайдера</string>
+    <string name="settings_connections_custom_delete_title">Удалить %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Провайдер удаляется из opencode.json на сервере, и его модели больше недоступны.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Оставьте пустым, чтобы сохранить текущий ключ</string>
     <!-- Shared values -->
     <string name="settings_value_on">Включено</string>
     <string name="settings_value_off">Выключено</string>
@@ -329,4 +391,33 @@
     <string name="settings_pairing_point_camera">Наведите камеру на QR-код</string>
     <string name="settings_pairing_paste_link">Вставить ссылку сопряжения</string>
     <string name="settings_pairing_computer_hint">На компьютере откройте настройки OpenCode → Сопряжение или выполните %1$s в терминале.</string>
+    <string name="settings_updates_title">Обновления</string>
+    <string name="settings_updates_footer">Визуальные сборки обновляются из скользящего релиза visual/latest на GitHub. Каждая загрузка сверяется с опубликованным SHA-256, прежде чем откроется установщик Android; серверы, настройки и сессии остаются на месте.</string>
+    <string name="settings_updates_installed">Установлена</string>
+    <string name="settings_updates_latest">Последняя</string>
+    <string name="settings_updates_check">Проверить обновления</string>
+    <string name="settings_updates_checking">Проверка…</string>
+    <string name="settings_updates_checking_body">Ищем более новую визуальную сборку…</string>
+    <string name="settings_updates_unknown">—</string>
+    <string name="settings_updates_version_format">%1$s (сборка %2$s)</string>
+    <string name="settings_updates_size_mb">%1$s МБ</string>
+    <string name="settings_updates_up_to_date_title">Обновлений нет</string>
+    <string name="settings_updates_up_to_date_body">У вас последняя визуальная сборка (%1$s).</string>
+    <string name="settings_updates_available_title">Доступна версия %1$s (сборка %2$s)</string>
+    <string name="settings_updates_available_body">Скачайте %1$s и установите поверх этой сборки. Серверы, настройки и сессии останутся.</string>
+    <string name="settings_updates_download">Скачать обновление</string>
+    <string name="settings_updates_downloading">Загрузка… %1$d%%</string>
+    <string name="settings_updates_downloading_sizes">%1$s из %2$s</string>
+    <string name="settings_updates_ready_title">Версия %1$s (сборка %2$s) готова к установке</string>
+    <string name="settings_updates_ready_body">Проверено. Android попросит подтвердить установку; данные останутся.</string>
+    <string name="settings_updates_install">Установить обновление</string>
+    <string name="settings_updates_failed_network">Не удалось проверить обновления</string>
+    <string name="settings_updates_failed_network_body">Не удалось связаться с GitHub. Проверьте подключение и попробуйте снова.</string>
+    <string name="settings_updates_failed_download">Не удалось скачать обновление</string>
+    <string name="settings_updates_failed_download_body">Загрузка не завершилась. Попробуйте снова.</string>
+    <string name="settings_updates_failed_verification">Не удалось проверить обновление</string>
+    <string name="settings_updates_failed_verification_body">Скачанный файл не совпадает с опубликованной сборкой. Попробуйте снова.</string>
+    <string name="settings_updates_value_available">Доступна версия %1$s (сборка %2$s)</string>
+    <string name="settings_updates_value_ready">Готова к установке</string>
+    <string name="settings_updates_badge_new">Новое</string>
 </resources>

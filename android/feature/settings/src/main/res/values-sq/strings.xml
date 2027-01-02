@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Gjithçka</string>
     <string name="settings_notifications_level_attention">Vetëm kur ka nevojë për mua</string>
     <string name="settings_notifications_off_footer">Merr një njoftim kur një sesion përfundon, bën një pyetje ose kërkon leje.</string>
-    <string name="settings_notifications_blocked_footer">Njoftimet janë çaktivizuar për OpenCode në cilësimet e Android.</string>
+    <string name="settings_notifications_blocked_footer">Njoftimet janë çaktivizuar për Kaleido në cilësimet e Android.</string>
     <string name="settings_notifications_unsupported_footer">Ky server nuk mbështet njoftime. Përditëso OpenCode në kompjuterin tënd.</string>
     <string name="settings_notifications_open_android_settings">Hap cilësimet e Android</string>
 
@@ -171,6 +171,55 @@
     <string name="settings_connections_sign_out_title">Të dalësh nga %1$s kudo?</string>
     <string name="settings_connections_remove_description">%1$s nuk do ta përdorë më këtë llogari në %2$s.</string>
     <string name="settings_connections_needs_sign_in">Kërkon hyrje</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Shto ofrues të personalizuar</string>
+    <string name="settings_connections_custom_description">Shto një ofrues të përputhshëm me OpenAI. Ruhet në opencode.json në server.</string>
+    <string name="settings_connections_custom_loading_config">Po ngarkohet konfigurimi…</string>
+    <string name="settings_connections_custom_provider_id_label">ID e ofruesit</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Emri i shfaqur</string>
+    <string name="settings_connections_custom_display_name_placeholder">Ofruesi im</string>
+    <string name="settings_connections_custom_protocol_header">Protokolli API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">URL bazë</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modelet</string>
+    <string name="settings_connections_custom_model_id_label">ID e modelit</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Emri i modelit</string>
+    <string name="settings_connections_custom_model_name_placeholder">Emër opsional</string>
+    <string name="settings_connections_custom_remove_model">Hiq modelin</string>
+    <string name="settings_connections_custom_add_model">Shto model</string>
+    <string name="settings_connections_custom_fetch_models">Sill modelet e disponueshme</string>
+    <string name="settings_connections_custom_add_selected">Shto të zgjedhurit (%1$d)</string>
+    <string name="settings_connections_custom_create">Krijo ofrues</string>
+    <string name="settings_connections_custom_footer">Ofruesi ruhet në opencode.json në %1$s dhe ringarkohet automatikisht.</string>
+    <string name="settings_connections_custom_badge">I personalizuar</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="other">%1$d modele</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Nuk u gjet asnjë model.</string>
+    <string name="settings_connections_custom_models_required">Shto të paktën një model.</string>
+    <string name="settings_connections_custom_model_id_required">Shkruaj një ID modeli.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s është shënuar dy herë.</string>
+    <string name="settings_connections_custom_id_required">Shkruaj një ID ofruesi.</string>
+    <string name="settings_connections_custom_id_invalid">Përdor shkronja të vogla, numra, pika, viza dhe nënviza, duke filluar me shkronjë ose numër.</string>
+    <string name="settings_connections_custom_id_exists">Një ofrues me këtë ID ekziston tashmë.</string>
+    <string name="settings_connections_custom_url_required">Shkruaj një URL bazë.</string>
+    <string name="settings_connections_custom_url_invalid">Shkruaj një URL bazë të vlefshme HTTP ose HTTPS.</string>
+    <string name="settings_connections_custom_url_insecure">HTTP i thjeshtë lejohet vetëm për adresa lokale ose të rrjetit privat.</string>
+    <string name="settings_connections_custom_key_required">Shkruaj një tast API.</string>
+    <string name="settings_connections_custom_key_invalid">Tasti API përmban karaktere që nuk lejohen.</string>
+    <string name="settings_connections_custom_edit_provider">Redakto ofruesin</string>
+    <string name="settings_connections_custom_edit_description">Redakto këtë ofrues të përputhshëm me OpenAI. Ruhet te opencode.json në server.</string>
+    <string name="settings_connections_custom_save_changes">Ruaj ndryshimet</string>
+    <string name="settings_connections_custom_delete">Fshi ofruesin</string>
+    <string name="settings_connections_custom_delete_title">Të fshihet %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Ofruesi hiqet nga opencode.json në server dhe modelet e tij nuk janë më të disponueshme.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Lëre bosh për të mbajtur tastin aktual</string>
     <!-- Shared values -->
     <string name="settings_value_on">Aktivizuar</string>
     <string name="settings_value_off">Çaktivizuar</string>

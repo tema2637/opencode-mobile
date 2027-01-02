@@ -60,10 +60,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$s کے ساتھ جوڑیں؟</string>
-    <string name="app_pairing_confirm_try_one">OpenCode %1$s کو آزمائے گا اور جواب دینے والے پہلے پتے پر سوئچ کر دے گا۔</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode %1$s کو جوڑے گا اور اس پر سوئچ کر دے گا۔</string>
-    <string name="app_pairing_confirm_try_two">OpenCode %1$s اور %2$s کو آزمائے گا اور جو پہلے جواب دے اس پر سوئچ کر دے گا۔</string>
-    <string name="app_pairing_confirm_try_many">OpenCode %1$s، اور %2$s کو آزمائے گا اور جو پہلے جواب دے اس پر سوئچ کر دے گا۔</string>
+    <string name="app_pairing_confirm_try_one">Kaleido %1$s کو آزمائے گا اور جواب دینے والے پہلے پتے پر سوئچ کر دے گا۔</string>
+    <string name="app_pairing_confirm_pair_one">Kaleido %1$s کو جوڑے گا اور اس پر سوئچ کر دے گا۔</string>
+    <string name="app_pairing_confirm_try_two">Kaleido %1$s اور %2$s کو آزمائے گا اور جو پہلے جواب دے اس پر سوئچ کر دے گا۔</string>
+    <string name="app_pairing_confirm_try_many">Kaleido %1$s، اور %2$s کو آزمائے گا اور جو پہلے جواب دے اس پر سوئچ کر دے گا۔</string>
     <string name="app_pairing_confirm_replaces">%1$s %2$s کے لیے محفوظ کردہ اسناد تبدیل ہو سکتی ہیں۔</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->

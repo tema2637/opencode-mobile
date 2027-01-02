@@ -7,6 +7,7 @@ import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.TwoWayConverter
 import androidx.compose.animation.core.VectorizedFiniteAnimationSpec
 import androidx.compose.animation.core.tween
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.unit.Dp
 import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.core.tuning.Tunable
@@ -57,6 +58,15 @@ data class MotionSpring(val duration: Double, val bounce: Double = 0.0) {
 object Motion {
     /** The Motion group's sections, in order. */
     val sectionTitles = listOf("Springs", "Fades", "Geometry", "Ambient")
+
+    private val profileState = mutableStateOf(MotionProfile.Fluid)
+
+    /** The live intensity every role's curve is scaled by; set from the app theme. */
+    var profile: MotionProfile
+        get() = profileState.value
+        set(value) {
+            profileState.value = value
+        }
 
     // Roles
 

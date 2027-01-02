@@ -57,7 +57,7 @@
     <string name="settings_notifications_level_all">Viss</string>
     <string name="settings_notifications_level_attention">Tikai tad, kad nepieciešama uzmanība</string>
     <string name="settings_notifications_off_footer">Saņem paziņojumu, kad sesija pabeidz darbu, uzdod jautājumu vai prasa atļauju.</string>
-    <string name="settings_notifications_blocked_footer">OpenCode paziņojumi Android iestatījumos ir izslēgti.</string>
+    <string name="settings_notifications_blocked_footer">Kaleido paziņojumi Android iestatījumos ir izslēgti.</string>
     <string name="settings_notifications_unsupported_footer">Šis serveris neatbalsta paziņojumus. Atjaunini OpenCode savā datorā.</string>
     <string name="settings_notifications_open_android_settings">Atvērt Android iestatījumus</string>
 
@@ -174,6 +174,56 @@
     <string name="settings_connections_sign_out_title">Izrakstīties no %1$s visur?</string>
     <string name="settings_connections_remove_description">%1$s vairs neizmantos šo kontu uz %2$s.</string>
     <string name="settings_connections_needs_sign_in">Jāpierakstās</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Pievienot savu pakalpojumu sniedzēju</string>
+    <string name="settings_connections_custom_description">Pievieno OpenAI saderīgu pakalpojumu sniedzēju. Tas tiek saglabāts failā opencode.json serverī.</string>
+    <string name="settings_connections_custom_loading_config">Ielādē konfigurāciju…</string>
+    <string name="settings_connections_custom_provider_id_label">Pakalpojumu sniedzēja ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Parādāmais nosaukums</string>
+    <string name="settings_connections_custom_display_name_placeholder">Mans pakalpojumu sniedzējs</string>
+    <string name="settings_connections_custom_protocol_header">API protokols</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Pamata URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modeļi</string>
+    <string name="settings_connections_custom_model_id_label">Modeļa ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Modeļa nosaukums</string>
+    <string name="settings_connections_custom_model_name_placeholder">Nosaukums (nav obligāti)</string>
+    <string name="settings_connections_custom_remove_model">Noņemt modeli</string>
+    <string name="settings_connections_custom_add_model">Pievienot modeli</string>
+    <string name="settings_connections_custom_fetch_models">Ielādēt pieejamos modeļus</string>
+    <string name="settings_connections_custom_add_selected">Pievienot atlasītos (%1$d)</string>
+    <string name="settings_connections_custom_create">Izveidot pakalpojumu sniedzēju</string>
+    <string name="settings_connections_custom_footer">Pakalpojumu sniedzējs tiek saglabāts failā opencode.json (%1$s) un automātiski ielādēts no jauna.</string>
+    <string name="settings_connections_custom_badge">Pielāgots</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="zero">%1$d modeļu</item>
+        <item quantity="one">%1$d modelis</item>
+        <item quantity="other">%1$d modeļi</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Netika atrasts neviens modelis.</string>
+    <string name="settings_connections_custom_models_required">Pievieno vismaz vienu modeli.</string>
+    <string name="settings_connections_custom_model_id_required">Ievadi modeļa ID.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s ir norādīts divreiz.</string>
+    <string name="settings_connections_custom_id_required">Ievadi pakalpojumu sniedzēja ID.</string>
+    <string name="settings_connections_custom_id_invalid">Izmanto mazos burtus, ciparus, punktus, domuzīmes un pasvītrojumus, sākot ar burtu vai ciparu.</string>
+    <string name="settings_connections_custom_id_exists">Pakalpojumu sniedzējs ar šādu ID jau pastāv.</string>
+    <string name="settings_connections_custom_url_required">Ievadi pamata URL.</string>
+    <string name="settings_connections_custom_url_invalid">Ievadi derīgu HTTP vai HTTPS pamata URL.</string>
+    <string name="settings_connections_custom_url_insecure">Nešifrēts HTTP ir atļauts tikai vietējām vai privātā tīkla adresēm.</string>
+    <string name="settings_connections_custom_key_required">Ievadi API atslēgu.</string>
+    <string name="settings_connections_custom_key_invalid">API atslēgā ir neatļautas rakstzīmes.</string>
+    <string name="settings_connections_custom_edit_provider">Rediģēt pakalpojumu sniedzēju</string>
+    <string name="settings_connections_custom_edit_description">Rediģē šo OpenAI saderīgo pakalpojumu sniedzēju. Tas tiek saglabāts failā opencode.json serverī.</string>
+    <string name="settings_connections_custom_save_changes">Saglabāt izmaiņas</string>
+    <string name="settings_connections_custom_delete">Dzēst pakalpojumu sniedzēju</string>
+    <string name="settings_connections_custom_delete_title">Dzēst %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Pakalpojumu sniedzējs tiks noņemts no opencode.json serverī, un tā modeļi vairs nebūs pieejami.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Atstāj tukšu, lai saglabātu pašreizējo atslēgu</string>
     <!-- Shared values -->
     <string name="settings_value_on">Ieslēgts</string>
     <string name="settings_value_off">Izslēgts</string>

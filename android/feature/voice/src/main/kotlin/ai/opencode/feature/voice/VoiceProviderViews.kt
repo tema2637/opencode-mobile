@@ -190,7 +190,7 @@ fun VoiceConnectingCaption(place: VoiceCallPlace, text: String, modifier: Modifi
     ) {
         Row(
             Modifier
-                .callSurface(OpenCodeShape.control, VoiceCallSurfaceDefaults.color, VoiceCallSurfaceDefaults.border)
+                .callSurface(OpenCodeShape.control)
                 .padding(start = 6.dp, end = 12.dp, top = 6.dp, bottom = 6.dp)
                 .semantics(mergeDescendants = true) {}
                 .testTag("voice-connecting-caption"),
@@ -231,7 +231,7 @@ fun VoiceProviderFailureCard(
     Column(
         modifier
             .fillMaxWidth()
-            .callSurface(shape, VoiceCallSurfaceDefaults.color, VoiceCallSurfaceDefaults.border)
+            .callSurface(shape)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {

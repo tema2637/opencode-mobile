@@ -62,7 +62,7 @@
     <string name="server_error_archiving_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រការដាក់ក្នុងបណ្ណសារទេ។ សូមធ្វើបច្ចុប្បន្នភាព OpenCode លើកុំព្យូទ័ររបស់អ្នក។</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode មិនត្រូវបានអនុញ្ញាតឱ្យភ្ជាប់ទៅឧបករណ៍នៅលើបណ្តាញមូលដ្ឋានរបស់អ្នកទេ។ សូមបើកសិទ្ធិឧបករណ៍នៅក្បែរសម្រាប់ OpenCode ក្នុងការកំណត់ រួចព្យាយាមម្តងទៀត។</string>
+    <string name="server_local_network_denied">Kaleido មិនត្រូវបានអនុញ្ញាតឱ្យភ្ជាប់ទៅឧបករណ៍នៅលើបណ្តាញមូលដ្ឋានរបស់អ្នកទេ។ សូមបើកសិទ្ធិឧបករណ៍នៅក្បែរសម្រាប់ Kaleido ក្នុងការកំណត់ រួចព្យាយាមម្តងទៀត។</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">សម័យគ្មានចំណងជើង</string>
@@ -109,6 +109,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">កូដផ្គូផ្គងនេះបានផុតកំណត់ ឬត្រូវបានប្រើរួចហើយ។ តំណផ្គូផ្គងប្រើបានតែម្តង ហើយឆាប់ផុតកំណត់—ការមើលតំណជាមុនក្នុង Messages ឬ Slack អាចប្រើវាអស់បាន។ យកកូដថ្មីពី ការកំណត់ › ការផ្គូផ្គង ក្នុង OpenCode Desktop ឬដំណើរការ `opencode pair --remote`។</string>
     <string name="server_error_pairing_unsupported">មិនអាចផ្គូផ្គងបានទេ ព្រោះម៉ាស៊ីនមេនេះមិនគាំទ្រតំណផ្គូផ្គងទេ។ ធ្វើបច្ចុប្បន្នភាព OpenCode ដេស្កតុប ឬ CLI លើកុំព្យូទ័ររបស់អ្នក ឬបញ្ចូលម៉ាស៊ីនមេដោយដៃ។</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រអ្នកផ្តល់សេវាផ្ទាល់ខ្លួនទេ។</string>
+    <string name="server_error_provider_config_invalid">មិនអាចអាន opencode.json របស់ម៉ាស៊ីនមេបានទេ។</string>
+    <string name="server_error_provider_exists">មានអ្នកផ្តល់សេវាដែលមានលេខសម្គាល់នេះរួចហើយ។</string>
+    <string name="server_error_provider_models_invalid">អ្នកផ្តល់សេវាបានផ្តល់ម៉ូដែលក្នុងទម្រង់ដែលមិនរំពឹងទុក។</string>
+    <string name="server_error_provider_models_unauthorized">អ្នកផ្តល់សេវាបានបដិសេធសោ API។</string>
+    <string name="server_error_insecure_url">HTTP ធម្មតាមិនត្រូវបានអនុញ្ញាតសម្រាប់អាសយដ្ឋាននេះទេ។</string>
+    <string name="server_error_provider_missing">អ្នកផ្តល់សេវានេះលែងមាននៅក្នុង opencode.json ទៀតទេ។</string>
+    <string name="server_error_provider_key_missing">អ្នកផ្តល់សេវានេះគ្មានសោ API ដែលបានរក្សាទុកទេ។ បញ្ចូលសោមួយ ដើម្បីបន្ត។</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">បញ្ចូល URL ម៉ាស៊ីនមេ HTTP ឬ HTTPS ដែលត្រឹមត្រូវ។</string>

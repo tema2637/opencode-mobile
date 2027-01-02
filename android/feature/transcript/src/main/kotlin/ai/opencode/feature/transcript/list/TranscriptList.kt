@@ -831,10 +831,13 @@ private fun RowArrival(arrives: Boolean, modifier: Modifier, content: @Composabl
         return
     }
     val visible = remember { MutableTransitionState(false).apply { targetState = true } }
+    val lift = if (OpenCodeTheme.style.style.hasBackdrop && Motion.profile != ai.opencode.core.motion.MotionProfile.Calm) {
+        androidx.compose.animation.slideInVertically(ARRIVAL_SPRING.spec()) { minOf(it / 6, 16) }
+    } else androidx.compose.animation.EnterTransition.None
     AnimatedVisibility(
         visibleState = visible,
         modifier = modifier,
-        enter = expandVertically(ARRIVAL_SPRING.spec(IntSize.VisibilityThreshold), expandFrom = Alignment.Top) +
+        enter = lift + expandVertically(ARRIVAL_SPRING.spec(IntSize.VisibilityThreshold), expandFrom = Alignment.Top) +
             fadeIn(tween(Motion.millis(ARRIVAL_FADE_SECONDS), easing = FastOutLinearInEasing)),
     ) {
         content()

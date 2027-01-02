@@ -55,7 +55,7 @@
     <string name="settings_notifications_level_all">ག་ར།</string>
     <string name="settings_notifications_level_attention">ང་དགོཔ་ད་རྐྱངམ་ཅིག</string>
     <string name="settings_notifications_off_footer">ལཱ་ཡུན་མཇུག་བསྡུཝ་ད་ དྲི་བ་འདྲིཝ་ད་ ཡང་ན་གནང་བ་དགོཔ་ད་ བརྡ་བསྐུལ་ཐོབ་ཨིན།</string>
-    <string name="settings_notifications_blocked_footer">Android སྒྲིག་སྟངས་ནང་ OpenCode གི་བརྡ་བསྐུལ་ཚུ་ཁ་བསྡམས་ཡོདཔ་ཨིན།</string>
+    <string name="settings_notifications_blocked_footer">Android སྒྲིག་སྟངས་ནང་ Kaleido གི་བརྡ་བསྐུལ་ཚུ་ཁ་བསྡམས་ཡོདཔ་ཨིན།</string>
     <string name="settings_notifications_unsupported_footer">སར་བར་འདི་གིས་བརྡ་བསྐུལ་ཚུ་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་ཀྱི་གློག་རིག་གུ་ OpenCode དུས་མཐུན་བཟོ།</string>
     <string name="settings_notifications_open_android_settings">Android སྒྲིག་སྟངས་ཁ་ཕྱེ།</string>
 
@@ -168,6 +168,54 @@
     <string name="settings_connections_sign_out_title">%1$s ས་གནས་ག་ར་ལས་ཕྱིར་བསྐྱོད་འབད་ནི་ཨིན་ན?</string>
     <string name="settings_connections_remove_description">%1$s གིས་ %2$s གུ་རྩིས་ཐོ་འདི་ལག་ལེན་འཐབ་ནི་བཀག་འོང་།</string>
     <string name="settings_connections_needs_sign_in">ནང་བསྐྱོད་དགོ</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">རང་གི་བྱིན་མི་ཁ་སྐོང་འབད</string>
+    <string name="settings_connections_custom_description">OpenAI དང་མཐུན་པའི་བྱིན་མི་ཅིག་ཁ་སྐོང་འབད། འདི་ སར་བར་གུ་ཡོད་པའི་ opencode.json ནང་བསྲུངས་འོང་།</string>
+    <string name="settings_connections_custom_loading_config">སྒྲིག་སྟངས་མངོན་གསལ་འབད་དོ…</string>
+    <string name="settings_connections_custom_provider_id_label">བྱིན་མིའི་ ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">སྟོན་སྐབས་ཀྱི་མིང་།</string>
+    <string name="settings_connections_custom_display_name_placeholder">ང་གི་བྱིན་མི།</string>
+    <string name="settings_connections_custom_protocol_header">API གི་ མཐུད་སྟངས།</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">གཞི་རྩའི་ URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">དཔེ་ཚད་ཚུ།</string>
+    <string name="settings_connections_custom_model_id_label">དཔེ་ཚད་ཀྱི་ ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">དཔེ་ཚད་ཀྱི་མིང་།</string>
+    <string name="settings_connections_custom_model_name_placeholder">གདམ་ཁ་ཅན་གྱི་མིང་།</string>
+    <string name="settings_connections_custom_remove_model">དཔེ་ཚད་རྩ་བསྐྲད་གཏང་།</string>
+    <string name="settings_connections_custom_add_model">དཔེ་ཚད་ཁ་སྐོང་འབད</string>
+    <string name="settings_connections_custom_fetch_models">ཡོད་པའི་དཔེ་ཚད་ཚུ་ལེན།</string>
+    <string name="settings_connections_custom_add_selected">སེལ་འཐུ་འབད་ཡོད་པ་ཁ་སྐོང་འབད (%1$d)</string>
+    <string name="settings_connections_custom_create">བྱིན་མི་གསར་བཟོ།</string>
+    <string name="settings_connections_custom_footer">བྱིན་མི་འདི་ %1$s གུ་ཡོད་པའི་ opencode.json ནང་བསྲུངས་ཞིནམ་ལས་ རང་བཞིན་གྱིས་བསྐྱར་མངོན་འོང་།</string>
+    <string name="settings_connections_custom_badge">རང་གི</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="other">དཔེ་ཚད་ %1$d</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">དཔེ་ཚད་གང་ཡང་མ་ཐོབ།</string>
+    <string name="settings_connections_custom_models_required">དཔེ་ཚད་ཉུང་མཐའ་གཅིག་ཁ་སྐོང་འབད།</string>
+    <string name="settings_connections_custom_model_id_required">དཔེ་ཚད་ཀྱི་ ID ཅིག་འཇུག།</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s འདི་ཐེངས་གཉིས་བཀོད་ཡོད།</string>
+    <string name="settings_connections_custom_id_required">བྱིན་མིའི་ ID ཅིག་འཇུག།</string>
+    <string name="settings_connections_custom_id_invalid">ཡིག་ཆུང་དང་ ཨང་ཀི་ ཐིག་ཆུང་ ཐིག་རྒྱུན་ དེ་ལས་ ཐིག་འོག་ཚུ་ལག་ལེན་འཐབ། འགོ་བཙུགས་ཚུགས་པ་ ཡིག་ཆུང་ཡང་ན་ ཨང་ཀི་ཨིན་དགོ།</string>
+    <string name="settings_connections_custom_id_exists">ID འདི་དང་ལྡན་པའི་བྱིན་མི་ཅིག་ ཧེ་མ་ལས་ཡོད་ཡོད།</string>
+    <string name="settings_connections_custom_url_required">གཞི་རྩའི་ URL ཅིག་འཇུག།</string>
+    <string name="settings_connections_custom_url_invalid">ཕན་ཐོགས་ཅན་གྱི་ HTTP ཡང་ན་ HTTPS གཞི་རྩའི་ URL ཅིག་འཇུག།</string>
+    <string name="settings_connections_custom_url_insecure">HTTP རྐྱངམ་ཅིག་ ཉེ་འཁོར་ཡང་ན་ སྒེར་གྱི་ཡོངས་འབྲེལ་གྱི་ཁ་བྱང་ཚུ་ལུ་རྐྱངམ་ཅིག་ཆོགཔ་ཨིན།</string>
+    <string name="settings_connections_custom_key_required">API ལྡེ་མིག་ཅིག་འཇུག།</string>
+    <string name="settings_connections_custom_key_invalid">API ལྡེ་མིག་ནང་ ཆོག་མཆན་མེད་པའི་ཡིག་རྟགས་ཚུ་ཡོད།</string>
+    <string name="settings_connections_custom_edit_provider">བྱིན་མི་ཞུན་དག་འབད།</string>
+    <string name="settings_connections_custom_edit_description">OpenAI དང་མཐུན་པའི་བྱིན་མི་འདི་ཞུན་དག་འབད། འདི་ སར་བར་གྱི་ opencode.json ནང་ བསྲུངས་ཡོདཔ་ཨིན།</string>
+    <string name="settings_connections_custom_save_changes">བསྒྱུར་བཅོས་སྲུང་སྐྱོབས་འབད་བ</string>
+    <string name="settings_connections_custom_delete">བྱིན་མི་བཏོན་གཏང་།</string>
+    <string name="settings_connections_custom_delete_title">%1$s བཏོན་གཏང་ནི་ཨིན་ན?</string>
+    <string name="settings_connections_custom_delete_message">བྱིན་མི་འདི་ སར་བར་གྱི་ opencode.json ལས་ བཏོན་གཏང་ཡོདཔ་དང་ དེ་གི་དཔེ་ཚད་ཚུ་ ལོག་སྟེ་ཐོབ་མི་ཚུགས།</string>
+    <string name="settings_connections_custom_key_keep_placeholder">ད་ལྟོའི་ལྡེ་མིག་བཞག་ནི་ཨིན་ན་ སྟོང་པ་བཞག</string>
     <!-- Shared values -->
     <string name="settings_value_on">ཨོན།</string>
     <string name="settings_value_off">ཨོཕ།</string>

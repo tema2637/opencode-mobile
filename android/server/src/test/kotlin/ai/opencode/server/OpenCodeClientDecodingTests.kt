@@ -933,9 +933,7 @@ class OpenCodeClientDecodingTests {
               ]}
             ]}
         """.trimIndent()
-        assertEquals(listOf("msg_a-text-0"), decode(page).map { it.id })
         withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
-            shared(SharedKeys.showThinking).set(true)
             assertEquals(
                 listOf(
                     OpenCodeTranscriptItem.Reasoning("msg_a-reasoning-1", "Check the tests first."),
@@ -943,6 +941,8 @@ class OpenCodeClientDecodingTests {
                 ),
                 decode(page),
             )
+            shared(SharedKeys.showThinking).set(false)
+            assertEquals(listOf("msg_a-text-0"), decode(page).map { it.id })
         }
     }
 
@@ -962,7 +962,7 @@ class OpenCodeClientDecodingTests {
             """.trimIndent(),
         )
 
-        assertEquals(4, items.size)
+        assertEquals(5, items.size)
         val calls = toolCalls(items)
         val shell = calls.firstOrNull { it.callID == "sh_1" }
         val failedShell = calls.firstOrNull { it.callID == "sh_2" }

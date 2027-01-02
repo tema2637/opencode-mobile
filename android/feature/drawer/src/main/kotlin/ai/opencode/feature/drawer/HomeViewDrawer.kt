@@ -8,6 +8,8 @@ import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeRadius
+import ai.opencode.core.ui.openCodeStyleBackdrop
+import androidx.compose.ui.draw.drawBehind
 import ai.opencode.feature.drawer.list.DrawerOtherServer
 import ai.opencode.feature.drawer.list.DrawerSessionListOptions
 import ai.opencode.server.ServerSharedKeys
@@ -311,10 +313,22 @@ fun HomeDrawer(
         )
     }
 
+    val drawerStyle = OpenCodeTheme.style.style
+    val drawerBackdrop = OpenCodeTheme.backdrop
+    val drawerCanvas = colors.drawerCanvas
+    val intensity by remember { shared(ai.opencode.core.ui.ThemeSharedKeys.backdropIntensity).flow }.collectAsState()
     Box(
         modifier
             .fillMaxSize()
-            .background(colors.drawerCanvas)
+            .background(drawerCanvas)
+            // The style's pattern, held still and washed out under the canvas, so the list stays readable.
+            .then(
+                if (drawerStyle.hasBackdrop && drawerBackdrop != null && intensity > 0) {
+                    Modifier
+                        .openCodeStyleBackdrop(drawerStyle, colors, androidx.compose.ui.graphics.RectangleShape, drawerBackdrop)
+                        .drawBehind { drawRect(drawerCanvas.copy(alpha = 1f - 0.0028f * intensity.coerceAtMost(120))) }
+                } else Modifier,
+            )
             // TalkBack reads top to bottom, list and bottom bar: the title and search, the list,
             // then New Session and Settings. The bands lie over the full-height list, so without an
             // order TalkBack read the controls first.

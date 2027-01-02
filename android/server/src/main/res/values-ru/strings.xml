@@ -80,7 +80,7 @@
     <string name="server_error_archiving_unsupported">Этот сервер не поддерживает архивацию. Обновите OpenCode на компьютере.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">У OpenCode нет доступа к устройствам в локальной сети. В настройках разрешите OpenCode доступ к устройствам поблизости и попробуйте снова.</string>
+    <string name="server_local_network_denied">У Kaleido нет доступа к устройствам в локальной сети. В настройках разрешите Kaleido доступ к устройствам поблизости и попробуйте снова.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Сессия без названия</string>
@@ -127,6 +127,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Этот код сопряжения устарел или уже использован. Ссылки сопряжения одноразовые и быстро устаревают — предпросмотр ссылок в «Сообщениях» или Slack может их использовать. Получите новый код в OpenCode Desktop (Настройки › Сопряжение) или выполните `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Не удалось создать пару: этот сервер не поддерживает ссылки сопряжения. Обновите OpenCode Desktop или CLI на компьютере либо добавьте сервер вручную.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Этот сервер не поддерживает своих провайдеров.</string>
+    <string name="server_error_provider_config_invalid">Не удалось прочитать opencode.json на сервере.</string>
+    <string name="server_error_provider_exists">Провайдер с таким ID уже существует.</string>
+    <string name="server_error_provider_models_invalid">Провайдер вернул модели в неожиданном формате.</string>
+    <string name="server_error_provider_models_unauthorized">Провайдер отклонил ключ API.</string>
+    <string name="server_error_insecure_url">Для этого адреса HTTP без шифрования не разрешён.</string>
+    <string name="server_error_provider_missing">Этот провайдер больше не в opencode.json.</string>
+    <string name="server_error_provider_key_missing">У этого провайдера нет сохранённого ключа API. Введите его, чтобы продолжить.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Введите корректный URL сервера с HTTP или HTTPS.</string>

@@ -74,7 +74,7 @@
     <string name="server_error_archiving_unsupported">Ovaj server ne podržava arhiviranje. Ažuriraj OpenCode na svom računaru.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nema dozvolu za pristup uređajima na lokalnoj mreži. U postavkama uključi dozvolu Uređaji u blizini za OpenCode pa pokušaj ponovo.</string>
+    <string name="server_local_network_denied">Kaleido nema dozvolu za pristup uređajima na lokalnoj mreži. U postavkama uključi dozvolu Uređaji u blizini za Kaleido pa pokušaj ponovo.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesija bez naslova</string>
@@ -121,6 +121,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ovaj kod za uparivanje je istekao ili je već iskorišten. Linkovi za uparivanje važe samo jednom i brzo ističu — pregledi linkova u Porukama ili Slacku mogu ih iskoristiti. Uzmi novi kod u Postavke › Uparivanje u aplikaciji OpenCode Desktop ili pokreni `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Uparivanje nije uspjelo jer ovaj server ne podržava linkove za uparivanje. Ažuriraj OpenCode Desktop ili CLI na svom računaru, ili unesi server ručno.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Ovaj server ne podržava prilagođene provajdere.</string>
+    <string name="server_error_provider_config_invalid">opencode.json na serveru nije mogao biti pročitan.</string>
+    <string name="server_error_provider_exists">Provajder s ovim ID-om već postoji.</string>
+    <string name="server_error_provider_models_invalid">Provajder je vratio modele u neočekivanom formatu.</string>
+    <string name="server_error_provider_models_unauthorized">Provajder je odbio API ključ.</string>
+    <string name="server_error_insecure_url">Običan HTTP nije dozvoljen za ovu adresu.</string>
+    <string name="server_error_provider_missing">Ovog provajdera više nema u opencode.json.</string>
+    <string name="server_error_provider_key_missing">Ovaj provajder nema sačuvan API ključ. Unesi ga da nastaviš.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Unesi važeći HTTP ili HTTPS URL servera.</string>

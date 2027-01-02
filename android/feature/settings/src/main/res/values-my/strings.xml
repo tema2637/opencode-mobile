@@ -55,7 +55,7 @@
     <string name="settings_notifications_level_all">အရာအားလုံး</string>
     <string name="settings_notifications_level_attention">မိမိကို လိုအပ်သည့်အခါမှသာ</string>
     <string name="settings_notifications_off_footer">စက်ရှင်တစ်ခု ပြီးဆုံးသည့်အခါ၊ မေးခွန်းမေးသည့်အခါ သို့မဟုတ် ခွင့်ပြုချက် လိုအပ်သည့်အခါ အကြောင်းကြားချက် ရယူပါ။</string>
-    <string name="settings_notifications_blocked_footer">Android ဆက်တင်များတွင် OpenCode အတွက် အကြောင်းကြားချက်များကို ပိတ်ထားသည်။</string>
+    <string name="settings_notifications_blocked_footer">Android ဆက်တင်များတွင် Kaleido အတွက် အကြောင်းကြားချက်များကို ပိတ်ထားသည်။</string>
     <string name="settings_notifications_unsupported_footer">ဤဆာဗာသည် အကြောင်းကြားချက်များကို မပံ့ပိုးပါ။ သင့်ကွန်ပျူတာတွင် OpenCode ကို အပ်ဒိတ်လုပ်ပါ။</string>
     <string name="settings_notifications_open_android_settings">Android ဆက်တင်များကို ဖွင့်ပါ</string>
 
@@ -168,6 +168,54 @@
     <string name="settings_connections_sign_out_title">နေရာအားလုံးတွင် %1$s မှ အကောင့်ထွက်မလား?</string>
     <string name="settings_connections_remove_description">%1$s သည် %2$s တွင် ဤအကောင့်ကို ဆက်လက်အသုံးပြုတော့မည် မဟုတ်ပါ။</string>
     <string name="settings_connections_needs_sign_in">အကောင့်ဝင်ရန် လိုအပ်သည်</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">ကိုယ်ပိုင် ဝန်ဆောင်မှုပေးသူ ထည့်ပါ</string>
+    <string name="settings_connections_custom_description">OpenAI နှင့် ကိုက်ညီသော ဝန်ဆောင်မှုပေးသူကို ထည့်ပါ။ ၎င်းကို ဆာဗာပေါ်ရှိ opencode.json တွင် သိမ်းဆည်းပါသည်။</string>
+    <string name="settings_connections_custom_loading_config">ဖွဲ့စည်းမှုကို တင်နေသည်…</string>
+    <string name="settings_connections_custom_provider_id_label">ဝန်ဆောင်မှုပေးသူ ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">ပြသမည့်အမည်</string>
+    <string name="settings_connections_custom_display_name_placeholder">ကျွန်ုပ်၏ ဝန်ဆောင်မှုပေးသူ</string>
+    <string name="settings_connections_custom_protocol_header">API ပရိုတိုကော</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Base URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">မော်ဒယ်များ</string>
+    <string name="settings_connections_custom_model_id_label">မော်ဒယ် ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">မော်ဒယ်အမည်</string>
+    <string name="settings_connections_custom_model_name_placeholder">ချန်လှပ်ထားနိုင်သော အမည်</string>
+    <string name="settings_connections_custom_remove_model">မော်ဒယ်ကို ဖယ်ရှားပါ</string>
+    <string name="settings_connections_custom_add_model">မော်ဒယ်ထည့်ပါ</string>
+    <string name="settings_connections_custom_fetch_models">ရနိုင်သော မော်ဒယ်များကို ရယူပါ</string>
+    <string name="settings_connections_custom_add_selected">ရွေးထားသည် (%1$d) ထည့်ပါ</string>
+    <string name="settings_connections_custom_create">ဝန်ဆောင်မှုပေးသူ ဖန်တီးပါ</string>
+    <string name="settings_connections_custom_footer">ဝန်ဆောင်မှုပေးသူကို %1$s ပေါ်ရှိ opencode.json တွင် သိမ်းဆည်းပြီး အလိုအလျောက် ပြန်တင်ပါသည်။</string>
+    <string name="settings_connections_custom_badge">ကိုယ်ပိုင်</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="other">မော်ဒယ် %1$d ခု</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">မော်ဒယ်များ မတွေ့ပါ။</string>
+    <string name="settings_connections_custom_models_required">မော်ဒယ် အနည်းဆုံး တစ်ခု ထည့်ပါ။</string>
+    <string name="settings_connections_custom_model_id_required">မော်ဒယ် ID ထည့်ပါ။</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s ကို နှစ်ကြိမ် ထည့်ထားသည်။</string>
+    <string name="settings_connections_custom_id_required">ဝန်ဆောင်မှုပေးသူ ID ထည့်ပါ။</string>
+    <string name="settings_connections_custom_id_invalid">အက္ခရာအသေးစာလုံး၊ ဂဏန်း၊ အစက်၊ မျဉ်းတို နှင့် အောက်မျဉ်းတို့ကို သုံးပါ၊ အက္ခရာ သို့မဟုတ် ဂဏန်းဖြင့် စတင်ရမည်။</string>
+    <string name="settings_connections_custom_id_exists">ဤ ID နှင့် ဝန်ဆောင်မှုပေးသူ ရှိပြီးဖြစ်သည်။</string>
+    <string name="settings_connections_custom_url_required">Base URL ထည့်ပါ။</string>
+    <string name="settings_connections_custom_url_invalid">မှန်ကန်သော HTTP သို့မဟုတ် HTTPS base URL ထည့်ပါ။</string>
+    <string name="settings_connections_custom_url_insecure">ရိုးရိုး HTTP ကို local သို့မဟုတ် ကိုယ်ပိုင်ကွန်ရက် လိပ်စာများအတွက်သာ ခွင့်ပြုသည်။</string>
+    <string name="settings_connections_custom_key_required">API သော့ ထည့်ပါ။</string>
+    <string name="settings_connections_custom_key_invalid">API သော့တွင် ခွင့်မပြုသော အက္ခရာများ ပါဝင်သည်။</string>
+    <string name="settings_connections_custom_edit_provider">ဝန်ဆောင်မှုပေးသူကို တည်းဖြတ်ပါ။</string>
+    <string name="settings_connections_custom_edit_description">OpenAI နှင့် ကိုက်ညီသော ဤဝန်ဆောင်မှုပေးသူကို တည်းဖြတ်ပါ။ ၎င်းကို ဆာဗာပေါ်ရှိ opencode.json တွင် သိမ်းဆည်းထားသည်။</string>
+    <string name="settings_connections_custom_save_changes">ပြောင်းလဲမှုများကို သိမ်းဆည်းပါ။</string>
+    <string name="settings_connections_custom_delete">ဝန်ဆောင်မှုပေးသူကို ဖျက်ပါ။</string>
+    <string name="settings_connections_custom_delete_title">%1$s ကို ဖျက်မည်လား။</string>
+    <string name="settings_connections_custom_delete_message">ဝန်ဆောင်မှုပေးသူကို ဆာဗာပေါ်ရှိ opencode.json မှ ဖယ်ရှားမည်ဖြစ်ပြီး ၎င်း၏ မော်ဒယ်များကို ဆက်အသုံးပြု၍ မရတော့ပါ။</string>
+    <string name="settings_connections_custom_key_keep_placeholder">လက်ရှိသော့ကို ဆက်ထားရန် ကွက်လပ်ထားပါ။</string>
     <!-- Shared values -->
     <string name="settings_value_on">ဖွင့်</string>
     <string name="settings_value_off">ပိတ်</string>

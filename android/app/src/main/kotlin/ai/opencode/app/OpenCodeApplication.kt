@@ -29,6 +29,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.devtools.DevToolsClient
 import ai.opencode.feature.settings.AppVersion
+import ai.opencode.feature.settings.update.AppUpdateClient
 import ai.opencode.feature.system.liveactivity.DictationLiveActivityClient
 import ai.opencode.feature.system.liveactivity.SessionLiveActivityClient
 import ai.opencode.feature.system.liveactivity.VoiceLiveActivityClient
@@ -140,6 +141,8 @@ class OpenCodeApplication : Application(), Configuration.Provider {
         // thread. Resolved after AppDependencies so the recorder gets the installed uploader.
         val voiceCallLog = dependency(VoiceCallLogClient)
         launchScope.launch(Dispatchers.IO) { voiceCallLog.recoverInterrupted() }
+        // Visual-channel OTA: a silent check feeds Settings › Updates for the rest of the process.
+        dependency(AppUpdateClient).checkIfIdle()
         // Remembered image shapes are read off the main thread.
         AgentImageSizeCache.live.warm()
         MediaReferenceClient.warmLiveSizes()

@@ -55,7 +55,7 @@
     <string name="settings_notifications_level_all">អ្វីគ្រប់យ៉ាង</string>
     <string name="settings_notifications_level_attention">តែពេលត្រូវការខ្ញុំ</string>
     <string name="settings_notifications_off_footer">ទទួលការជូនដំណឹងនៅពេលសម័យបញ្ចប់ សួរសំណួរ ឬត្រូវការការអនុញ្ញាត។</string>
-    <string name="settings_notifications_blocked_footer">ការជូនដំណឹងត្រូវបានបិទសម្រាប់ OpenCode នៅក្នុងការកំណត់ Android។</string>
+    <string name="settings_notifications_blocked_footer">ការជូនដំណឹងត្រូវបានបិទសម្រាប់ Kaleido នៅក្នុងការកំណត់ Android។</string>
     <string name="settings_notifications_unsupported_footer">ម៉ាស៊ីនមេនេះមិនគាំទ្រការជូនដំណឹងទេ។ ធ្វើបច្ចុប្បន្នភាព OpenCode នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
     <string name="settings_notifications_open_android_settings">បើកការកំណត់ Android</string>
 
@@ -168,6 +168,54 @@
     <string name="settings_connections_sign_out_title">ចេញពីគណនី %1$s នៅគ្រប់ទីកន្លែង?</string>
     <string name="settings_connections_remove_description">%1$s នឹងឈប់ប្រើគណនីនេះនៅលើ %2$s។</string>
     <string name="settings_connections_needs_sign_in">ត្រូវការចូលគណនី</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">បន្ថែមអ្នកផ្តល់សេវាផ្ទាល់ខ្លួន</string>
+    <string name="settings_connections_custom_description">បន្ថែមអ្នកផ្តល់សេវាដែលត្រូវនឹង OpenAI។ វានឹងរក្សាទុកក្នុង opencode.json នៅលើម៉ាស៊ីនមេ។</string>
+    <string name="settings_connections_custom_loading_config">កំពុងផ្ទុកការកំណត់…</string>
+    <string name="settings_connections_custom_provider_id_label">លេខសម្គាល់អ្នកផ្តល់សេវា</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">ឈ្មោះបង្ហាញ</string>
+    <string name="settings_connections_custom_display_name_placeholder">អ្នកផ្តល់សេវារបស់ខ្ញុំ</string>
+    <string name="settings_connections_custom_protocol_header">ពិធីការ API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Base URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">ម៉ូដែល</string>
+    <string name="settings_connections_custom_model_id_label">លេខសម្គាល់ម៉ូដែល</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">ឈ្មោះម៉ូដែល</string>
+    <string name="settings_connections_custom_model_name_placeholder">ឈ្មោះជាជម្រើស</string>
+    <string name="settings_connections_custom_remove_model">ដកម៉ូដែលចេញ</string>
+    <string name="settings_connections_custom_add_model">បន្ថែមម៉ូដែល</string>
+    <string name="settings_connections_custom_fetch_models">ទាញយកម៉ូដែលដែលមាន</string>
+    <string name="settings_connections_custom_add_selected">បន្ថែមអ្វីដែលបានជ្រើសរើស (%1$d)</string>
+    <string name="settings_connections_custom_create">បង្កើតអ្នកផ្តល់សេវា</string>
+    <string name="settings_connections_custom_footer">អ្នកផ្តល់សេវាត្រូវរក្សាទុកក្នុង opencode.json នៅលើ %1$s ហើយផ្ទុកឡើងវិញដោយស្វ័យប្រវត្តិ។</string>
+    <string name="settings_connections_custom_badge">ផ្ទាល់ខ្លួន</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="other">ម៉ូដែល %1$d</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">រកមិនឃើញម៉ូដែលទេ។</string>
+    <string name="settings_connections_custom_models_required">បន្ថែមម៉ូដែលយ៉ាងតិចមួយ។</string>
+    <string name="settings_connections_custom_model_id_required">បញ្ចូលលេខសម្គាល់ម៉ូដែល។</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s បានបញ្ជីពីរដង។</string>
+    <string name="settings_connections_custom_id_required">បញ្ចូលលេខសម្គាល់អ្នកផ្តល់សេវា។</string>
+    <string name="settings_connections_custom_id_invalid">ប្រើអក្សរតូច លេខ ចំណុច សញ្ញាដាច់ៗ និងសញ្ញាគូសក្រោម ដោយចាប់ផ្តើមដោយអក្សរ ឬលេខ។</string>
+    <string name="settings_connections_custom_id_exists">មានអ្នកផ្តល់សេវាដែលមានលេខសម្គាល់នេះរួចហើយ។</string>
+    <string name="settings_connections_custom_url_required">បញ្ចូល Base URL។</string>
+    <string name="settings_connections_custom_url_invalid">បញ្ចូល Base URL ត្រឹមត្រូវជា HTTP ឬ HTTPS។</string>
+    <string name="settings_connections_custom_url_insecure">HTTP ធម្មតាអនុញ្ញាតតែសម្រាប់អាសយដ្ឋានបណ្តាញមូលដ្ឋាន ឬឯកជនប៉ុណ្ណោះ។</string>
+    <string name="settings_connections_custom_key_required">បញ្ចូលសោ API។</string>
+    <string name="settings_connections_custom_key_invalid">សោ API មានតួអក្សរដែលមិនត្រូវបានអនុញ្ញាត។</string>
+    <string name="settings_connections_custom_edit_provider">កែសម្រួលអ្នកផ្តល់សេវា</string>
+    <string name="settings_connections_custom_edit_description">កែសម្រួលអ្នកផ្តល់សេវាដែលត្រូវគ្នានឹង OpenAI នេះ។ វាត្រូវបានរក្សាទុកទៅ opencode.json នៅលើម៉ាស៊ីនមេ។</string>
+    <string name="settings_connections_custom_save_changes">រក្សាទុកការផ្លាស់ប្តូរ</string>
+    <string name="settings_connections_custom_delete">លុបអ្នកផ្តល់សេវា</string>
+    <string name="settings_connections_custom_delete_title">លុប %1$s?</string>
+    <string name="settings_connections_custom_delete_message">អ្នកផ្តល់សេវាត្រូវបានដកចេញពី opencode.json នៅលើម៉ាស៊ីនមេ ហើយម៉ូដែលរបស់វាមិនអាចប្រើបានទៀតទេ។</string>
+    <string name="settings_connections_custom_key_keep_placeholder">ទុកទទេ ដើម្បីរក្សាសោបច្ចុប្បន្ន</string>
     <!-- Shared values -->
     <string name="settings_value_on">បើក</string>
     <string name="settings_value_off">បិទ</string>

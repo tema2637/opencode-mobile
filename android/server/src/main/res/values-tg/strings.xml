@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">Ин сервер архивкуниро дастгирӣ намекунад. OpenCode-ро дар компютери худ навсозӣ кунед.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode барои дастрасӣ ба дастгоҳҳои шабакаи маҳаллии шумо иҷозат надорад. Дар танзимотҳо «Дастгоҳҳои наздик»-ро барои OpenCode фаъол кунед ва аз нав кӯшиш кунед.</string>
+    <string name="server_local_network_denied">Kaleido барои дастрасӣ ба дастгоҳҳои шабакаи маҳаллии шумо иҷозат надорад. Дар танзимотҳо «Дастгоҳҳои наздик»-ро барои Kaleido фаъол кунед ва аз нав кӯшиш кунед.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Сессияи беном</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Муҳлати ин рамзи ҷуфткунӣ гузаштааст ё он аллакай истифода шудааст. Пайвандҳои ҷуфткунӣ танҳо як бор кор мекунанд ва муҳлаташон зуд мегузарад — пешнамоиши истинод дар Messages ё Slack метавонад онҳоро истифода барад. Дар OpenCode Desktop аз Танзимотҳо › Ҷуфткунӣ рамзи нав гиред ё `opencode pair --remote`-ро иҷро кунед.</string>
     <string name="server_error_pairing_unsupported">Ҷуфтшавӣ нашуд, зеро ин сервер пайвандҳои ҷуфткуниро дастгирӣ намекунад. Дар компютери худ OpenCode Desktop ё CLI-ро навсозӣ кунед ё серверро дастӣ ворид кунед.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Ин сервер таъминкунандагони фармоиширо дастгирӣ намекунад.</string>
+    <string name="server_error_provider_config_invalid">opencode.json-и сервер хонда нашуд.</string>
+    <string name="server_error_provider_exists">Таъминкунандае бо ин ID аллакай вуҷуд дорад.</string>
+    <string name="server_error_provider_models_invalid">Таъминкунанда моделҳоро дар шакли ғайричашмдошт баргардонд.</string>
+    <string name="server_error_provider_models_unauthorized">Таъминкунанда API калидро рад кард.</string>
+    <string name="server_error_insecure_url">Барои ин суроға HTTP-и оддӣ иҷозат дода намешавад.</string>
+    <string name="server_error_provider_missing">Ин таъминкунанда дигар дар opencode.json нест.</string>
+    <string name="server_error_provider_key_missing">Ин таъминкунанда API калиди захирашуда надорад. Барои давом додан калидеро ворид кунед.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">URL-и дурусти HTTP ё HTTPS-и серверро ворид кунед.</string>

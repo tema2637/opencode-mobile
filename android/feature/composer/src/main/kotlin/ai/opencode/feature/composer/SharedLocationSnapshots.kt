@@ -150,10 +150,10 @@ internal class SharedLocationSnapshots(private val context: Context) {
         private const val LIGHT_LAND = 0xFFF2EFE9.toInt()
         private const val DARK_WATER = 0xFF1C2127.toInt()
 
-        /** “OpenCode/1.2 (Android; ai.opencode)”: the OSM tile policy wants the app named. */
+        /** "Kaleido/1.2 (Android; ai.opencode)": the OSM tile policy wants the app named. */
         private fun userAgent(context: Context): String {
             val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "1"
-            return "OpenCode/$version (Android; ${context.packageName})"
+            return "Kaleido/$version (Android; ${context.packageName})"
         }
 
         /** Inverted, then hue-turned 180° so water stays blue and parks green, and dimmed a little. */

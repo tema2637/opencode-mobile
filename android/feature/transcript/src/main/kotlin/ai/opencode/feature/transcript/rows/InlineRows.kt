@@ -81,18 +81,17 @@ data class InlineToolRow(
     val repeatCount: Int?
         get() = ((kind as? Kind.Tool)?.call?.metadata?.get(REPEAT_COUNT) as? OpenCodeJSONValue.Number)?.value?.toInt()
 
-    /** Whether the row starts with its detail open at [verbosity]: shell output, file changes and thoughts at High. */
-    fun startsOpen(verbosity: TranscriptVerbosity): Boolean {
-        if (verbosity != TranscriptVerbosity.High) return false
-        return when (kind) {
-            is Kind.Tool -> {
-                val call = kind.call
-                if (call.isShell) call.output.isNotEmpty() || call.error != null
-                else call.isEdit && (call.fileChanges.any { it.patch != null } || call.input.obj?.get("oldString") != null || call.name == "write" || call.error != null)
-            }
-            is Kind.Thought -> true
-            is Kind.Reads, is Kind.Notice -> false
+    /** Whether the row starts with its detail open at [verbosity]: shell output and file changes at High; thoughts stay closed. */
+    fun startsOpen(verbosity: TranscriptVerbosity): Boolean = when (kind) {
+        is Kind.Tool -> {
+            val call = kind.call
+            verbosity == TranscriptVerbosity.High && (if (call.isShell) {
+                call.output.isNotEmpty() || call.error != null
+            } else {
+                call.isEdit && (call.fileChanges.any { it.patch != null } || call.input.obj?.get("oldString") != null || call.name == "write" || call.error != null)
+            })
         }
+        is Kind.Thought, is Kind.Reads, is Kind.Notice -> false
     }
 
     companion object {

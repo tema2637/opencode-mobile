@@ -92,7 +92,7 @@
     <string name="server_error_archiving_unsupported">لا يدعم هذا الخادم الأرشفة. حدّث OpenCode على الكمبيوتر.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">لا يُسمح لتطبيق OpenCode بالوصول إلى الأجهزة على شبكتك المحلية. فعّل «الأجهزة القريبة» لتطبيق OpenCode في الإعدادات، ثم حاول مرة أخرى.</string>
+    <string name="server_local_network_denied">لا يُسمح لتطبيق Kaleido بالوصول إلى الأجهزة على شبكتك المحلية. فعّل «الأجهزة القريبة» لتطبيق Kaleido في الإعدادات، ثم حاول مرة أخرى.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">جلسة بلا عنوان</string>
@@ -139,6 +139,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">انتهت صلاحية رمز الإقران هذا أو تم استخدامه بالفعل. تعمل روابط الإقران مرة واحدة وتنتهي صلاحيتها سريعًا، وقد تستهلكها معاينات الروابط في الرسائل أو Slack. احصل على رمز جديد من الإعدادات › الإقران في OpenCode Desktop أو شغّل `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">تعذّر الإقران لأن هذا الخادم لا يدعم روابط الإقران. حدّث OpenCode Desktop أو CLI على جهاز الكمبيوتر، أو أدخل الخادم يدويًا.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">هذا الخادم لا يدعم الموفرين المخصصين.</string>
+    <string name="server_error_provider_config_invalid">تعذّرت قراءة opencode.json على الخادم.</string>
+    <string name="server_error_provider_exists">يوجد موفر بهذا المعرّف بالفعل.</string>
+    <string name="server_error_provider_models_invalid">أعاد الموفر النماذج بتنسيق غير متوقع.</string>
+    <string name="server_error_provider_models_unauthorized">رفض الموفر مفتاح API.</string>
+    <string name="server_error_insecure_url">لا يُسمح بـ HTTP غير المشفر لهذا العنوان.</string>
+    <string name="server_error_provider_missing">هذا الموفر لم يعد موجودًا في opencode.json.</string>
+    <string name="server_error_provider_key_missing">لا يوجد مفتاح API محفوظ لهذا الموفر. أدخل مفتاحًا للمتابعة.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">أدخل عنوان URL صالحًا لخادم HTTP أو HTTPS.</string>

@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">Bu server arxivləməni dəstəkləmir. Kompüterinizdə OpenCode-u yeniləyin.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode-un yerli şəbəkənizdəki cihazlara qoşulmasına icazə verilməyib. Tənzimləmələrdə OpenCode üçün Yaxınlıqdakı cihazlar icazəsini aktivləşdirin və yenidən cəhd edin.</string>
+    <string name="server_local_network_denied">Kaleido-un yerli şəbəkənizdəki cihazlara qoşulmasına icazə verilməyib. Tənzimləmələrdə Kaleido üçün Yaxınlıqdakı cihazlar icazəsini aktivləşdirin və yenidən cəhd edin.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Adsız sessiya</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Bu cütləşdirmə kodunun müddəti bitib və ya artıq istifadə edilib. Cütləşdirmə linkləri bir dəfə işləyir və vaxtı tez bitir — Messages və ya Slack-dəki link önbaxışları onları istifadə edib bitirə bilər. OpenCode Masaüstü tətbiqində Tənzimləmələr › Cütləşdirmə bölməsindən yeni kod alın və ya `opencode pair --remote` əmrini işə salın.</string>
     <string name="server_error_pairing_unsupported">Bu server cütləşdirmə linklərini dəstəkləmədiyi üçün cütləşdirmək mümkün olmadı. Kompüterinizdə OpenCode Desktop və ya CLI-ı yeniləyin, yaxud serveri əl ilə daxil edin.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Bu server fərdi provayderləri dəstəkləmir.</string>
+    <string name="server_error_provider_config_invalid">Serverin opencode.json faylını oxumaq mümkün olmadı.</string>
+    <string name="server_error_provider_exists">Bu ID ilə provayder artıq mövcuddur.</string>
+    <string name="server_error_provider_models_invalid">Provayder modelləri gözlənilməz formatda qaytardı.</string>
+    <string name="server_error_provider_models_unauthorized">Provayder API açarını qəbul etmədi.</string>
+    <string name="server_error_insecure_url">Bu ünvan üçün sadə HTTP icazəli deyil.</string>
+    <string name="server_error_provider_missing">Bu provayder artıq opencode.json faylında yoxdur.</string>
+    <string name="server_error_provider_key_missing">Bu provayderin saxlanılmış API açarı yoxdur. Davam etmək üçün birini daxil edin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Düzgün HTTP və ya HTTPS server URL-i daxil edin.</string>

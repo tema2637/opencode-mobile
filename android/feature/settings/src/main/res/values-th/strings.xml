@@ -55,7 +55,7 @@
     <string name="settings_notifications_level_all">ทุกอย่าง</string>
     <string name="settings_notifications_level_attention">เฉพาะเมื่อรอคุณดำเนินการ</string>
     <string name="settings_notifications_off_footer">รับการแจ้งเตือนเมื่อเซสชันทำงานเสร็จ มีคำถาม หรือต้องการการอนุญาต</string>
-    <string name="settings_notifications_blocked_footer">การแจ้งเตือนของ OpenCode ปิดอยู่ในการตั้งค่า Android</string>
+    <string name="settings_notifications_blocked_footer">การแจ้งเตือนของ Kaleido ปิดอยู่ในการตั้งค่า Android</string>
     <string name="settings_notifications_unsupported_footer">เซิร์ฟเวอร์นี้ไม่รองรับการแจ้งเตือน อัปเดต OpenCode บนคอมพิวเตอร์ของคุณ</string>
     <string name="settings_notifications_open_android_settings">เปิดการตั้งค่า Android</string>
 
@@ -168,6 +168,54 @@
     <string name="settings_connections_sign_out_title">ออกจากระบบ %1$s ทุกที่ไหม?</string>
     <string name="settings_connections_remove_description">%1$s จะหยุดใช้บัญชีนี้บน %2$s</string>
     <string name="settings_connections_needs_sign_in">ต้องลงชื่อเข้าใช้</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">เพิ่มผู้ให้บริการกำหนดเอง</string>
+    <string name="settings_connections_custom_description">เพิ่มผู้ให้บริการที่รองรับ OpenAI ระบบจะบันทึกไว้ใน opencode.json บนเซิร์ฟเวอร์</string>
+    <string name="settings_connections_custom_loading_config">กำลังโหลดการกำหนดค่า…</string>
+    <string name="settings_connections_custom_provider_id_label">ID ผู้ให้บริการ</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">ชื่อที่แสดง</string>
+    <string name="settings_connections_custom_display_name_placeholder">ผู้ให้บริการของฉัน</string>
+    <string name="settings_connections_custom_protocol_header">โปรโตคอล API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Base URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">โมเดล</string>
+    <string name="settings_connections_custom_model_id_label">ID โมเดล</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">ชื่อโมเดล</string>
+    <string name="settings_connections_custom_model_name_placeholder">ชื่อ (ไม่บังคับ)</string>
+    <string name="settings_connections_custom_remove_model">เอาโมเดลออก</string>
+    <string name="settings_connections_custom_add_model">เพิ่มโมเดล</string>
+    <string name="settings_connections_custom_fetch_models">ดึงโมเดลที่ใช้ได้</string>
+    <string name="settings_connections_custom_add_selected">เพิ่มที่เลือก (%1$d)</string>
+    <string name="settings_connections_custom_create">สร้างผู้ให้บริการ</string>
+    <string name="settings_connections_custom_footer">ผู้ให้บริการจะถูกบันทึกไว้ใน opencode.json บน %1$s และโหลดใหม่ให้อัตโนมัติ</string>
+    <string name="settings_connections_custom_badge">กำหนดเอง</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="other">%1$d โมเดล</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">ไม่พบโมเดล</string>
+    <string name="settings_connections_custom_models_required">เพิ่มอย่างน้อยหนึ่งโมเดล</string>
+    <string name="settings_connections_custom_model_id_required">กรอก ID โมเดล</string>
+    <string name="settings_connections_custom_model_duplicate">มี %1$s ซ้ำสองครั้ง</string>
+    <string name="settings_connections_custom_id_required">กรอก ID ผู้ให้บริการ</string>
+    <string name="settings_connections_custom_id_invalid">ใช้ตัวพิมพ์เล็ก ตัวเลข จุด ขีดกลาง และขีดล่าง โดยเริ่มด้วยตัวอักษรหรือตัวเลข</string>
+    <string name="settings_connections_custom_id_exists">มีผู้ให้บริการที่ใช้ ID นี้อยู่แล้ว</string>
+    <string name="settings_connections_custom_url_required">กรอก Base URL</string>
+    <string name="settings_connections_custom_url_invalid">กรอก Base URL ที่เป็น HTTP หรือ HTTPS ที่ถูกต้อง</string>
+    <string name="settings_connections_custom_url_insecure">ใช้ HTTP แบบไม่เข้ารหัสได้เฉพาะกับที่อยู่ในเครื่องหรือในเครือข่ายส่วนตัวเท่านั้น</string>
+    <string name="settings_connections_custom_key_required">กรอกคีย์ API</string>
+    <string name="settings_connections_custom_key_invalid">คีย์ API มีอักขระที่ไม่อนุญาต</string>
+    <string name="settings_connections_custom_edit_provider">แก้ไขผู้ให้บริการ</string>
+    <string name="settings_connections_custom_edit_description">แก้ไขผู้ให้บริการที่รองรับ OpenAI รายนี้ ระบบจะบันทึกไว้ใน opencode.json บนเซิร์ฟเวอร์</string>
+    <string name="settings_connections_custom_save_changes">บันทึกการเปลี่ยนแปลง</string>
+    <string name="settings_connections_custom_delete">ลบผู้ให้บริการ</string>
+    <string name="settings_connections_custom_delete_title">ลบ %1$s?</string>
+    <string name="settings_connections_custom_delete_message">ผู้ให้บริการจะถูกลบออกจาก opencode.json บนเซิร์ฟเวอร์ และโมเดลของผู้ให้บริการนี้จะใช้งานไม่ได้อีก</string>
+    <string name="settings_connections_custom_key_keep_placeholder">เว้นว่างไว้เพื่อใช้คีย์เดิม</string>
     <!-- Shared values -->
     <string name="settings_value_on">เปิด</string>
     <string name="settings_value_off">ปิด</string>

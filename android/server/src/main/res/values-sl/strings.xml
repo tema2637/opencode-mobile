@@ -80,7 +80,7 @@
     <string name="server_error_archiving_unsupported">Ta strežnik ne podpira arhiviranja. Posodobite OpenCode na svojem računalniku.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nima dovoljenja za dostop do naprav v lokalnem omrežju. V nastavitvah za OpenCode omogoči Naprave v bližini in poskusi znova.</string>
+    <string name="server_local_network_denied">Kaleido nima dovoljenja za dostop do naprav v lokalnem omrežju. V nastavitvah za Kaleido omogoči Naprave v bližini in poskusi znova.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Seja brez naslova</string>
@@ -127,6 +127,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ta koda za seznanjanje je potekla ali je bila že uporabljena. Povezave za seznanjanje delujejo le enkrat in hitro potečejo – predogledi povezav v Sporočilih ali Slacku jih lahko porabijo. Pridobite novo kodo v razdelku Nastavitve › Seznanjanje v OpenCode Desktop ali zaženite `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Seznanjanje ni uspelo, ker ta strežnik ne podpira povezav za seznanjanje. Posodobite OpenCode Desktop ali CLI na računalniku ali pa strežnik vnesite ročno.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Ta strežnik ne podpira ponudnikov po meri.</string>
+    <string name="server_error_provider_config_invalid">Strežnikove datoteke opencode.json ni bilo mogoče prebrati.</string>
+    <string name="server_error_provider_exists">Ponudnik s tem ID-jem že obstaja.</string>
+    <string name="server_error_provider_models_invalid">Ponudnik je vrnil modele v nepričakovani obliki.</string>
+    <string name="server_error_provider_models_unauthorized">Ponudnik je zavrnil ključ API.</string>
+    <string name="server_error_insecure_url">Navaden HTTP za ta naslov ni dovoljen.</string>
+    <string name="server_error_provider_missing">Tega ponudnika ni več v opencode.json.</string>
+    <string name="server_error_provider_key_missing">Ta ponudnik nima shranjenega ključa API. Vnesite ga za nadaljevanje.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Vnesite veljaven URL strežnika HTTP ali HTTPS.</string>

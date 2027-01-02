@@ -59,6 +59,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -216,12 +217,15 @@ fun SettingsSection(
         if (description != null) {
             SettingsFooterText(description, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
         }
-        // The desktop's card: flat fill inside a hairline border, small radius.
-        Surface(
-            color = OpenCodeTheme.colors.groupedCard,
-            shape = RoundedCornerShape(OpenCodeRadius.card),
-            border = BorderStroke(1.dp, OpenCodeTheme.colors.border),
-            modifier = Modifier.fillMaxWidth(),
+        val style = OpenCodeTheme.style
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .clip(style.cardShape)
+                .background(style.borderBrush)
+                .padding(1.dp)
+                .clip(style.cardShape)
+                .background(style.cardFill),
         ) {
             Column(Modifier.animateContentSize(MotionRole.Layout.animation(reduceMotion = rememberReduceMotion())), content = rows)
         }

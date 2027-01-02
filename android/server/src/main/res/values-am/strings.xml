@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">ይህ አገልጋይ በማህደር ማስቀመጥን አይደግፍም። በኮምፒውተርዎ ላይ OpenCodeን ያዘምኑ።</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode በአካባቢዎ አውታረ መረብ ያሉ መሣሪያዎችን እንዲያገኝ አልተፈቀደለትም። በቅንብሮች ውስጥ ለOpenCode በአቅራቢያ ያሉ መሣሪያዎችን ፈቃድ ያብሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="server_local_network_denied">Kaleido በአካባቢዎ አውታረ መረብ ያሉ መሣሪያዎችን እንዲያገኝ አልተፈቀደለትም። በቅንብሮች ውስጥ ለKaleido በአቅራቢያ ያሉ መሣሪያዎችን ፈቃድ ያብሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">ርዕስ የሌለው ክፍለ ጊዜ</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">ይህ የማጣመሪያ ኮድ ጊዜው አልፎበታል ወይም አስቀድሞ ጥቅም ላይ ውሏል። የማጣመሪያ አገናኞች አንድ ጊዜ ብቻ ይሰራሉ፣ ጊዜያቸውም በፍጥነት ያልፋል—በMessages ወይም በSlack ውስጥ ያሉ የአገናኝ ቅድመ እይታዎች አስቀድመው ሊጠቀሙባቸው ይችላሉ። በOpenCode ዴስክቶፕ ውስጥ ከቅንብሮች › ማጣመር አዲስ ኮድ ያግኙ ወይም `opencode pair --remote` ያሂዱ።</string>
     <string name="server_error_pairing_unsupported">ይህ አገልጋይ የማጣመሪያ አገናኞችን ስለማይደግፍ ማጣመር አልተቻለም። በኮምፒውተርዎ ላይ OpenCode ዴስክቶፕን ወይም CLIን አዘምን፣ ወይም አገልጋዩን በእጅ አስገባ።</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">ይህ አገልጋይ ብጁ አቅራቢዎችን አይደግፍም።</string>
+    <string name="server_error_provider_config_invalid">የአገልጋዩ opencode.json ማንበብ አልተቻለም።</string>
+    <string name="server_error_provider_exists">በዚህ ID ያለ አቅራቢ አስቀድሞ አለ።</string>
+    <string name="server_error_provider_models_invalid">አቅራቢው ሞዴሎችን ባልተጠበቀ ቅርጸት መለሰ።</string>
+    <string name="server_error_provider_models_unauthorized">አቅራቢው API ቁልፉን አልተቀበለም።</string>
+    <string name="server_error_insecure_url">ለዚህ አድራሻ ተራ HTTP አይፈቀድም።</string>
+    <string name="server_error_provider_missing">ይህ አቅራቢ ከእንግዲህ በopencode.json ውስጥ የለም።</string>
+    <string name="server_error_provider_key_missing">ይህ አቅራቢ የተቀመጠ API ቁልፍ የለውም። ለመቀጠል አንዱን ያስገቡ።</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ትክክለኛ የHTTP ወይም HTTPS አገልጋይ URL አስገባ።</string>

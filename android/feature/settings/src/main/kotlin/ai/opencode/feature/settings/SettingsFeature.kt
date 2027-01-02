@@ -60,6 +60,8 @@ sealed interface SettingsPage {
     /** Settings › Voice › Call History › one call (`VoiceCallReplayView`, `:feature:voice`). */
     data class CallReplay(val log: VoiceCallLog) : SettingsPage
     data object Notifications : SettingsPage
+    /** Settings › Updates: visual-channel OTA (installed and latest build, download, install). */
+    data object Updates : SettingsPage
     data object WhatsNew : SettingsPage
     /** One entry's page in What's New. */
     data class WhatsNewDetail(val entryID: String) : SettingsPage
@@ -298,9 +300,11 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             val child = action.action
             val connected = child is ConnectionsFeature.Action.ConnectFinished && child.status == OpenCodeOAuthStatus.Complete
             val accountChanged = child is ConnectionsFeature.Action.AccountChanged && child.error == null
+            val customProviderCreated = child is ConnectionsFeature.Action.CustomProviderCreated
             when {
                 child is ConnectionsFeature.Action.ModelPicked -> Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ModelChosen(child.model))))
-                connected || accountChanged -> Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ConnectionsChanged)))
+                connected || accountChanged || customProviderCreated ->
+                    Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ConnectionsChanged)))
                 else -> Reduced(state)
             }
         }
@@ -389,6 +393,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
 
 /** The Settings page a What's New action opens. */
 fun WhatsNewEntry.SettingsDestination.settingsPage(): SettingsPage = when (this) {
+    WhatsNewEntry.SettingsDestination.Appearance -> SettingsPage.Appearance
     WhatsNewEntry.SettingsDestination.Themes -> SettingsPage.Themes
     WhatsNewEntry.SettingsDestination.Sessions -> SettingsPage.Sessions
     WhatsNewEntry.SettingsDestination.Connections -> SettingsPage.Connections

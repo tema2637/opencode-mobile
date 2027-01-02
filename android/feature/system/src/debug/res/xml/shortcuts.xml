@@ -19,7 +19,7 @@
         </intent>
     </shortcut>
 
-    <!-- Ask OpenCode (“Ask OpenCode”, “Send a message to OpenCode”, “Tell OpenCode”). -->
+    <!-- Ask Kaleido ("Ask Kaleido", "Send a message to Kaleido", "Tell Kaleido"). -->
     <capability android:name="actions.intent.CREATE_MESSAGE">
         <intent
             android:targetClass="ai.opencode.feature.system.intents.AskOpenCodeActivity"

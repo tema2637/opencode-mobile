@@ -22,6 +22,11 @@ android {
         versionName = providers.environmentVariable("OC_VERSION_NAME").orNull
             ?: ("0.1.0" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Only the ABIs current phones (arm64-v8a) and the emulator (x86_64) run: the other two
+        // WebRTC libraries are ~18 MB of the APK nobody could install.
+        ndk {
+            abiFilters.addAll(listOf("arm64-v8a", "x86_64"))
+        }
     }
     // The release bundle is built unsigned; android-release.yml signs it with the Play upload key.
     buildTypes {
@@ -43,6 +48,21 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             isDebuggable = false
             isProfileable = true
+        }
+        // The fork's OTA channel: the debug package (`ai.opencode.mobilecode.debug`, so the
+        // updater and the fixed signing key keep working) but a release-shaped binary — R8 and
+        // resource shrinking, not debuggable — so the phone runs AOT-optimized code and the APK
+        // is a fraction of the debug size. Ships the release name (Kaleido) and icon; only the
+        // app label differs from debug (`Kaleido Dev`).
+        create("visual") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".debug"
+            matchingFallbacks += "release"
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
     buildFeatures {

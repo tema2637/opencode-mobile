@@ -149,7 +149,8 @@ internal fun SubagentToolView(call: OpenCodeToolCall, subagents: Map<String, Tra
         running -> if (call.status == OpenCodeToolCall.Status.Streaming || childID == null) AgentGlyphState.Phase.Spawning else AgentGlyphState.Phase.Running
         else -> AgentGlyphState.Phase.Done
     }
-    val shape = RoundedCornerShape(TranscriptMetrics.cardCornerRadius)
+    val tokens = OpenCodeTheme.style
+    val shape = if (tokens.style.hasBackdrop) tokens.cardShape else RoundedCornerShape(TranscriptMetrics.cardCornerRadius)
     val failedLabel = stringResource(R.string.transcript_tool_failed)
     val runningLabel = stringResource(R.string.transcript_tool_running)
     val completedLabel = stringResource(R.string.transcript_tool_completed)
@@ -159,7 +160,8 @@ internal fun SubagentToolView(call: OpenCodeToolCall, subagents: Map<String, Tra
             .fillMaxWidth()
             .heightIn(min = TranscriptMetrics.minimumHitSide)
             .clip(shape)
-            .background(colors.userBubble)
+            .background(tokens.bubbleFill)
+            .then(if (tokens.bubbleOutline) Modifier.border(1.dp, tokens.borderBrush, shape) else Modifier)
             .clickable(enabled = isKnown, role = Role.Button, onClickLabel = if (isKnown) stringResource(R.string.transcript_subagent_open_click_label) else null) {
                 if (childID != null) context.send(TranscriptAction.SubagentTapped(childID))
             }

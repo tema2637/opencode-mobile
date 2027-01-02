@@ -57,7 +57,7 @@
     <string name="settings_notifications_level_all">Tutto</string>
     <string name="settings_notifications_level_attention">Solo quando ha bisogno di me</string>
     <string name="settings_notifications_off_footer">Ricevi una notifica quando una sessione termina, fa una domanda o richiede un\'autorizzazione.</string>
-    <string name="settings_notifications_blocked_footer">Le notifiche per OpenCode sono disattivate nelle impostazioni di Android.</string>
+    <string name="settings_notifications_blocked_footer">Le notifiche per Kaleido sono disattivate nelle impostazioni di Android.</string>
     <string name="settings_notifications_unsupported_footer">Questo server non supporta le notifiche. Aggiorna OpenCode sul tuo computer.</string>
     <string name="settings_notifications_open_android_settings">Apri le impostazioni Android</string>
 
@@ -174,6 +174,56 @@
     <string name="settings_connections_sign_out_title">Disconnettersi da %1$s ovunque?</string>
     <string name="settings_connections_remove_description">%1$s smetterà di usare questo account su %2$s.</string>
     <string name="settings_connections_needs_sign_in">Richiede l\'accesso</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Aggiungi provider personalizzato</string>
+    <string name="settings_connections_custom_description">Aggiungi un provider compatibile con OpenAI. Viene salvato in opencode.json sul server.</string>
+    <string name="settings_connections_custom_loading_config">Caricamento configurazione…</string>
+    <string name="settings_connections_custom_provider_id_label">ID provider</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Nome visualizzato</string>
+    <string name="settings_connections_custom_display_name_placeholder">Il mio provider</string>
+    <string name="settings_connections_custom_protocol_header">Protocollo API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">URL di base</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modelli</string>
+    <string name="settings_connections_custom_model_id_label">ID modello</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Nome del modello</string>
+    <string name="settings_connections_custom_model_name_placeholder">Nome facoltativo</string>
+    <string name="settings_connections_custom_remove_model">Rimuovi modello</string>
+    <string name="settings_connections_custom_add_model">Aggiungi modello</string>
+    <string name="settings_connections_custom_fetch_models">Recupera i modelli disponibili</string>
+    <string name="settings_connections_custom_add_selected">Aggiungi selezionati (%1$d)</string>
+    <string name="settings_connections_custom_create">Crea provider</string>
+    <string name="settings_connections_custom_footer">Il provider viene salvato in opencode.json su %1$s e ricaricato automaticamente.</string>
+    <string name="settings_connections_custom_badge">Personalizzato</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d modello</item>
+        <item quantity="many">%1$d modelli</item>
+        <item quantity="other">%1$d modelli</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Nessun modello trovato.</string>
+    <string name="settings_connections_custom_models_required">Aggiungi almeno un modello.</string>
+    <string name="settings_connections_custom_model_id_required">Inserisci un ID modello.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s è presente due volte.</string>
+    <string name="settings_connections_custom_id_required">Inserisci un ID provider.</string>
+    <string name="settings_connections_custom_id_invalid">Usa lettere minuscole, numeri, punti, trattini e trattini bassi, iniziando con una lettera o un numero.</string>
+    <string name="settings_connections_custom_id_exists">Esiste già un provider con questo ID.</string>
+    <string name="settings_connections_custom_url_required">Inserisci un URL di base.</string>
+    <string name="settings_connections_custom_url_invalid">Inserisci un URL di base HTTP o HTTPS valido.</string>
+    <string name="settings_connections_custom_url_insecure">HTTP semplice è consentito solo per indirizzi locali o di rete privata.</string>
+    <string name="settings_connections_custom_key_required">Inserisci una chiave API.</string>
+    <string name="settings_connections_custom_key_invalid">La chiave API contiene caratteri non consentiti.</string>
+    <string name="settings_connections_custom_edit_provider">Modifica provider</string>
+    <string name="settings_connections_custom_edit_description">Modifica questo provider compatibile con OpenAI. Viene salvato in opencode.json sul server.</string>
+    <string name="settings_connections_custom_save_changes">Salva modifiche</string>
+    <string name="settings_connections_custom_delete">Elimina provider</string>
+    <string name="settings_connections_custom_delete_title">Eliminare %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Il provider viene rimosso da opencode.json sul server e i suoi modelli non sono più disponibili.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Lascia vuoto per mantenere la chiave attuale</string>
     <!-- Shared values -->
     <string name="settings_value_on">Attivato</string>
     <string name="settings_value_off">Disattivato</string>

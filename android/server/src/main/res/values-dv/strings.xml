@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">މި ސަރވަރއިން އާކައިވްކުރުމަށް ސަޕޯޓެއް ނުކުރޭ. ކޮމްޕިއުޓަރުގައިވާ OpenCode އަޕްޑޭޓްކުރައްވާ.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">ތިބާގެ ލޯކަލް ނެޓްވޯކުގައިވާ ޑިވައިސްތަކާ ގުޅުމުގެ ހުއްދަ OpenCode އަކަށް ނެތް. ސެޓިންގްސްއިން OpenCode އަށް ކައިރީގައިވާ ޑިވައިސްތައް އޮންކުރުމަށްފަހު، އަލުން ޖައްސަވާ.</string>
+    <string name="server_local_network_denied">ތިބާގެ ލޯކަލް ނެޓްވޯކުގައިވާ ޑިވައިސްތަކާ ގުޅުމުގެ ހުއްދަ Kaleido އަކަށް ނެތް. ސެޓިންގްސްއިން Kaleido އަށް ކައިރީގައިވާ ޑިވައިސްތައް އޮންކުރުމަށްފަހު، އަލުން ޖައްސަވާ.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">ސުރުޚީއެއް ނެތް ސެޝަން</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">މި ޕެއަރިންގ ކޯޑުގެ މުއްދަތު ހަމަވެއްޖެ ނުވަތަ ކުރިން ބޭނުންކޮށްފި. ޕެއަރިންގ ލިންކްތައް މަސައްކަތްކުރާނީ އެއްފަހަރު އަދި އަވަހަށް މުއްދަތު ހަމަވާނެ—Messages ނުވަތަ Slack ގައި ދައްކާ ލިންކް ޕްރިވިއުތަކުން ވެސް އެ ބޭނުންކުރެވިދާނެ. OpenCode Desktop ގެ ސެޓިންގްސް › ޕެއަރިންގ އިން އާ ކޯޑެއް ހޯދާ ނުވަތަ `opencode pair --remote` ހިންގާ.</string>
     <string name="server_error_pairing_unsupported">މި ސަރވަރއިން ޕެއަރިންގ ލިންކްތަކަށް ސަޕޯޓް ނުކުރާތީ ޕެއަރ ނުކުރެވުނު. ކޮމްޕިއުޓަރުގައި ހުރި OpenCode Desktop ނުވަތަ CLI އަޕްޑޭޓް ކުރޭ، ނުވަތަ ސަރވަރ އަމިއްލައަށް ޖަހާ.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">މި ސަރވަރުން ކަސޓަމް ޕްރޮވައިޑަރުންނަށް ސަޕޯޓެއް ނުދޭ.</string>
+    <string name="server_error_provider_config_invalid">ސަރވަރުގެ opencode.json ކިޔަން ނުކުރެވުނު.</string>
+    <string name="server_error_provider_exists">މި ID އާ އެއްގޮތް ޕްރޮވައިޑަރެއް މިހާރުވެސް އެބައިން.</string>
+    <string name="server_error_provider_models_invalid">ޕްރޮވައިޑަރުން މޮޑެލްތައް ފޮނުވީ އުންމީދާ ޚިލާފު ފޯމެޓެއްގައި.</string>
+    <string name="server_error_provider_models_unauthorized">ޕްރޮވައިޑަރުން API ކީ ޤަބޫލެއް ނުކުރި.</string>
+    <string name="server_error_insecure_url">މި އެޑްރެސްއަށް ޕްލޭން HTTP އެހުއްދައެއް ނުވޭ.</string>
+    <string name="server_error_provider_missing">މި ޕްރޮވައިޑަރ އެކަން opencode.json ގައެއް ނެތް.</string>
+    <string name="server_error_provider_key_missing">މި ޕްރޮވައިޑަރުގައި ރައްކާކުރެވިފައިވާ API ކީއެއް ނެތް. ކުރިއަށް ދިޔުމަށް އެއް ލިޔެލާ.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ރަނގަޅު HTTP ނުވަތަ HTTPS ސަރވަރ URL އެއް ޖަހާ.</string>

@@ -287,13 +287,14 @@ fun HomeWidgetCode(text: String, modifier: GlanceModifier = GlanceModifier, maxL
     }
 }
 
-/** The pixel wordmark, muted. */
+/** The pixel wordmark, muted. [width] is a 39-cell width; the 28-cell mark keeps the same cell size. */
 @Composable
 fun HomeWidgetWordmark(width: Dp = 156.dp) {
+    val markWidth = width * 28 / 39
     Image(
-        provider = ImageProvider(R.drawable.ic_opencode_wordmark),
+        provider = ImageProvider(R.drawable.ic_kaleido_wordmark),
         contentDescription = null,
-        modifier = GlanceModifier.size(width, width * 7 / 39),
+        modifier = GlanceModifier.size(markWidth, markWidth * 7 / 28),
         colorFilter = ColorFilter.tint(ColorProvider(day = Color(0xFFD2D2D2), night = Color(0xFF4E4E4E))),
     )
 }

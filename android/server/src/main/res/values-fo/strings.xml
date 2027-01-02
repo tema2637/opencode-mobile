@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">Hesin ambætarin stuðlar ikki arkivering. Dagfør OpenCode á telduni.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode hevur ikki loyvi at fáa samband við eindir á tínum lokalneti. Slá Eindir í nánd til fyri OpenCode í Innstillingum og royn aftur.</string>
+    <string name="server_local_network_denied">Kaleido hevur ikki loyvi at fáa samband við eindir á tínum lokalneti. Slá Eindir í nánd til fyri Kaleido í Innstillingum og royn aftur.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Seta uttan heiti</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Henda paringarkotan er gingin út ella er longu brúkt. Paringarleinkjur virka einaferð og ganga skjótt út – leinkjuforskoðanir í Messages ella Slack kunnu brúka tær upp. Fá eina nýggja kotu undir Innstillingar › Paring í OpenCode Desktop ella koyr `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Kundi ikki para, tí hesin ambætarin stuðlar ikki paringarleinkjum. Dagfør OpenCode Desktop ella CLI á telduni hjá tær, ella skriva ambætaran inn við hond.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Hesin ambætarin stuðlar ikki egnum veitarum.</string>
+    <string name="server_error_provider_config_invalid">opencode.json á ambætaranum kundi ikki lesast.</string>
+    <string name="server_error_provider_exists">Ein veitari við hesum ID finst longu.</string>
+    <string name="server_error_provider_models_invalid">Veitarin sendi fyrimyndir í óvæntaðum formi.</string>
+    <string name="server_error_provider_models_unauthorized">Veitarin góðtók ikki API lykilin.</string>
+    <string name="server_error_insecure_url">HTTP uttan kryptering er ikki loyvt fyri hesa adressuna.</string>
+    <string name="server_error_provider_missing">Hesin veitarin er ikki longur í opencode.json.</string>
+    <string name="server_error_provider_key_missing">Hesin veitarin hevur engan goymdan API lykil. Skriva ein at halda fram.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriva eina gilda HTTP- ella HTTPS-URL til ambætaran.</string>

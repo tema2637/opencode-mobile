@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Hər şey</string>
     <string name="settings_notifications_level_attention">Yalnız mənə ehtiyac olanda</string>
     <string name="settings_notifications_off_footer">Sessiya bitəndə, sual verəndə və ya icazə lazım olanda bildiriş alın.</string>
-    <string name="settings_notifications_blocked_footer">Android tənzimləmələrində OpenCode üçün bildirişlər söndürülüb.</string>
+    <string name="settings_notifications_blocked_footer">Android tənzimləmələrində Kaleido üçün bildirişlər söndürülüb.</string>
     <string name="settings_notifications_unsupported_footer">Bu server bildirişləri dəstəkləmir. Kompüterinizdə OpenCode-u yeniləyin.</string>
     <string name="settings_notifications_open_android_settings">Android tənzimləmələrini aç</string>
 
@@ -171,6 +171,55 @@
     <string name="settings_connections_sign_out_title">%1$s hesabından hər yerdə çıxış edilsin?</string>
     <string name="settings_connections_remove_description">%1$s %2$s üzərində bu hesabdan istifadəni dayandıracaq.</string>
     <string name="settings_connections_needs_sign_in">Daxil olmaq lazımdır</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Fərdi provayder əlavə et</string>
+    <string name="settings_connections_custom_description">OpenAI ilə uyğun provayder əlavə edin. O, serverdəki opencode.json faylına yazılır.</string>
+    <string name="settings_connections_custom_loading_config">Konfiqurasiya yüklənir…</string>
+    <string name="settings_connections_custom_provider_id_label">Provayder ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Görünən ad</string>
+    <string name="settings_connections_custom_display_name_placeholder">Mənim provayderim</string>
+    <string name="settings_connections_custom_protocol_header">API protokolu</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Baza URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Modellər</string>
+    <string name="settings_connections_custom_model_id_label">Model ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Model adı</string>
+    <string name="settings_connections_custom_model_name_placeholder">İstəyə bağlı ad</string>
+    <string name="settings_connections_custom_remove_model">Modeli sil</string>
+    <string name="settings_connections_custom_add_model">Model əlavə et</string>
+    <string name="settings_connections_custom_fetch_models">Mövcud modelləri gətir</string>
+    <string name="settings_connections_custom_add_selected">Seçilənləri əlavə et (%1$d)</string>
+    <string name="settings_connections_custom_create">Provayder yarat</string>
+    <string name="settings_connections_custom_footer">Provayder %1$s üzərindəki opencode.json faylına yazılır və avtomatik yenidən yüklənir.</string>
+    <string name="settings_connections_custom_badge">Fərdi</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="other">%1$d model</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Heç bir model tapılmadı.</string>
+    <string name="settings_connections_custom_models_required">Ən azı bir model əlavə edin.</string>
+    <string name="settings_connections_custom_model_id_required">Model ID daxil edin.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s iki dəfə göstərilib.</string>
+    <string name="settings_connections_custom_id_required">Provayder ID daxil edin.</string>
+    <string name="settings_connections_custom_id_invalid">Kiçik hərflər, rəqəmlər, nöqtə, tire və alt xətt istifadə edin; hərf və ya rəqəmlə başlamalıdır.</string>
+    <string name="settings_connections_custom_id_exists">Bu ID ilə provayder artıq mövcuddur.</string>
+    <string name="settings_connections_custom_url_required">Baza URL daxil edin.</string>
+    <string name="settings_connections_custom_url_invalid">Düzgün HTTP və ya HTTPS baza URL-i daxil edin.</string>
+    <string name="settings_connections_custom_url_insecure">Sadə HTTP yalnız lokal və ya daxili şəbəkə ünvanları üçün icazəlidir.</string>
+    <string name="settings_connections_custom_key_required">API açarı daxil edin.</string>
+    <string name="settings_connections_custom_key_invalid">API açarında icazə verilməyən simvollar var.</string>
+    <string name="settings_connections_custom_edit_provider">Provayderi redaktə et</string>
+    <string name="settings_connections_custom_edit_description">Bu OpenAI-uyğun provayderi redaktə edin. O, serverdəki opencode.json faylına saxlanılır.</string>
+    <string name="settings_connections_custom_save_changes">Dəyişiklikləri saxla</string>
+    <string name="settings_connections_custom_delete">Provayderi sil</string>
+    <string name="settings_connections_custom_delete_title">%1$s silinsin?</string>
+    <string name="settings_connections_custom_delete_message">Provayder serverdəki opencode.json faylından silinir və modelləri artıq əlçatan olmur.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Cari açarı saxlamaq üçün boş buraxın</string>
     <!-- Shared values -->
     <string name="settings_value_on">Aktivdir</string>
     <string name="settings_value_off">Söndürülüb</string>

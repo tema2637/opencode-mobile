@@ -62,7 +62,7 @@
     <string name="server_error_archiving_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການຮວບຮວມ. ອັບເດດ OpenCode ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode ບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າເຖິງອຸປະກອນໃນເຄືອຂ່າຍທ້ອງຖິ່ນຂອງເຈົ້າ. ເປີດສິດອຸປະກອນໃກ້ຄຽງໃຫ້ OpenCode ໃນການຕັ້ງຄ່າ ແລ້ວລອງໃໝ່.</string>
+    <string name="server_local_network_denied">Kaleido ບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າເຖິງອຸປະກອນໃນເຄືອຂ່າຍທ້ອງຖິ່ນຂອງເຈົ້າ. ເປີດສິດອຸປະກອນໃກ້ຄຽງໃຫ້ Kaleido ໃນການຕັ້ງຄ່າ ແລ້ວລອງໃໝ່.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">ເຊດຊັນບໍ່ມີຊື່</string>
@@ -109,6 +109,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">ລະຫັດຈັບຄູ່ນີ້ໝົດອາຍຸແລ້ວ ຫຼື ຖືກໃຊ້ໄປແລ້ວ. ລິ້ງຈັບຄູ່ໃຊ້ໄດ້ຄັ້ງດຽວ ແລະ ໝົດອາຍຸໄວ—ຕົວຢ່າງລິ້ງໃນ Messages ຫຼື Slack ອາດໃຊ້ລິ້ງໄປກ່ອນໄດ້. ຮັບລະຫັດໃໝ່ຈາກ ການຕັ້ງຄ່າ › ການຈັບຄູ່ ໃນ OpenCode ເດັສທັອບ ຫຼື ແລ່ນ `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">ຈັບຄູ່ບໍ່ໄດ້ເພາະເຊີບເວີນີ້ບໍ່ຮອງຮັບລິ້ງຈັບຄູ່. ອັບເດດ OpenCode ເດັສທັອບ ຫຼື CLI ໃນຄອມພິວເຕີຂອງເຈົ້າ ຫຼື ໃສ່ເຊີບເວີດ້ວຍຕົນເອງ.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບຜູ້ໃຫ້ບໍລິການກຳນົດເອງ.</string>
+    <string name="server_error_provider_config_invalid">ອ່ານ opencode.json ຂອງເຊີບເວີບໍ່ໄດ້.</string>
+    <string name="server_error_provider_exists">ມີຜູ້ໃຫ້ບໍລິການທີ່ໃຊ້ລະຫັດນີ້ແລ້ວ.</string>
+    <string name="server_error_provider_models_invalid">ຜູ້ໃຫ້ບໍລິການສົ່ງຕົວແບບກັບມາໃນຮູບແບບທີ່ບໍ່ຄາດຄິດ.</string>
+    <string name="server_error_provider_models_unauthorized">ຜູ້ໃຫ້ບໍລິການປະຕິເສດລະຫັດ API.</string>
+    <string name="server_error_insecure_url">ບໍ່ອະນຸຍາດໃຫ້ໃຊ້ HTTP ທຳມະດາກັບທີ່ຢູ່ນີ້.</string>
+    <string name="server_error_provider_missing">ຜູ້ໃຫ້ບໍລິການນີ້ບໍ່ມີໃນ opencode.json ອີກແລ້ວ.</string>
+    <string name="server_error_provider_key_missing">ຜູ້ໃຫ້ບໍລິການນີ້ບໍ່ມີລະຫັດ API ທີ່ບັນທຶກໄວ້. ປ້ອນລະຫັດໜຶ່ງເພື່ອສືບຕໍ່.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ປ້ອນ URL ເຊີບເວີ HTTP ຫຼື HTTPS ທີ່ຖືກຕ້ອງ.</string>

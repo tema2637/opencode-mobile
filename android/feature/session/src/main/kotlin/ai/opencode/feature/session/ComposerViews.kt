@@ -11,6 +11,8 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import androidx.compose.ui.draw.drawBehind
+import kotlinx.coroutines.launch
 import ai.opencode.core.ui.RollingNumber
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeTapTarget
@@ -682,24 +684,44 @@ fun ComposerTrailingLabel(
         label = "trailingDiameter",
     )
     val press = remember { Animatable(1f) }
+    // Send leaving for Stop is the message going out: a ring in the style's accent spreads from the face.
+    val ripple = remember { Animatable(0f) }
     val symbol = control.symbolName
     var shown by remember { mutableStateOf(symbol) }
     LaunchedEffect(symbol, reduceMotion) {
+        ripple.snapTo(0f)
+        press.snapTo(1f)
         if (shown == symbol) return@LaunchedEffect
+        val sent = shown == "arrow.up" && symbol == "stop.fill"
         shown = symbol
         if (reduceMotion) return@LaunchedEffect
+        if (sent && Motion.profile != ai.opencode.core.motion.MotionProfile.Calm) {
+            launch {
+                ripple.snapTo(0f)
+                ripple.animateTo(1f, Motion.easeOut(0.55))
+                ripple.snapTo(0f)
+            }
+        }
         press.animateTo(0.9f, Motion.easeOut(0.08))
         press.animateTo(1f, Motion.microIn.animation(MotionPhase.Enter, false))
     }
+    val ring = OpenCodeTheme.style.accentTint
     ComposerControlLabel(
         systemImage = symbol,
         showsProgress = showsProgress,
         foreground = foreground,
         background = background,
-        modifier = modifier.graphicsLayer {
-            scaleX = press.value
-            scaleY = press.value
-        },
+        modifier = modifier
+            .drawBehind {
+                val t = ripple.value
+                if (t <= 0f) return@drawBehind
+                val base = size.minDimension / 2f
+                drawCircle(ring.copy(alpha = 0.45f * (1f - t)), radius = base * (1f + 0.9f * t), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx() * (1f - t * 0.5f)))
+            }
+            .graphicsLayer {
+                scaleX = press.value
+                scaleY = press.value
+            },
         glyphSize = when (control) {
             ComposerTrailingControl.Stop -> 24.dp
             ComposerTrailingControl.Mic -> 22.dp

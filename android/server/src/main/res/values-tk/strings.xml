@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">Bu serwer arhiwlemegi goldamaýar. Kompýuteriňizdäki OpenCode-y täzeläň.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode ýerli toruňyzdaky enjamlara birigip bilmeýär. Sazlamalarda OpenCode üçin Golaýdaky enjamlar rugsadyny açyň we täzeden synanyşyň.</string>
+    <string name="server_local_network_denied">Kaleido ýerli toruňyzdaky enjamlara birigip bilmeýär. Sazlamalarda Kaleido üçin Golaýdaky enjamlar rugsadyny açyň we täzeden synanyşyň.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Atsyz sessiýa</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Bu jübütleşdiriş kodunyň möhleti gutardy ýa-da ol eýýäm ulanyldy. Jübütleme baglanyşyklary bir gezek işleýär we möhleti çalt gutarýar — Messages ýa-da Slack-daky baglanyşyklaryň deslapky syny olary ulanyp gutaryp biler. OpenCode Desktop-da Sazlamalar › Jübütleşdiriş bölüminden täze kod alyň ýa-da `opencode pair --remote` buýrugyny işlediň.</string>
     <string name="server_error_pairing_unsupported">Bu serwer jübütleme baglanyşyklaryny goldamaýandygy sebäpli jübütleşip bolmady. Kompýuteriňizde OpenCode Desktop ýa-da CLI-ni täzeläň, ýa-da serweri el bilen giriziň.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Bu serwer öz üpjün edijilerini goldamaýar.</string>
+    <string name="server_error_provider_config_invalid">Serweriň opencode.json faýlyny okap bolmady.</string>
+    <string name="server_error_provider_exists">Bu ID-li üpjün ediji eýýäm bar.</string>
+    <string name="server_error_provider_models_invalid">Üpjün ediji modelleri garaşylmadyk görnüşde gaýtardy.</string>
+    <string name="server_error_provider_models_unauthorized">Üpjün ediji API açaryny ret etdi.</string>
+    <string name="server_error_insecure_url">Bu salgy üçin adaty HTTP rugsat berilmeýär.</string>
+    <string name="server_error_provider_missing">Bu üpjün ediji indi opencode.json faýlynda ýok.</string>
+    <string name="server_error_provider_key_missing">Bu üpjün edijiniň saklanan API açary ýok. Dowam etmek üçin birini giriziň.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Dogry HTTP ýa-da HTTPS serwer URL salgysyny giriziň.</string>

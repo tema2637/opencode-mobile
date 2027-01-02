@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Kõik</string>
     <string name="settings_notifications_level_attention">Ainult siis, kui mind on vaja</string>
     <string name="settings_notifications_off_footer">Saad teavituse, kui seanss lõpeb, esitab küsimuse või vajab luba.</string>
-    <string name="settings_notifications_blocked_footer">OpenCode\'i teavitused on Androidi seadetes välja lülitatud.</string>
+    <string name="settings_notifications_blocked_footer">Kaleido\'i teavitused on Androidi seadetes välja lülitatud.</string>
     <string name="settings_notifications_unsupported_footer">See server ei toeta teavitusi. Uuenda OpenCode\'i oma arvutis.</string>
     <string name="settings_notifications_open_android_settings">Ava Androidi seaded</string>
 
@@ -171,6 +171,55 @@
     <string name="settings_connections_sign_out_title">Kas logida %1$s kontolt kõikjal välja?</string>
     <string name="settings_connections_remove_description">%1$s ei kasuta enam seda kontot (%2$s).</string>
     <string name="settings_connections_needs_sign_in">Vajab sisselogimist</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Lisa kohandatud pakkuja</string>
+    <string name="settings_connections_custom_description">Lisa OpenAI-ga ühilduv pakkuja. See salvestatakse serveris faili opencode.json.</string>
+    <string name="settings_connections_custom_loading_config">Seadistuse laadimine…</string>
+    <string name="settings_connections_custom_provider_id_label">Pakkuja ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Kuvatav nimi</string>
+    <string name="settings_connections_custom_display_name_placeholder">Minu pakkuja</string>
+    <string name="settings_connections_custom_protocol_header">API protokoll</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Baas-URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Mudelid</string>
+    <string name="settings_connections_custom_model_id_label">Mudeli ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Mudeli nimi</string>
+    <string name="settings_connections_custom_model_name_placeholder">Valikuline nimi</string>
+    <string name="settings_connections_custom_remove_model">Eemalda mudel</string>
+    <string name="settings_connections_custom_add_model">Lisa mudel</string>
+    <string name="settings_connections_custom_fetch_models">Too saadaolevad mudelid</string>
+    <string name="settings_connections_custom_add_selected">Lisa valitud (%1$d)</string>
+    <string name="settings_connections_custom_create">Loo pakkuja</string>
+    <string name="settings_connections_custom_footer">Pakkuja salvestatakse faili opencode.json asukohas %1$s ja laaditakse automaatselt uuesti.</string>
+    <string name="settings_connections_custom_badge">Kohandatud</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d mudel</item>
+        <item quantity="other">%1$d mudelit</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Mudeleid ei leitud.</string>
+    <string name="settings_connections_custom_models_required">Lisa vähemalt üks mudel.</string>
+    <string name="settings_connections_custom_model_id_required">Sisesta mudeli ID.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s on loetletud kaks korda.</string>
+    <string name="settings_connections_custom_id_required">Sisesta pakkuja ID.</string>
+    <string name="settings_connections_custom_id_invalid">Kasuta väiketähti, numbreid, punkte, sidekriipse ja allkriipse, alustades tähe või numbriga.</string>
+    <string name="settings_connections_custom_id_exists">Sellise ID-ga pakkuja on juba olemas.</string>
+    <string name="settings_connections_custom_url_required">Sisesta baas-URL.</string>
+    <string name="settings_connections_custom_url_invalid">Sisesta kehtiv HTTP või HTTPS baas-URL.</string>
+    <string name="settings_connections_custom_url_insecure">Tavaline HTTP on lubatud ainult kohalike või privaatvõrgu aadresside puhul.</string>
+    <string name="settings_connections_custom_key_required">Sisesta API klahv.</string>
+    <string name="settings_connections_custom_key_invalid">API klahv sisaldab lubamatuid märke.</string>
+    <string name="settings_connections_custom_edit_provider">Muuda pakkujat</string>
+    <string name="settings_connections_custom_edit_description">Muuda seda OpenAI-ga ühilduvat pakkujat. See salvestatakse serveris faili opencode.json.</string>
+    <string name="settings_connections_custom_save_changes">Salvesta muudatused</string>
+    <string name="settings_connections_custom_delete">Kustuta pakkuja</string>
+    <string name="settings_connections_custom_delete_title">Kas kustutada %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Pakkuja eemaldatakse serveris failist opencode.json ja selle mudelid ei ole enam saadaval.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Jäta tühjaks, et praegune klahv säiliks</string>
     <!-- Shared values -->
     <string name="settings_value_on">Sees</string>
     <string name="settings_value_off">Väljas</string>

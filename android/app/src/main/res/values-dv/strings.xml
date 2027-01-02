@@ -60,10 +60,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$s އާ ޕެއަރ ކުރަންވީތަ؟</string>
-    <string name="app_pairing_confirm_try_one">OpenCode އިން %1$s އަށް ގުޅުވަން މަސައްކަތްކޮށް، ފުރަތަމަ ޖަވާބުދޭ އެޑްރެހަށް ބަދަލުވާނެ.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode އިން %1$s އާ ޕެއަރކޮށް، އެއަށް ބަދަލުވާނެ.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode އިން %1$s އަދި %2$s އަށް ގުޅުވަން މަސައްކަތްކޮށް، ފުރަތަމަ ޖަވާބުދޭ އެޑްރެހަށް ބަދަލުވާނެ.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode އިން %1$s، އަދި %2$s އަށް ގުޅުވަން މަސައްކަތްކޮށް، ފުރަތަމަ ޖަވާބުދޭ އެޑްރެހަށް ބަދަލުވާނެ.</string>
+    <string name="app_pairing_confirm_try_one">Kaleido އިން %1$s އަށް ގުޅުވަން މަސައްކަތްކޮށް، ފުރަތަމަ ޖަވާބުދޭ އެޑްރެހަށް ބަދަލުވާނެ.</string>
+    <string name="app_pairing_confirm_pair_one">Kaleido އިން %1$s އާ ޕެއަރކޮށް، އެއަށް ބަދަލުވާނެ.</string>
+    <string name="app_pairing_confirm_try_two">Kaleido އިން %1$s އަދި %2$s އަށް ގުޅުވަން މަސައްކަތްކޮށް، ފުރަތަމަ ޖަވާބުދޭ އެޑްރެހަށް ބަދަލުވާނެ.</string>
+    <string name="app_pairing_confirm_try_many">Kaleido އިން %1$s، އަދި %2$s އަށް ގުޅުވަން މަސައްކަތްކޮށް، ފުރަތަމަ ޖަވާބުދޭ އެޑްރެހަށް ބަދަލުވާނެ.</string>
     <string name="app_pairing_confirm_replaces">%1$s %2$s އަށް ރައްކާކޮށްފައިވާ ލޮގިން މައުލޫމާތު ބަދަލުވެދާނެ.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->

@@ -4,6 +4,17 @@
     <string name="settings_appearance_title">Appearance</string>
     <string name="settings_appearance_mode_header">Mode</string>
     <string name="settings_appearance_theme">Theme</string>
+    <string name="settings_appearance_style_header">Style</string>
+    <string name="settings_appearance_backdrop_header">Backdrop</string>
+    <string name="settings_appearance_backdrop_description">Each style remembers its backdrop. Intensity and speed apply to all styles. Set intensity to zero to hide the backdrop or speed to zero to pause it.</string>
+    <string name="settings_appearance_intensity">Backdrop intensity</string>
+    <string name="settings_appearance_speed">Backdrop speed</string>
+    <string name="settings_appearance_level_off">Off</string>
+    <string name="settings_appearance_level_low">Low</string>
+    <string name="settings_appearance_level_normal">Normal</string>
+    <string name="settings_appearance_level_high">High</string>
+    <string name="settings_appearance_motion_header">Motion</string>
+    <string name="settings_appearance_motion_description">Sets how lively transitions feel. Reduce Motion in Android settings still keeps every animation calm.</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Themes</string>
@@ -58,7 +69,7 @@
     <string name="settings_notifications_level_all">Everything</string>
     <string name="settings_notifications_level_attention">Only When It Needs Me</string>
     <string name="settings_notifications_off_footer">Get a notification when a session finishes, asks a question or needs permission.</string>
-    <string name="settings_notifications_blocked_footer">Notifications are turned off for OpenCode in Android settings.</string>
+    <string name="settings_notifications_blocked_footer">Notifications are turned off for Kaleido in Android settings.</string>
     <string name="settings_notifications_unsupported_footer">This server doesn’t support notifications. Update OpenCode on your computer.</string>
     <string name="settings_notifications_open_android_settings">Open Android Settings</string>
 
@@ -174,6 +185,56 @@
     <string name="settings_connections_sign_out_title">Sign out of %1$s everywhere?</string>
     <string name="settings_connections_remove_description">%1$s stops using this account on %2$s.</string>
     <string name="settings_connections_needs_sign_in">Needs sign-in</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Add Custom Provider</string>
+    <string name="settings_connections_custom_edit_provider">Edit Provider</string>
+    <string name="settings_connections_custom_description">Add an OpenAI-compatible provider. It’s saved to opencode.json on the server.</string>
+    <string name="settings_connections_custom_edit_description">Edit this OpenAI-compatible provider. It’s saved to opencode.json on the server.</string>
+    <string name="settings_connections_custom_loading_config">Loading configuration…</string>
+    <string name="settings_connections_custom_provider_id_label">Provider ID</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Display Name</string>
+    <string name="settings_connections_custom_display_name_placeholder">My Provider</string>
+    <string name="settings_connections_custom_protocol_header">API Protocol</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">Base URL</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Models</string>
+    <string name="settings_connections_custom_model_id_label">Model ID</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Model Name</string>
+    <string name="settings_connections_custom_model_name_placeholder">Optional name</string>
+    <string name="settings_connections_custom_remove_model">Remove Model</string>
+    <string name="settings_connections_custom_add_model">Add Model</string>
+    <string name="settings_connections_custom_fetch_models">Fetch Available Models</string>
+    <string name="settings_connections_custom_add_selected">Add Selected (%1$d)</string>
+    <string name="settings_connections_custom_create">Create Provider</string>
+    <string name="settings_connections_custom_save_changes">Save Changes</string>
+    <string name="settings_connections_custom_delete">Delete Provider</string>
+    <string name="settings_connections_custom_delete_title">Delete %1$s?</string>
+    <string name="settings_connections_custom_delete_message">The provider is removed from opencode.json on the server and its models are no longer available.</string>
+    <string name="settings_connections_custom_footer">The provider is saved to opencode.json on %1$s and reloaded automatically.</string>
+    <string name="settings_connections_custom_badge">Custom</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d model</item>
+        <item quantity="other">%1$d models</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">No models were found.</string>
+    <string name="settings_connections_custom_models_required">Add at least one model.</string>
+    <string name="settings_connections_custom_model_id_required">Enter a model ID.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s is listed twice.</string>
+    <string name="settings_connections_custom_id_required">Enter a provider ID.</string>
+    <string name="settings_connections_custom_id_invalid">Use lowercase letters, numbers, dots, dashes, and underscores, starting with a letter or number.</string>
+    <string name="settings_connections_custom_id_exists">A provider with this ID already exists.</string>
+    <string name="settings_connections_custom_url_required">Enter a base URL.</string>
+    <string name="settings_connections_custom_url_invalid">Enter a valid HTTP or HTTPS base URL.</string>
+    <string name="settings_connections_custom_url_insecure">Plain HTTP is only allowed for local or private network addresses.</string>
+    <string name="settings_connections_custom_key_required">Enter an API key.</string>
+    <string name="settings_connections_custom_key_invalid">The API key contains characters that aren’t allowed.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Leave blank to keep the current key</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">On</string>
     <string name="settings_value_off">Off</string>
@@ -329,4 +390,33 @@
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
     <string name="settings_pairing_computer_hint">On your computer, open OpenCode’s Settings → Pairing, or run %1$s in a terminal.</string>
+    <string name="settings_updates_title">Updates</string>
+    <string name="settings_updates_footer">Visual builds update from the rolling visual/latest release on GitHub. Each download is checked against its published SHA-256 before Android’s installer opens; your servers, settings and sessions stay as they are.</string>
+    <string name="settings_updates_installed">Installed</string>
+    <string name="settings_updates_latest">Latest</string>
+    <string name="settings_updates_check">Check for Updates</string>
+    <string name="settings_updates_checking">Checking…</string>
+    <string name="settings_updates_checking_body">Looking for a newer visual build…</string>
+    <string name="settings_updates_unknown">—</string>
+    <string name="settings_updates_version_format">%1$s (build %2$s)</string>
+    <string name="settings_updates_size_mb">%1$s MB</string>
+    <string name="settings_updates_up_to_date_title">Up to Date</string>
+    <string name="settings_updates_up_to_date_body">You’re on the latest visual build (%1$s).</string>
+    <string name="settings_updates_available_title">Version %1$s (build %2$s) Is Available</string>
+    <string name="settings_updates_available_body">Download %1$s, then install it over this build. Your servers, settings and sessions stay.</string>
+    <string name="settings_updates_download">Download Update</string>
+    <string name="settings_updates_downloading">Downloading… %1$d%%</string>
+    <string name="settings_updates_downloading_sizes">%1$s of %2$s</string>
+    <string name="settings_updates_ready_title">Version %1$s (build %2$s) Is Ready</string>
+    <string name="settings_updates_ready_body">Verified. Android will ask you to confirm the install; your data stays.</string>
+    <string name="settings_updates_install">Install Update</string>
+    <string name="settings_updates_failed_network">Couldn’t Check for Updates</string>
+    <string name="settings_updates_failed_network_body">Couldn’t reach GitHub. Check your connection and try again.</string>
+    <string name="settings_updates_failed_download">Couldn’t Download the Update</string>
+    <string name="settings_updates_failed_download_body">The download didn’t finish. Try again.</string>
+    <string name="settings_updates_failed_verification">Couldn’t Verify the Update</string>
+    <string name="settings_updates_failed_verification_body">The downloaded file doesn’t match the published build. Try again.</string>
+    <string name="settings_updates_value_available">Version %1$s (build %2$s) available</string>
+    <string name="settings_updates_value_ready">Ready to install</string>
+    <string name="settings_updates_badge_new">New</string>
 </resources>

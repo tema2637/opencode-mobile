@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">এই সার্ভারে সংরক্ষণাগারে রাখা যায় না। আপনার কম্পিউটারে OpenCode আপডেট করুন।</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode-এর আপনার স্থানীয় নেটওয়ার্কের ডিভাইসে সংযোগ করার অনুমতি নেই। সেটিংসে OpenCode-এর জন্য কাছাকাছি ডিভাইসের অনুমতি চালু করে আবার চেষ্টা করুন।</string>
+    <string name="server_local_network_denied">Kaleido-এর আপনার স্থানীয় নেটওয়ার্কের ডিভাইসে সংযোগ করার অনুমতি নেই। সেটিংসে Kaleido-এর জন্য কাছাকাছি ডিভাইসের অনুমতি চালু করে আবার চেষ্টা করুন।</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">নামহীন সেশন</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">এই পেয়ারিং কোডের মেয়াদ শেষ হয়ে গেছে বা এটি ইতিমধ্যে ব্যবহার করা হয়েছে। পেয়ারিং লিঙ্ক একবারই কাজ করে এবং দ্রুত মেয়াদ শেষ হয়ে যায়—Messages বা Slack-এ লিঙ্কের পূর্বরূপ এগুলো ব্যবহার করে ফেলতে পারে। OpenCode ডেস্কটপের সেটিংস › পেয়ারিং থেকে নতুন কোড নিন অথবা `opencode pair --remote` চালান।</string>
     <string name="server_error_pairing_unsupported">পেয়ার করা যায়নি কারণ এই সার্ভার পেয়ারিং লিঙ্ক সমর্থন করে না। আপনার কম্পিউটারে OpenCode ডেস্কটপ বা CLI আপডেট করুন, অথবা সার্ভারটি ম্যানুয়ালি লিখুন।</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">এই সার্ভার কাস্টম প্রদানকারী সমর্থন করে না।</string>
+    <string name="server_error_provider_config_invalid">সার্ভারের opencode.json পড়া যায়নি।</string>
+    <string name="server_error_provider_exists">এই আইডির একটি প্রদানকারী ইতিমধ্যে আছে।</string>
+    <string name="server_error_provider_models_invalid">প্রদানকারীটি অপ্রত্যাশিত ফরম্যাটে মডেল ফেরত দিয়েছে।</string>
+    <string name="server_error_provider_models_unauthorized">প্রদানকারী API কী প্রত্যাখ্যান করেছে।</string>
+    <string name="server_error_insecure_url">এই ঠিকানার জন্য সাধারণ HTTP অনুমোদিত নয়।</string>
+    <string name="server_error_provider_missing">এই প্রদানকারী আর opencode.json-এ নেই।</string>
+    <string name="server_error_provider_key_missing">এই প্রদানকারীর কোনো সংরক্ষিত API কী নেই। চালিয়ে যেতে একটি দিন।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">একটি বৈধ HTTP বা HTTPS সার্ভার URL লিখুন।</string>

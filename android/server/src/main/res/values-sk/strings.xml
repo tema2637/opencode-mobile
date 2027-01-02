@@ -80,7 +80,7 @@
     <string name="server_error_archiving_unsupported">Tento server nepodporuje archiváciu. Aktualizujte OpenCode v počítači.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nemá povolený prístup k zariadeniam v miestnej sieti. V nastaveniach povoľte pre OpenCode zariadenia v okolí a skúste znova.</string>
+    <string name="server_local_network_denied">Kaleido nemá povolený prístup k zariadeniam v miestnej sieti. V nastaveniach povoľte pre Kaleido zariadenia v okolí a skúste znova.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Relácia bez názvu</string>
@@ -127,6 +127,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Tento párovací kód vypršal alebo už bol použitý. Párovacie odkazy fungujú len raz a rýchlo vypršia – náhľady odkazov v Správach alebo Slacku ich môžu spotrebovať. Získajte nový kód cez Nastavenia › Párovanie v OpenCode Desktop alebo spustite `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Nepodarilo sa spárovať, pretože tento server nepodporuje párovacie odkazy. Aktualizujte OpenCode Desktop alebo CLI na počítači, prípadne zadajte server ručne.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Tento server nepodporuje vlastných poskytovateľov.</string>
+    <string name="server_error_provider_config_invalid">Nepodarilo sa prečítať opencode.json na serveri.</string>
+    <string name="server_error_provider_exists">Poskytovateľ s týmto ID už existuje.</string>
+    <string name="server_error_provider_models_invalid">Poskytovateľ vrátil modely v neočakávanom formáte.</string>
+    <string name="server_error_provider_models_unauthorized">Poskytovateľ odmietol API kľúč.</string>
+    <string name="server_error_insecure_url">Nezabezpečené HTTP nie je pre túto adresu povolené.</string>
+    <string name="server_error_provider_missing">Tento poskytovateľ už nie je v opencode.json.</string>
+    <string name="server_error_provider_key_missing">Tento poskytovateľ nemá uložený API kľúč. Zadajte ho, ak chcete pokračovať.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Zadajte platnú HTTP alebo HTTPS URL servera.</string>

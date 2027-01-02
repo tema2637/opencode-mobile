@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">यो सर्भरले अभिलेख राख्न समर्थन गर्दैन। आफ्नो कम्प्युटरमा OpenCode अपडेट गर्नुहोस्।</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode लाई तपाईंको स्थानीय नेटवर्कका उपकरणहरूसँग जडान गर्ने अनुमति छैन। सेटिङहरूमा OpenCode का लागि नजिकका उपकरणहरूको अनुमति दिनुहोस्, अनि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="server_local_network_denied">Kaleido लाई तपाईंको स्थानीय नेटवर्कका उपकरणहरूसँग जडान गर्ने अनुमति छैन। सेटिङहरूमा Kaleido का लागि नजिकका उपकरणहरूको अनुमति दिनुहोस्, अनि फेरि प्रयास गर्नुहोस्।</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">शीर्षक नभएको सत्र</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">यो जोड्ने कोडको म्याद सकिएको छ वा पहिले नै प्रयोग भइसकेको छ। जोडी लिङ्कहरू एक पटक मात्र चल्छन् र यिनको म्याद छिट्टै सकिन्छ—Messages वा Slack को लिङ्क पूर्वावलोकनले नै यिनलाई प्रयोग गरिसक्न सक्छ। OpenCode डेस्कटपको सेटिङहरू › जोड्नेबाट नयाँ कोड लिनुहोस् वा `opencode pair --remote` चलाउनुहोस्।</string>
     <string name="server_error_pairing_unsupported">यो सर्भरले जोडी लिङ्कहरू समर्थन नगर्ने भएकाले जोड्न सकिएन। आफ्नो कम्प्युटरमा OpenCode डेस्कटप वा CLI अपडेट गर्नुहोस्, वा सर्भर म्यानुअल रूपमा लेख्नुहोस्।</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">यो सर्भरले अनुकूलित प्रदायक समर्थन गर्दैन।</string>
+    <string name="server_error_provider_config_invalid">सर्भरको opencode.json पढ्न सकिएन।</string>
+    <string name="server_error_provider_exists">यो ID भएको प्रदायक पहिले नै छ।</string>
+    <string name="server_error_provider_models_invalid">प्रदायकले अप्रत्याशित ढाँचामा मोडेलहरू फर्कायो।</string>
+    <string name="server_error_provider_models_unauthorized">प्रदायकले API कुञ्जी अस्वीकार गर्‍यो।</string>
+    <string name="server_error_insecure_url">यो ठेगानाका लागि सादा HTTP अनुमति छैन।</string>
+    <string name="server_error_provider_missing">यो प्रदायक अब opencode.json मा छैन।</string>
+    <string name="server_error_provider_key_missing">यो प्रदायकमा सुरक्षित API कुञ्जी छैन। जारी राख्न एउटा प्रविष्ट गर्नुहोस्।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">मान्य HTTP वा HTTPS सर्भर URL प्रविष्ट गर्नुहोस्।</string>

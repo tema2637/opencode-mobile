@@ -56,7 +56,7 @@
     <string name="settings_notifications_level_all">Ҳама чиз</string>
     <string name="settings_notifications_level_attention">Танҳо вақте ба ман ниёз дорад</string>
     <string name="settings_notifications_off_footer">Вақте сессия анҷом меёбад, савол медиҳад ё ба иҷозат ниёз дорад, огоҳӣ гиред.</string>
-    <string name="settings_notifications_blocked_footer">Огоҳиҳо барои OpenCode дар танзимоти Android хомӯш карда шудаанд.</string>
+    <string name="settings_notifications_blocked_footer">Огоҳиҳо барои Kaleido дар танзимоти Android хомӯш карда шудаанд.</string>
     <string name="settings_notifications_unsupported_footer">Ин сервер огоҳиҳоро дастгирӣ намекунад. OpenCode-ро дар компютери худ навсозӣ кунед.</string>
     <string name="settings_notifications_open_android_settings">Танзимоти Android-ро кушоед</string>
 
@@ -171,6 +171,55 @@
     <string name="settings_connections_sign_out_title">Аз %1$s дар ҳама ҷо хориҷ мешавед?</string>
     <string name="settings_connections_remove_description">%1$s истифодаи ин ҳисобро дар %2$s қатъ мекунад.</string>
     <string name="settings_connections_needs_sign_in">Воридшавӣ лозим</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Илова кардани таъминкунандаи фармоишӣ</string>
+    <string name="settings_connections_custom_description">Таъминкунандаи мувофиқи OpenAI илова кунед. Он дар сервер ба opencode.json захира мешавад.</string>
+    <string name="settings_connections_custom_loading_config">Танзимот бор карда мешавад…</string>
+    <string name="settings_connections_custom_provider_id_label">ID-и таъминкунанда</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Номи намоишӣ</string>
+    <string name="settings_connections_custom_display_name_placeholder">Таъминкунандаи ман</string>
+    <string name="settings_connections_custom_protocol_header">Протоколи API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">URL-и асосӣ</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Моделҳо</string>
+    <string name="settings_connections_custom_model_id_label">ID-и модел</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Номи модел</string>
+    <string name="settings_connections_custom_model_name_placeholder">Номи ихтиёрӣ</string>
+    <string name="settings_connections_custom_remove_model">Моделро хориҷ кунед</string>
+    <string name="settings_connections_custom_add_model">Илова кардани модел</string>
+    <string name="settings_connections_custom_fetch_models">Моделҳои дастрасро гиред</string>
+    <string name="settings_connections_custom_add_selected">Интихобшударо илова кунед (%1$d)</string>
+    <string name="settings_connections_custom_create">Сохтани таъминкунанда</string>
+    <string name="settings_connections_custom_footer">Таъминкунанда дар %1$s ба opencode.json захира мешавад ва худкор аз нав бор карда мешавад.</string>
+    <string name="settings_connections_custom_badge">Фармоишӣ</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="one">%1$d модел</item>
+        <item quantity="other">%1$d модел</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Ягон модел ёфт нашуд.</string>
+    <string name="settings_connections_custom_models_required">Ҳадди ақал як модел илова кунед.</string>
+    <string name="settings_connections_custom_model_id_required">ID-и моделро ворид кунед.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s ду маротиба нишон дода шудааст.</string>
+    <string name="settings_connections_custom_id_required">ID-и таъминкунандаро ворид кунед.</string>
+    <string name="settings_connections_custom_id_invalid">Ҳарфҳои хурд, рақамҳо, нуқтаҳо, тиреҳо ва зерхатҳоро истифода баред, ки бо ҳарф ё рақам оғоз мешаванд.</string>
+    <string name="settings_connections_custom_id_exists">Таъминкунандае бо ин ID аллакай вуҷуд дорад.</string>
+    <string name="settings_connections_custom_url_required">URL-и асосиро ворид кунед.</string>
+    <string name="settings_connections_custom_url_invalid">URL-и асосии дурусти HTTP ё HTTPS ворид кунед.</string>
+    <string name="settings_connections_custom_url_insecure">HTTP-и оддӣ танҳо барои суроғаҳои маҳаллӣ ё шабакаи хусусӣ иҷозат дода мешавад.</string>
+    <string name="settings_connections_custom_key_required">API калидро ворид кунед.</string>
+    <string name="settings_connections_custom_key_invalid">API калид аломатҳои иҷозатнашударо дар бар мегирад.</string>
+    <string name="settings_connections_custom_edit_provider">Таъминкунандаро таҳрир кунед</string>
+    <string name="settings_connections_custom_edit_description">Ин таъминкунандаи мутобиқи OpenAI-ро таҳрир кунед. Он дар сервер ба opencode.json захира мешавад.</string>
+    <string name="settings_connections_custom_save_changes">Тағйиротро захира кунед</string>
+    <string name="settings_connections_custom_delete">Таъминкунандаро нобуд кунед</string>
+    <string name="settings_connections_custom_delete_title">%1$s-ро нобуд кунед?</string>
+    <string name="settings_connections_custom_delete_message">Таъминкунанда аз opencode.json дар сервер хориҷ карда мешавад ва моделҳои он дигар дастрас нестанд.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Барои нигоҳ доштани калиди ҷорӣ холӣ гузоред</string>
     <!-- Shared values -->
     <string name="settings_value_on">Фаъол</string>
     <string name="settings_value_off">Хомӯш</string>

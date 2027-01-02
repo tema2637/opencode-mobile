@@ -68,7 +68,7 @@
     <string name="server_error_archiving_unsupported">Denne server understøtter ikke arkivering. Opdater OpenCode på din computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode har ikke tilladelse til at kontakte enheder på dit lokale netværk. Slå Enheder i nærheden til for OpenCode i Indstillinger, og prøv igen.</string>
+    <string name="server_local_network_denied">Kaleido har ikke tilladelse til at kontakte enheder på dit lokale netværk. Slå Enheder i nærheden til for Kaleido i Indstillinger, og prøv igen.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Unavngiven session</string>
@@ -115,6 +115,16 @@
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Denne parringskode er udløbet eller allerede brugt. Parringslinks virker kun én gang og udløber hurtigt – forhåndsvisning af links i Beskeder eller Slack kan bruge dem op. Hent en ny kode under Indstillinger › Parring i OpenCode Desktop eller kør `opencode pair --remote`.</string>
     <string name="server_error_pairing_unsupported">Kunne ikke parre, fordi denne server ikke understøtter parringslinks. Opdater OpenCode Desktop eller CLI på din computer, eller indtast serveren manuelt.</string>
+
+    <!-- LiveProviderConfig.kt -->
+    <string name="server_error_custom_provider_unsupported">Denne server understøtter ikke brugerdefinerede udbydere.</string>
+    <string name="server_error_provider_config_invalid">Serverens opencode.json kunne ikke læses.</string>
+    <string name="server_error_provider_exists">Der findes allerede en udbyder med dette id.</string>
+    <string name="server_error_provider_models_invalid">Udbyderen returnerede modeller i et uventet format.</string>
+    <string name="server_error_provider_models_unauthorized">Udbyderen afviste API-nøglen.</string>
+    <string name="server_error_insecure_url">Almindelig HTTP er ikke tilladt for denne adresse.</string>
+    <string name="server_error_provider_missing">Denne udbyder findes ikke længere i opencode.json.</string>
+    <string name="server_error_provider_key_missing">Denne udbyder har ingen gemt API-nøgle. Indtast en for at fortsætte.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Indtast en gyldig HTTP- eller HTTPS-URL til serveren.</string>

@@ -55,7 +55,7 @@
     <string name="settings_notifications_level_all">Mọi thứ</string>
     <string name="settings_notifications_level_attention">Chỉ khi cần tôi</string>
     <string name="settings_notifications_off_footer">Nhận thông báo khi phiên hoàn tất, đặt câu hỏi hoặc cần cấp quyền.</string>
-    <string name="settings_notifications_blocked_footer">Thông báo cho OpenCode đang tắt trong cài đặt Android.</string>
+    <string name="settings_notifications_blocked_footer">Thông báo cho Kaleido đang tắt trong cài đặt Android.</string>
     <string name="settings_notifications_unsupported_footer">Máy chủ này không hỗ trợ thông báo. Hãy cập nhật OpenCode trên máy tính của bạn.</string>
     <string name="settings_notifications_open_android_settings">Mở cài đặt Android</string>
 
@@ -168,6 +168,54 @@
     <string name="settings_connections_sign_out_title">Đăng xuất khỏi %1$s ở mọi nơi?</string>
     <string name="settings_connections_remove_description">%1$s sẽ ngừng dùng tài khoản này trên %2$s.</string>
     <string name="settings_connections_needs_sign_in">Cần đăng nhập</string>
+
+    <!-- Connections › Custom Provider -->
+    <string name="settings_connections_custom_add_provider">Thêm nhà cung cấp tùy chỉnh</string>
+    <string name="settings_connections_custom_description">Thêm nhà cung cấp tương thích OpenAI. Cấu hình được lưu vào opencode.json trên máy chủ.</string>
+    <string name="settings_connections_custom_loading_config">Đang tải cấu hình…</string>
+    <string name="settings_connections_custom_provider_id_label">ID nhà cung cấp</string>
+    <string name="settings_connections_custom_provider_id_placeholder">my-provider</string>
+    <string name="settings_connections_custom_display_name_label">Tên hiển thị</string>
+    <string name="settings_connections_custom_display_name_placeholder">Nhà cung cấp của tôi</string>
+    <string name="settings_connections_custom_protocol_header">Giao thức API</string>
+    <string name="settings_connections_custom_protocol_chat">Chat Completions</string>
+    <string name="settings_connections_custom_protocol_responses">Responses</string>
+    <string name="settings_connections_custom_base_url_label">URL gốc</string>
+    <string name="settings_connections_custom_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="settings_connections_custom_models_header">Mô hình</string>
+    <string name="settings_connections_custom_model_id_label">ID mô hình</string>
+    <string name="settings_connections_custom_model_id_placeholder">model-id</string>
+    <string name="settings_connections_custom_model_name_label">Tên mô hình</string>
+    <string name="settings_connections_custom_model_name_placeholder">Tên tùy chọn</string>
+    <string name="settings_connections_custom_remove_model">Xóa mô hình</string>
+    <string name="settings_connections_custom_add_model">Thêm mô hình</string>
+    <string name="settings_connections_custom_fetch_models">Lấy mô hình có sẵn</string>
+    <string name="settings_connections_custom_add_selected">Thêm mục đã chọn (%1$d)</string>
+    <string name="settings_connections_custom_create">Tạo nhà cung cấp</string>
+    <string name="settings_connections_custom_footer">Nhà cung cấp được lưu vào opencode.json trên %1$s và tự động tải lại.</string>
+    <string name="settings_connections_custom_badge">Tùy chỉnh</string>
+    <plurals name="settings_connections_custom_model_count">
+        <item quantity="other">%1$d mô hình</item>
+    </plurals>
+    <string name="settings_connections_custom_no_models">Không tìm thấy mô hình nào.</string>
+    <string name="settings_connections_custom_models_required">Thêm ít nhất một mô hình.</string>
+    <string name="settings_connections_custom_model_id_required">Nhập ID mô hình.</string>
+    <string name="settings_connections_custom_model_duplicate">%1$s bị lặp lại hai lần.</string>
+    <string name="settings_connections_custom_id_required">Nhập ID nhà cung cấp.</string>
+    <string name="settings_connections_custom_id_invalid">Dùng chữ thường, số, dấu chấm, dấu gạch ngang và gạch dưới, bắt đầu bằng chữ hoặc số.</string>
+    <string name="settings_connections_custom_id_exists">Đã có nhà cung cấp với ID này.</string>
+    <string name="settings_connections_custom_url_required">Nhập URL gốc.</string>
+    <string name="settings_connections_custom_url_invalid">Nhập URL gốc HTTP hoặc HTTPS hợp lệ.</string>
+    <string name="settings_connections_custom_url_insecure">HTTP thường chỉ được phép cho địa chỉ mạng cục bộ hoặc riêng tư.</string>
+    <string name="settings_connections_custom_key_required">Nhập khóa API.</string>
+    <string name="settings_connections_custom_key_invalid">Khóa API chứa ký tự không được phép.</string>
+    <string name="settings_connections_custom_edit_provider">Chỉnh sửa nhà cung cấp</string>
+    <string name="settings_connections_custom_edit_description">Chỉnh sửa nhà cung cấp tương thích OpenAI này. Nó được lưu vào opencode.json trên máy chủ.</string>
+    <string name="settings_connections_custom_save_changes">Lưu thay đổi</string>
+    <string name="settings_connections_custom_delete">Xóa nhà cung cấp</string>
+    <string name="settings_connections_custom_delete_title">Xóa %1$s?</string>
+    <string name="settings_connections_custom_delete_message">Nhà cung cấp sẽ bị xóa khỏi opencode.json trên máy chủ và các mô hình của nó sẽ không còn khả dụng.</string>
+    <string name="settings_connections_custom_key_keep_placeholder">Để trống để giữ khóa hiện tại</string>
     <!-- Shared values -->
     <string name="settings_value_on">Bật</string>
     <string name="settings_value_off">Tắt</string>
